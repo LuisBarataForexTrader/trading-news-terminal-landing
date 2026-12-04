@@ -1,12 +1,12 @@
-/* TNT Black Friday popup — shows the English BF creative as a modal.
+/* TNT Christmas popup — shows the English Christmas creative as a modal.
  * Campaign-driven: fetches GET /campaign/annual-offer and only shows while the
- * campaign is active (coupon not expired). When it ends (6 Dec) the endpoint
- * returns active:false and NOTHING shows — no date hardcoded, no manual revert.
+ * campaign is active (coupon not expired). When it ends (25 Dec) the endpoint
+ * returns active:false and NOTHING shows (no date hardcoded, no manual revert).
  * EN pages only (html lang^="en"); auth/admin pages skipped; dismissible. The
- * creative image itself links to the 1-click annual checkout (€250). (Luís 25-nov) */
+ * creative image itself links to the 1-click annual checkout (Pro, EUR 300/year). (Luís 4-dez) */
 (function () {
   'use strict';
-  var DISMISS_KEY = 'tnt_bf_popup_v2_dismissed';
+  var DISMISS_KEY = 'tnt_xmas_popup_dismissed';
   try {
     var lang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
     if (lang.slice(0, 2) !== 'en') return;                 // EN pages only
@@ -18,7 +18,7 @@
 
   var API = 'https://api.tradingnewsterminal.com/campaign/annual-offer';
   var CTA_URL = 'https://www.tradingnewsterminal.com/login?checkout=annual';
-  var IMG = '/campaign/bf-en.jpg';
+  var IMG = '/campaign/xmas-en.jpg';
 
   function dismiss() {
     try { localStorage.setItem(DISMISS_KEY, '1'); } catch (_) {}
@@ -50,14 +50,14 @@
     var el = document.createElement('div');
     el.id = 'tntBfPopup';
     el.setAttribute('role', 'dialog');
-    el.setAttribute('aria-label', 'Black Friday offer');
+    el.setAttribute('aria-label', 'Christmas offer');
     el.innerHTML =
       '<div class="tntbf-card">' +
       '<button class="tntbf-x" id="tntBfX" aria-label="Close">×</button>' +
-      '<a href="' + CTA_URL + '" aria-label="Get the Black Friday deal">' +
-      '<img class="tntbf-img" src="' + IMG + '" alt="Trading News Terminal — Black Friday: Pro Annual deal" loading="eager">' +
+      '<a href="' + CTA_URL + '" aria-label="Get the Christmas deal">' +
+      '<img class="tntbf-img" src="' + IMG + '" alt="Trading News Terminal Christmas: Pro Annual deal" loading="eager">' +
       '</a>' +
-      '<a class="tntbf-cta" href="' + CTA_URL + '">Get the Black Friday deal →</a>' +
+      '<a class="tntbf-cta" href="' + CTA_URL + '">Get the Christmas deal →</a>' +
       '</div>';
     document.body.appendChild(el);
 
