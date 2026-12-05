@@ -378,6 +378,16 @@ nav {
 .mockup-wrap { width:100%; max-width:var(--max); margin:0 auto; padding:0 24px; position:relative; z-index:1; }
 .mockup-window { background:var(--bg2); border:1px solid var(--border2); border-radius:8px; overflow:hidden; box-shadow:0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,212,255,0.08), 0 0 80px rgba(0,212,255,0.06); }
 .mockup-shot { display:block; width:100%; height:auto; }
+.mockup-video { position:relative; line-height:0; font-size:0; }
+.hi-overlay { position:absolute; left:68.4%; top:20.1%; width:30.3%; height:75.5%; overflow:hidden; container-type:inline-size; pointer-events:none; background:#0a0f16; }
+.hi-list { position:absolute; left:0; right:0; top:0; display:flex; flex-direction:column; }
+.hi-row { display:grid; grid-template-columns:14cqw 1fr; gap:3cqw; padding:2.6cqw 3cqw 2.6cqw 2.4cqw; border-bottom:1px solid rgba(255,255,255,.05); border-left:1.1cqw solid var(--rc,#ff3b5c); background:var(--rbg,rgba(255,59,92,.06)); will-change:transform; }
+.hi-emb { width:14cqw; height:14cqw; border-radius:2.4cqw; object-fit:cover; display:block; border:1px solid rgba(255,255,255,.08); background:#0e1622; }
+.hi-body { min-width:0; }
+.hi-head { font-size:4.1cqw; line-height:1.26; font-weight:600; color:#e9eff6; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; letter-spacing:.005em; }
+.hi-meta { display:flex; align-items:center; gap:2.2cqw; margin-top:1.6cqw; font-size:3cqw; color:#8092a3; line-height:1; }
+.hi-tag { color:#5cc6ff; border:1px solid rgba(92,198,255,.32); border-radius:1.2cqw; padding:.6cqw 1.6cqw; font-weight:700; letter-spacing:.03em; }
+.hi-new { color:#fff; background:#ff3b5c; border-radius:1.2cqw; padding:.5cqw 1.6cqw; font-size:2.6cqw; font-weight:800; margin-left:1.4cqw; vertical-align:middle; }
 .mockup-bar { background:var(--bg3); border-bottom:1px solid var(--border); padding:10px 16px; display:flex; align-items:center; gap:8px; }
 .mockup-dot { width:10px; height:10px; border-radius:50%; }
 .mockup-dot.r { background:#ff5f57; } .mockup-dot.y { background:#ffbd2e; } .mockup-dot.g { background:#28c840; }
@@ -946,9 +956,12 @@ footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px
         <div class="mockup-url">app.tradingnewsterminal.com</div>
         <div class="mockup-live">● LIVE</div>
       </div>
-      <video class="mockup-shot" autoplay muted loop playsinline preload="auto" poster="/app-hero.webp" width="1440" height="728" aria-label="Trading News Terminal live Pro workspace: real-time news feed, live TV, charts and economic calendar">
-        <source src="/app-hero.mp4" type="video/mp4">
-      </video>
+      <div class="mockup-video">
+        <video class="mockup-shot" autoplay muted loop playsinline preload="auto" poster="/app-hero.webp?v=2" width="2560" height="1296" aria-label="Trading News Terminal live Pro workspace: real-time news feed, live TV, charts and economic calendar">
+          <source src="/app-hero.mp4?v=2" type="video/mp4">
+        </video>
+        <div class="hi-overlay" aria-hidden="true"><div class="hi-list" id="heroHiList"></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -3601,5 +3614,62 @@ async function submitContactForm(e) {
 })();
 </script>
   <script src="/bf-popup.js" defer></script>
+  <script>
+  /* Hero HIGH IMPACT: simula news a entrar por cima do video real */
+  (function(){
+    var list=document.getElementById('heroHiList'); if(!list) return;
+    var B='/assets/feed/';
+    var EMB={fed:B+'fed.jpg',inflation:B+'inflation.jpg',oil:B+'oil.jpg',ecb:B+'ecb.jpg',btc:B+'btc.jpg',china:B+'china.jpg',gold:B+'gold.jpg',markets:B+'markets.jpg',mideast:B+'mideast.jpg',war:B+'war.jpg',nvda:B+'logo-NVDA.png'};
+    var ITEMS=[
+      {e:'fed',h:"Fed's Warsh: rate hikes appropriate if inflation does not cool",s:'TNT WIRE',t:'USD',i:'high'},
+      {e:'inflation',h:'US CPI MoM actual 3.1% vs forecast 3.2%',s:'ECONOMIC CALENDAR',t:'RELEASE',i:'high'},
+      {e:'nvda',h:'Nvidia shares slide as AI chip demand concerns resurface',s:'BRIEFING',t:'NVDA',i:'high'},
+      {e:'oil',h:'OPEC+ considering additional output cuts, sources say',s:'MARKET NEWS',t:'OIL',i:'medium'},
+      {e:'btc',h:'Bitcoin breaks below $84,000 amid broad risk off',s:'TNT WIRE',t:'BTC',i:'high'},
+      {e:'china',h:'China manufacturing PMI tops expectations in rebound',s:'TNT WIRE',t:'CHINA',i:'medium'},
+      {e:'gold',h:'Gold climbs to record high as real yields retreat',s:'MARKET NEWS',t:'GOLD',i:'medium'},
+      {e:'mideast',h:'Oil jumps as tensions escalate near the Strait of Hormuz',s:'TNT WIRE',t:'OIL',i:'high'},
+      {e:'ecb',h:"ECB's Lagarde reaffirms data dependent approach on rates",s:'FOREX NEWS',t:'EUR',i:'low'}
+    ];
+    var RC={high:'#ff3b5c',medium:'#f59e0b',low:'#10b981'};
+    var RBG={high:'rgba(255,59,92,.07)',medium:'rgba(245,158,11,.06)',low:'rgba(16,185,129,.05)'};
+    var idx=0, MAX=7;
+    function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function now(off){ var d=new Date(Date.now()-(off||0)*1000); function p(n){return (n<10?'0':'')+n;} return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()); }
+    function rowHTML(it, fresh, off){
+      var emb=EMB[it.e]||EMB.markets;
+      return '<div class="hi-row" style="--rc:'+RC[it.i]+';--rbg:'+RBG[it.i]+'">'+
+        '<img class="hi-emb" src="'+emb+'" alt="">'+
+        '<div class="hi-body"><div class="hi-head">'+esc(it.h)+(fresh?'<span class="hi-new">NEW</span>':'')+'</div>'+
+        '<div class="hi-meta"><span>'+now(off)+'</span><span>'+it.s+'</span><span class="hi-tag">'+it.t+'</span></div></div>'+
+      '</div>';
+    }
+    for(var k=0;k<MAX;k++){ list.insertAdjacentHTML('beforeend', rowHTML(ITEMS[k%ITEMS.length], false, (k+1)*37)); }
+    var busy=false;
+    function tick(){
+      if(busy) return; busy=true;
+      var it=ITEMS[idx%ITEMS.length]; idx++;
+      list.insertAdjacentHTML('afterbegin', rowHTML(it, true, 0));
+      var first=list.firstElementChild;
+      var h=first.getBoundingClientRect().height;
+      list.style.transition='none'; list.style.transform='translateY('+(-h)+'px)';
+      void list.offsetHeight;
+      list.style.transition='transform .55s cubic-bezier(.2,.8,.2,1)';
+      list.style.transform='translateY(0)';
+      setTimeout(function(){
+        while(list.children.length>MAX){ list.removeChild(list.lastElementChild); }
+        var nw=first.querySelector('.hi-new'); if(nw){ nw.style.transition='opacity .6s'; nw.style.opacity='0'; setTimeout(function(){ if(nw.parentNode) nw.parentNode.removeChild(nw); },650); }
+        busy=false;
+      }, 600);
+    }
+    var started=false;
+    function start(){ if(started) return; started=true; setInterval(tick, 4000); }
+    if('IntersectionObserver' in window){
+      var ov=document.querySelector('.hi-overlay');
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ start(); } }); }, {threshold:0.2});
+      if(ov) io.observe(ov); else start();
+    } else { start(); }
+  })();
+  </script>
 </body>
 </html>
