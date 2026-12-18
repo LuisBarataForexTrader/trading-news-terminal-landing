@@ -904,6 +904,35 @@ function _gclid() {
     return m ? decodeURIComponent(m[1]) : '';
   } catch(_) { return ''; }
 }
+// ── FIRST-TOUCH ORIGIN (referrer host + UTM) — guarda na 1a visita, envia no signup ──
+(function() {
+  try {
+    var _p = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign'].forEach(function(k){
+      var v = _p.get(k);
+      try { if (v && !localStorage.getItem('tnt_'+k)) localStorage.setItem('tnt_'+k, v.slice(0,120)); } catch(_){}
+    });
+    try {
+      if (!localStorage.getItem('tnt_ref') && document.referrer) {
+        var _rh = new URL(document.referrer).hostname.replace(/^www\./,'');
+        if (_rh && _rh.indexOf('tradingnewsterminal.com') < 0) localStorage.setItem('tnt_ref', _rh.slice(0,255));
+      }
+    } catch(_) {}
+  } catch(_) {}
+})();
+function _lsGet(k){ try { return localStorage.getItem(k) || ''; } catch(_) { return ''; } }
+// First-touch gravado > valor da visita atual (fallback)
+function _originFields(){
+  var p; try { p = new URLSearchParams(location.search); } catch(_) { p = { get: function(){ return ''; } }; }
+  var ref = _lsGet('tnt_ref');
+  if (!ref) { try { if (document.referrer) { var h = new URL(document.referrer).hostname.replace(/^www\./,''); if (h && h.indexOf('tradingnewsterminal.com') < 0) ref = h; } } catch(_){} }
+  return {
+    referrer:     ref,
+    utm_source:   _lsGet('tnt_utm_source')   || (p.get('utm_source')   || ''),
+    utm_medium:   _lsGet('tnt_utm_medium')   || (p.get('utm_medium')   || ''),
+    utm_campaign: _lsGet('tnt_utm_campaign') || (p.get('utm_campaign') || '')
+  };
+}
 
 // ── PRO FLOW DETECTION ──────────────────────────────────────────────────────
 const _params = new URLSearchParams(location.search);
@@ -1233,7 +1262,7 @@ async function handleSignup(e) {
   try {
     const r = await fetch(BACKEND+'/auth/signup', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({email, password, name, country, ga_client_id: _gaClientId(), gclid: _gclid()})
+      body: JSON.stringify(Object.assign({email, password, name, country, ga_client_id: _gaClientId(), gclid: _gclid()}, _originFields()))
     });
     const data = await r.json();
     if (!r.ok) { showMsg(data.detail || 'Signup failed. Please try again.', 'error'); return; }
