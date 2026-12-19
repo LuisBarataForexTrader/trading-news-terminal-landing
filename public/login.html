@@ -941,10 +941,16 @@ const TRIAL_FROM_URL = _params.get('plan') === 'trial';
 const ANNUAL_FROM_URL = (_params.get('checkout') || '').toLowerCase() === 'annual';  // ?checkout=annual -> checkout Pro ANUAL apos login
 const PRO_PENDING    = localStorage.getItem('pendingPro') === '1';
 const TRIAL_PENDING  = localStorage.getItem('pendingTrial') === '1';
-// Visual Pro theme ONLY shown when ?plan=pro / ?plan=trial / ?checkout=annual is in the URL
-// Checkout redirect also fires if pendingPro/pendingTrial is saved (returning after email verification)
-const PRO_FLOW    = PRO_FROM_URL || TRIAL_FROM_URL || ANNUAL_FROM_URL;
-const PRO_CHECKOUT = PRO_FROM_URL || TRIAL_FROM_URL || ANNUAL_FROM_URL || PRO_PENDING || TRIAL_PENDING;
+// ── Alpha (tier premium €125/mes +IVA, SEM trial): ?plan=alpha (+ &checkout=annual p/ €1250/ano).
+// Ramo ADITIVO — nao mexe no fluxo Pro. Um utilizador que ja e pro/trial NAO vai a novo checkout
+// (alreadyPro protege de dupla subscricao; Pro->Alpha e' o upgrade self-serve, separado).
+const ALPHA_FROM_URL = _params.get('plan') === 'alpha';
+const ALPHA_ANNUAL   = ALPHA_FROM_URL && (_params.get('checkout') || '').toLowerCase() === 'annual';
+const ALPHA_PENDING  = localStorage.getItem('pendingAlpha') === '1';
+// Visual premium theme shown for pro/trial/annual/alpha; checkout redirect also fires on a saved
+// pending flag (returning after email verification).
+const PRO_FLOW    = PRO_FROM_URL || TRIAL_FROM_URL || ANNUAL_FROM_URL || ALPHA_FROM_URL;
+const PRO_CHECKOUT = PRO_FROM_URL || TRIAL_FROM_URL || ANNUAL_FROM_URL || PRO_PENDING || TRIAL_PENDING || ALPHA_FROM_URL || ALPHA_PENDING;
 
 function _buildProFeaturesHTML() {
   return `
@@ -980,8 +986,9 @@ function _buildBasicBenefitsHTML() {
 function _initProFlow() {
   if (!PRO_FLOW) return;
   if (TRIAL_FROM_URL) localStorage.setItem('pendingTrial', '1');
+  else if (ALPHA_FROM_URL) { localStorage.setItem('pendingAlpha', '1'); if (ALPHA_ANNUAL) localStorage.setItem('pendingAlphaAnnual', '1'); }
   else localStorage.setItem('pendingPro', '1');
-  // Apply Pro theme to entire layout
+  // Apply premium theme to entire layout
   document.getElementById('auth-layout').classList.add('pro-flow');
   // Update left panel
   if (TRIAL_FROM_URL) {
@@ -999,6 +1006,17 @@ function _initProFlow() {
     noteEl.style.cssText = 'text-align:center;font-size:0.85rem;color:rgba(255,255,255,0.7);margin-top:0.5rem;';
     noteEl.textContent = _tl('panel.note.trial');
     statsEl.parentNode.insertBefore(noteEl, statsEl.nextSibling);
+  } else if (ALPHA_FROM_URL) {
+    // Painel Alpha (€125/mes +IVA, sem trial). Reusa features Pro (Alpha inclui tudo o que o Pro tem)
+    // e acrescenta a identidade Alpha + o preco. Copy EN (alinha com a descricao do produto no Stripe).
+    document.getElementById('panel-badge').textContent = 'TNT Alpha';
+    document.getElementById('panel-title').innerHTML = 'The strategist your desk is missing.';
+    document.getElementById('panel-desc').textContent = 'An institutional read on every headline, tied to your positions, 24/7 by voice.';
+    document.getElementById('panel-features').innerHTML = _buildProFeaturesHTML();
+    document.getElementById('panel-stats').innerHTML = `
+      <div class="panel-stat"><div class="panel-stat-num">${ALPHA_ANNUAL ? '€1250' : '€125'}</div><div class="panel-stat-label">${ALPHA_ANNUAL ? '/year + VAT' : '/month + VAT'}</div></div>
+      <div class="panel-stat"><div class="panel-stat-num">24/7</div><div class="panel-stat-label">AI copilot</div></div>
+      <div class="panel-stat"><div class="panel-stat-num">✦</div><div class="panel-stat-label">Desk Read</div></div>`;
   } else {
     document.getElementById('panel-badge').textContent = _tl('panel.badge.pro');
     document.getElementById('panel-title').innerHTML = _tl('panel.title.pro');
@@ -1042,6 +1060,9 @@ async function _applyAnnualOffer() {
 // ── Plan picker ──────────────────────────────────────────────────────────────
 const MONTHLY_PRICE_ID = 'price_1THo43PgXWxcInoUGZJGT1Ti';
 const ANNUAL_PRICE_ID  = 'price_1THo41PgXWxcInoUF3o6fKDh';
+// TNT Alpha (LIVE, go-live 19-dez-2026): €125/mes +IVA e €1250/ano +IVA (exclusivo).
+const ALPHA_MONTHLY_PRICE_ID = 'price_1UoRzWPgXWxcInoUAw5ZDK7L';
+const ALPHA_ANNUAL_PRICE_ID  = 'price_1UoS1APgXWxcInoUWUhD3ukM';
 let _ppToken = null;
 
 function _showPlanPicker(token) {
@@ -1224,6 +1245,13 @@ async function handleLogin(e) {
       // Show plan picker so user can choose Trial / Monthly / Annual
       localStorage.removeItem('pendingTrial');
       _showPlanPicker(data.token);
+    } else if ((ALPHA_FROM_URL || ALPHA_PENDING) && !alreadyPro) {
+      // Alpha: utilizador novo/Basic -> checkout do preco Alpha (mensal ou anual). Pro/trial cai no ramo
+      // seguinte via alreadyPro=true -> sem checkout (nao duplica subscricao; Pro->Alpha e' self-serve).
+      localStorage.removeItem('pendingAlpha');
+      const _alphaAnnual = ALPHA_ANNUAL || localStorage.getItem('pendingAlphaAnnual') === '1';
+      localStorage.removeItem('pendingAlphaAnnual');
+      await _redirectToCheckout(data.token, false, _alphaAnnual ? ALPHA_ANNUAL_PRICE_ID : ALPHA_MONTHLY_PRICE_ID);
     } else if (PRO_CHECKOUT && !alreadyPro && (PRO_FROM_URL || ANNUAL_FROM_URL)) {
       await _redirectToCheckout(data.token, false, ANNUAL_FROM_URL ? 'price_1THo41PgXWxcInoUF3o6fKDh' : null);
     } else {
@@ -1387,7 +1415,7 @@ function _applyAuthTranslations() {
 }
 
 // ── INIT ─────────────────────────────────────────────────────────────────────
-if (_params.get('plan') === 'pro') showTab('signup');
+if (_params.get('plan') === 'pro' || _params.get('plan') === 'alpha') showTab('signup');
 else if (location.search.includes('signup')) showTab('signup');
 _initProFlow();
 _applyAuthTranslations();

@@ -562,6 +562,40 @@ section { padding:100px 24px; }
 .plan-btn-free:hover{border-color:var(--accent);color:var(--accent);}
 .plan-btn-pro{background:linear-gradient(135deg,#7c3aed,var(--pro));color:#fff;border:none;box-shadow:0 4px 24px rgba(167,139,250,0.3);}
 .plan-btn-pro:hover{box-shadow:0 6px 32px rgba(167,139,250,0.5);transform:translateY(-1px);}
+
+/* ── ALPHA LAUNCH (19-dez-2026): Pro passa a CIANO (--accent), Alpha = VIOLETA (flagship) ── */
+.plan-name-pro{color:var(--accent);}
+.plan-price-pro{color:var(--accent);}
+.plan-badge-pro{color:var(--accent);border-color:rgba(0,212,255,0.4);background:rgba(0,212,255,0.1);}
+.plan-badge-pro::before{background:var(--accent);}
+.plan-divider-pro{background:rgba(0,212,255,0.25);}
+.pf-pro-item::before{color:var(--accent);}
+.plan-card-pro{background:linear-gradient(160deg,#0f1620 0%,#0c141b 100%);border-left-color:rgba(0,212,255,0.3);}
+.plan-card-pro::before{background:radial-gradient(ellipse at top right,rgba(0,212,255,0.08) 0%,transparent 60%);}
+.plan-btn-pro{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#04222b;box-shadow:0 4px 24px rgba(0,212,255,0.25);}
+.plan-btn-pro:hover{box-shadow:0 6px 32px rgba(0,212,255,0.45);transform:translateY(-1px);}
+
+/* Alpha — cartão flagship violeta */
+.plan-card-alpha{background:linear-gradient(160deg,#120d24 0%,#0e0a1c 100%);border-left:1px solid var(--pro-border);position:relative;}
+.plan-card-alpha::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top right,rgba(167,139,250,0.12) 0%,transparent 60%);pointer-events:none;}
+.plan-badge-alpha{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#7458e0,#4a2fb0);padding:5px 13px;border-radius:2px;margin-bottom:20px;width:fit-content;box-shadow:0 0 16px rgba(167,139,250,0.45);}
+.plan-name-alpha{color:#fff;display:flex;align-items:center;gap:8px;}
+.alpha-gsym{font-family:Georgia,'Times New Roman',serif;font-size:26px;color:#c7b3ff;line-height:1;filter:drop-shadow(0 0 7px rgba(167,139,250,0.6));}
+.plan-price-alpha{color:#fff;}
+.plan-divider-alpha{background:var(--pro-border);}
+.alpha-annual-always{font-size:11px;color:#b9a8ef;font-weight:600;margin-top:2px;}
+.alpha-sectlabel{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--pro);margin:4px 0 14px;}
+.alpha-xblocks{display:flex;flex-direction:column;gap:14px;margin-bottom:8px;}
+.alpha-xitem{display:flex;gap:10px;}
+.alpha-xa{font-family:Georgia,'Times New Roman',serif;font-weight:800;color:#c7b3ff;font-size:16px;flex-shrink:0;line-height:1.3;filter:drop-shadow(0 0 5px rgba(167,139,250,0.5));}
+.alpha-xtitle{font-size:13px;font-weight:800;color:#fff;margin-bottom:3px;line-height:1.3;}
+.alpha-xd{font-size:11.5px;line-height:1.5;color:#cfc8e6;}
+.alpha-progrid{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;margin:2px 0 4px;}
+.alpha-progrid span{display:flex;gap:7px;font-size:11.5px;line-height:1.3;color:var(--text-dim);align-items:flex-start;}
+.alpha-progrid span::before{content:'✓';color:var(--pro);font-weight:800;font-size:11px;flex-shrink:0;margin-top:1px;}
+.plan-btn-alpha{background:linear-gradient(135deg,#7458e0,#4a2fb0);color:#fff;border:none;box-shadow:0 4px 24px rgba(167,139,250,0.35);}
+.plan-btn-alpha:hover{box-shadow:0 6px 32px rgba(167,139,250,0.55);transform:translateY(-1px);}
+@media(max-width:768px){.alpha-progrid{grid-template-columns:1fr;}}
 .plan-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;}
 .plan-cta-note{font-size:12px;color:rgba(255,255,255,0.5);text-align:center;line-height:1.4;}
 .plan-cta-link{display:block;text-align:center;font-size:12px;color:var(--accent);text-decoration:underline;opacity:0.7;}
@@ -1373,9 +1407,8 @@ footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px
           <li class="pf-yes pf-pro-item" data-i18n-html="ppf.ai"><strong>AI News Analysis</strong> with full-article impact summary</li>
           <li class="pf-yes pf-pro-item" data-i18n-html="ppf.hsearch"><strong>Historical News Search</strong> by keyword, asset and date</li>
           <li class="pf-yes pf-pro-item" data-i18n-html="ppf.insiders"><strong>Insider Trades</strong> from SEC Form 4 (CEO and CFO buys, sells)</li>
-          <li class="pf-yes pf-pro-item" data-i18n-html="ppf.playbook"><strong>AI Daily Playbook</strong> with 3 to 5 trade setups every morning</li>
+          <li class="pf-yes pf-pro-item" data-i18n-html="ppf.briefing"><strong>AI Daily Briefing</strong> with the market-open read every morning</li>
           <li class="pf-yes pf-pro-item" data-i18n="ppf.adfree">100% ad-free, no upgrade prompts</li>
-          <li class="pf-yes pf-pro-item" data-i18n="ppf.support">Priority support</li>
         </ul>
         <div class="plan-foot">
           <a href="/login?plan=pro" class="plan-btn plan-btn-pro" id="pro-cta" data-i18n="plan.pro_btn">Get Pro Access</a>
@@ -1384,31 +1417,54 @@ footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px
         </div>
       </div>
 
-      <!-- TELEGRAM PREMIUM (standalone €19/mo SKU, separate from TNT Pro) -->
-      <div class="plan-card plan-card-tgpremium" itemscope itemtype="https://schema.org/Offer">
-        <div class="plan-badge-tgpremium" data-i18n="plan.tgp_badge">📲 Standalone Add-on</div>
-        <div class="plan-name plan-name-tgpremium" itemprop="name">Telegram Premium</div>
-        <div class="plan-price plan-price-tgpremium">€<span itemprop="price">19</span></div>
-        <div class="plan-price-sub" data-i18n="plan.per_month">/month</div>
-        <div class="plan-annual-note" data-i18n="plan.tgp_note">Cancel anytime, 1-click via Stripe</div>
-        <div class="plan-vat-note" data-i18n="plan.vat_note">VAT added at checkout where applicable · Billed in EUR</div>
-        <div class="plan-divider"></div>
-        <p class="plan-desc" data-i18n="plan.tgp_desc">Every real-time market headline pushed to your phone. Standalone product, works without TNT Pro. Sub-second delivery on central bank and macro releases.</p>
-        <ul class="plan-features" aria-label="Telegram Premium features">
-          <li class="pf-yes pf-pro-item" data-i18n-html="tgpf.all"><strong>Every HIGH-impact headline</strong> from 30+ sources, no filtering</li>
-          <li class="pf-yes pf-pro-item" data-i18n-html="tgpf.subsec"><strong>Sub-second delivery</strong> on FOMC, ECB, BoE, BoJ, RBA, Copom and EIA</li>
-          <li class="pf-yes pf-pro-item" data-i18n="tgpf.macro">NFP, CPI and macro release coverage</li>
-          <li class="pf-yes pf-pro-item" data-i18n-html="tgpf.zero"><strong>Zero ads, zero delay, zero filler</strong></li>
-          <li class="pf-yes pf-pro-item" data-i18n="tgpf.watchlist">Optional personal watchlist filter</li>
-          <li class="pf-yes pf-pro-item" data-i18n-html="tgpf.unlim"><strong>Unlimited alerts</strong> with no daily cap</li>
-          <li class="pf-yes pf-pro-item" data-i18n="tgpf.direct">Direct line to the team</li>
-        </ul>
+      <!-- ALPHA (tier flagship €125/mes +IVA, sem trial) — lancamento 19-dez-2026.
+           CTA -> /login?plan=alpha (mensal) / ?plan=alpha&checkout=annual (anual via toggle). -->
+      <div class="plan-card plan-card-alpha" itemscope itemtype="https://schema.org/Offer">
+        <div class="plan-badge-alpha" data-i18n="plan.alpha_badge">Most Complete</div>
+        <div class="plan-name plan-name-alpha" itemprop="name"><span class="alpha-gsym">&#945;</span>Alpha</div>
+        <div class="plan-price plan-price-alpha">&euro;<span id="alpha-price" itemprop="price">125</span></div>
+        <div class="plan-price-sub" id="alpha-period" data-i18n="plan.per_month">/month</div>
+        <div class="alpha-annual-always" data-i18n="plan.alpha_annual_note">&euro;1,250/year · 2 months free</div>
+        <div class="plan-vat-note" data-i18n="plan.alpha_vat">&euro;125/month + VAT · Billed in EUR · No trial</div>
+        <div class="plan-divider plan-divider-alpha"></div>
+        <div class="alpha-sectlabel" data-i18n="plan.alpha_excl">Alpha only</div>
+        <div class="alpha-xblocks">
+          <div class="alpha-xitem"><span class="alpha-xa">&#945;</span><div><div class="alpha-xtitle" data-i18n="apf.deskread_t">Desk Read on every headline</div><div class="alpha-xd" data-i18n="apf.deskread_d">Thesis, mechanism, what the market underprices and what invalidates the idea, with live prices and source links.</div></div></div>
+          <div class="alpha-xitem"><span class="alpha-xa">&#945;</span><div><div class="alpha-xtitle" data-i18n="apf.positions_t">Tied to your positions</div><div class="alpha-xd" data-i18n="apf.positions_d">Add your portfolio and Alpha gives you value, P&amp;L and what each headline means for what you hold.</div></div></div>
+          <div class="alpha-xitem"><span class="alpha-xa">&#945;</span><div><div class="alpha-xtitle" data-i18n="apf.voice_t">Ask by voice, 24/7</div><div class="alpha-xd" data-i18n="apf.voice_d">Chat or voice, in 6 languages, grounded in the market. Reads the answer back to you out loud.</div></div></div>
+        </div>
+        <div class="alpha-sectlabel" data-i18n="plan.alpha_proincl">+ Everything Pro includes</div>
+        <div class="alpha-progrid">
+          <span data-i18n="apg.realtime">Real-time feed</span>
+          <span data-i18n="apg.macro">Macro &amp; Bonds Hub</span>
+          <span data-i18n="apg.earnings">Earnings Calendar</span>
+          <span data-i18n="apg.cb">Central Banks</span>
+          <span data-i18n="apg.sentiment">Market Sentiment</span>
+          <span data-i18n="apg.squawk">Live Squawk</span>
+          <span data-i18n="apg.tv">Live Financial TV</span>
+          <span data-i18n="apg.screener">Market Screener</span>
+          <span data-i18n="apg.ai">AI News Analysis</span>
+          <span data-i18n="apg.hsearch">Historical Search</span>
+          <span data-i18n="apg.insiders">Insider Trades</span>
+          <span data-i18n="apg.briefing">Daily Briefing</span>
+        </div>
         <div class="plan-foot">
-          <a href="https://app.tradingnewsterminal.com/telegram" class="plan-btn plan-btn-tgpremium" data-i18n="plan.tgp_btn">Subscribe €19/mo</a>
-          <div class="plan-cta-note" data-i18n="plan.tgp_foot">Separate from TNT Pro, most pros use both</div>
-          <a href="https://t.me/tradingnewsterminal" target="_blank" rel="noopener" class="plan-cta-link" data-i18n="plan.tgp_free">Or join the free channel (15 min delay)</a>
+          <a href="/login?plan=alpha" class="plan-btn plan-btn-alpha" id="alpha-cta" data-i18n="plan.alpha_btn">Get Alpha</a>
+          <div class="plan-cta-note" data-i18n="plan.alpha_cta_note">&euro;125/month + VAT · Cancel anytime</div>
         </div>
       </div>
+
+      <!-- TELEGRAM PREMIUM: removido da grelha no lancamento Alpha (grelha passou a 3 tiers Basic/Pro/Alpha).
+           Produto €19/mes continua vivo em app.tradingnewsterminal.com/telegram. Reposicao: descomentar este bloco.
+      <div class="plan-card plan-card-tgpremium" itemscope itemtype="https://schema.org/Offer">
+        <div class="plan-badge-tgpremium" data-i18n="plan.tgp_badge">Standalone Add-on</div>
+        <div class="plan-name plan-name-tgpremium" itemprop="name">Telegram Premium</div>
+        <div class="plan-price plan-price-tgpremium">EUR <span itemprop="price">19</span></div>
+        <div class="plan-price-sub" data-i18n="plan.per_month">/month</div>
+        <div class="plan-desc" data-i18n="plan.tgp_desc">Every real-time market headline pushed to your phone.</div>
+        <a href="https://app.tradingnewsterminal.com/telegram" class="plan-btn plan-btn-tgpremium" data-i18n="plan.tgp_btn">Subscribe</a>
+      </div>
+      -->
     </div>
   </div>
 </section>
@@ -2080,6 +2136,19 @@ const _LS = {
     'ppf.insiders':'<strong>Insider Trades</strong> from SEC Form 4 (CEO and CFO buys, sells)',
     'ppf.playbook':'<strong>AI Daily Playbook</strong> with 3 to 5 trade setups every morning',
     'ppf.adfree':'100% ad-free, no upgrade prompts','ppf.support':'Priority support',
+    'ppf.briefing':'<strong>AI Daily Briefing</strong> with the market-open read every morning',
+    'plan.alpha_badge':'Most Complete','plan.per_year':'/year',
+    'plan.alpha_annual_note':'€1,250/year · 2 months free',
+    'plan.alpha_vat':'€125/month + VAT · Billed in EUR · No trial',
+    'plan.alpha_excl':'Alpha only','plan.alpha_proincl':'+ Everything Pro includes',
+    'plan.alpha_btn':'Get Alpha','plan.alpha_cta_note':'€125/month + VAT · Cancel anytime',
+    'apf.deskread_t':'Desk Read on every headline',
+    'apf.deskread_d':'Thesis, mechanism, what the market underprices and what invalidates the idea, with live prices and source links.',
+    'apf.positions_t':'Tied to your positions',
+    'apf.positions_d':'Add your portfolio and Alpha gives you value, P&L and what each headline means for what you hold.',
+    'apf.voice_t':'Ask by voice, 24/7',
+    'apf.voice_d':'Chat or voice, in 6 languages, grounded in the market. Reads the answer back to you out loud.',
+    'apg.realtime':'Real-time feed','apg.macro':'Macro & Bonds Hub','apg.earnings':'Earnings Calendar','apg.cb':'Central Banks','apg.sentiment':'Market Sentiment','apg.squawk':'Live Squawk','apg.tv':'Live Financial TV','apg.screener':'Market Screener','apg.ai':'AI News Analysis','apg.hsearch':'Historical Search','apg.insiders':'Insider Trades','apg.briefing':'Daily Briefing',
     'plan.tgp_badge':'📲 Standalone Add-on',
     'plan.tgp_note':'Cancel anytime, 1-click via Stripe',
     'plan.tgp_desc':'Every real-time market headline pushed to your phone. Standalone product, works without TNT Pro. Sub-second delivery on central bank and macro releases.',
@@ -2313,6 +2382,19 @@ const _LS = {
     'ppf.insiders':'<strong>Trades de Insiders</strong> do SEC Form 4 (compras e vendas de CEO e CFO)',
     'ppf.playbook':'<strong>AI Playbook Diário</strong> com 3 a 5 setups de trade todas as manhãs',
     'ppf.adfree':'100% sem anúncios, sem pedidos de upgrade','ppf.support':'Suporte prioritário',
+    'ppf.briefing':'<strong>Briefing diário por IA</strong> com a leitura da abertura todas as manhãs',
+    'plan.alpha_badge':'O mais completo','plan.per_year':'/ano',
+    'plan.alpha_annual_note':'€1.250/ano · 2 meses grátis',
+    'plan.alpha_vat':'€125/mês + IVA · Faturado em EUR · Sem trial',
+    'plan.alpha_excl':'Só no Alpha','plan.alpha_proincl':'+ Tudo o que o Pro inclui',
+    'plan.alpha_btn':'Passar a Alpha','plan.alpha_cta_note':'€125/mês + IVA · Cancela quando quiseres',
+    'apf.deskread_t':'Leitura de Mesa em cada notícia',
+    'apf.deskread_d':'Tese, mecanismo, o que o mercado subestima e o que invalida a ideia, com preços ao vivo e links à fonte.',
+    'apf.positions_t':'Ligado às tuas posições',
+    'apf.positions_d':'Mete a carteira e o Alpha dá-te valor, P&L e o que cada notícia significa para o que tens aberto.',
+    'apf.voice_t':'Pergunta por voz, 24/7',
+    'apf.voice_d':'Chat ou voz, em 6 línguas, fundamentado no mercado. Lê-te a resposta em voz alta.',
+    'apg.realtime':'Feed em tempo real','apg.macro':'Hub Macro e Obrigações','apg.earnings':'Calendário de Earnings','apg.cb':'Bancos Centrais','apg.sentiment':'Sentimento de Mercado','apg.squawk':'Squawk ao vivo','apg.tv':'TV Financeira ao vivo','apg.screener':'Market Screener','apg.ai':'Análise por IA','apg.hsearch':'Pesquisa histórica','apg.insiders':'Insider Trades','apg.briefing':'Briefing diário',
     'plan.tgp_badge':'📲 Add-on Independente',
     'plan.tgp_note':'Cancela quando quiseres, 1-click via Stripe',
     'plan.tgp_desc':'Cada manchete de mercado em tempo real enviada para o telemóvel. Produto independente, funciona sem TNT Pro. Entrega sub-segundo em decisões de bancos centrais e releases macro.',
@@ -2542,6 +2624,19 @@ const _LS = {
     'ppf.insiders':'<strong>Trades de Insiders</strong> del SEC Form 4 (compras y ventas de CEO y CFO)',
     'ppf.playbook':'<strong>AI Playbook Diario</strong> con 3 a 5 setups de trade cada mañana',
     'ppf.adfree':'100% sin anuncios, sin solicitudes de upgrade','ppf.support':'Soporte prioritario',
+    'ppf.briefing':'<strong>Briefing diario por IA</strong> con la lectura de la apertura cada mañana',
+    'plan.alpha_badge':'El más completo','plan.per_year':'/año',
+    'plan.alpha_annual_note':'€1.250/año · 2 meses gratis',
+    'plan.alpha_vat':'€125/mes + IVA · Facturado en EUR · Sin prueba',
+    'plan.alpha_excl':'Solo en Alpha','plan.alpha_proincl':'+ Todo lo que incluye Pro',
+    'plan.alpha_btn':'Pasar a Alpha','plan.alpha_cta_note':'€125/mes + IVA · Cancela cuando quieras',
+    'apf.deskread_t':'Lectura de Mesa en cada noticia',
+    'apf.deskread_d':'Tesis, mecanismo, lo que el mercado subestima y lo que invalida la idea, con precios en vivo y enlaces a la fuente.',
+    'apf.positions_t':'Conectado a tus posiciones',
+    'apf.positions_d':'Añade tu cartera y Alpha te da valor, P&L y lo que cada noticia significa para lo que tienes abierto.',
+    'apf.voice_t':'Pregunta por voz, 24/7',
+    'apf.voice_d':'Chat o voz, en 6 idiomas, fundamentado en el mercado. Te lee la respuesta en voz alta.',
+    'apg.realtime':'Feed en tiempo real','apg.macro':'Hub Macro y Bonos','apg.earnings':'Calendario de Earnings','apg.cb':'Bancos Centrales','apg.sentiment':'Sentimiento de Mercado','apg.squawk':'Squawk en vivo','apg.tv':'TV Financiera en vivo','apg.screener':'Market Screener','apg.ai':'Análisis por IA','apg.hsearch':'Búsqueda histórica','apg.insiders':'Insider Trades','apg.briefing':'Briefing diario',
     'plan.tgp_badge':'📲 Add-on Independiente',
     'plan.tgp_note':'Cancela cuando quieras, 1-click vía Stripe',
     'plan.tgp_desc':'Cada titular de mercado en tiempo real enviado a tu móvil. Producto independiente, funciona sin TNT Pro. Entrega sub-segundo en decisiones de bancos centrales y releases macro.',
@@ -2764,6 +2859,19 @@ const _LS = {
     'ppf.playbook':'<strong>AI Playbook Quotidien</strong> avec 3 à 5 setups de trade chaque matin',
     'ppf.sources':'Couverture complète des sources',
     'ppf.adfree':'100% sans publicité, sans sollicitations','ppf.support':'Support prioritaire',
+    'ppf.briefing':'<strong>Briefing quotidien par IA</strong> avec la lecture de l\'ouverture chaque matin',
+    'plan.alpha_badge':'Le plus complet','plan.per_year':'/an',
+    'plan.alpha_annual_note':'1 250 €/an · 2 mois offerts',
+    'plan.alpha_vat':'125 €/mois + TVA · Facturé en EUR · Sans essai',
+    'plan.alpha_excl':'Alpha uniquement','plan.alpha_proincl':'+ Tout ce qu\'inclut Pro',
+    'plan.alpha_btn':'Passer à Alpha','plan.alpha_cta_note':'125 €/mois + TVA · Annulable à tout moment',
+    'apf.deskread_t':'Lecture de Marché sur chaque actualité',
+    'apf.deskread_d':'Thèse, mécanisme, ce que le marché sous-estime et ce qui invalide l\'idée, avec prix en direct et liens vers la source.',
+    'apf.positions_t':'Lié à vos positions',
+    'apf.positions_d':'Ajoutez votre portefeuille et Alpha vous donne la valeur, le P&L et ce que chaque actualité signifie pour vos positions ouvertes.',
+    'apf.voice_t':'Demandez à la voix, 24/7',
+    'apf.voice_d':'Chat ou voix, en 6 langues, ancré dans le marché. Vous lit la réponse à voix haute.',
+    'apg.realtime':'Flux en temps réel','apg.macro':'Hub Macro et Obligations','apg.earnings':'Calendrier des Résultats','apg.cb':'Banques Centrales','apg.sentiment':'Sentiment de Marché','apg.squawk':'Squawk en direct','apg.tv':'TV Financière en direct','apg.screener':'Market Screener','apg.ai':'Analyse par IA','apg.hsearch':'Recherche historique','apg.insiders':'Insider Trades','apg.briefing':'Briefing quotidien',
     'plan.tgp_badge':'📲 Module Complémentaire',
     'plan.tgp_note':'Annulez à tout moment, 1-clic via Stripe',
     'plan.tgp_desc':'Chaque titre de marché en temps réel envoyé sur votre mobile. Produit autonome, fonctionne sans TNT Pro. Livraison sub-seconde sur les décisions de banques centrales et releases macro.',
@@ -2985,6 +3093,19 @@ const _LS = {
     'ppf.insiders':'<strong>Insider-Trades</strong> aus SEC Form 4 (CEO und CFO Käufe und Verkäufe)',
     'ppf.playbook':'<strong>KI Tägliches Playbook</strong> mit 3 bis 5 Trade-Setups jeden Morgen',
     'ppf.adfree':'100% werbefrei, keine Upgrade-Aufforderungen','ppf.support':'Prioritätssupport',
+    'ppf.briefing':'<strong>Tägliches KI-Briefing</strong> mit der Eröffnungs-Einschätzung jeden Morgen',
+    'plan.alpha_badge':'Am umfassendsten','plan.per_year':'/Jahr',
+    'plan.alpha_annual_note':'1.250 €/Jahr · 2 Monate gratis',
+    'plan.alpha_vat':'125 €/Monat + MwSt. · Abrechnung in EUR · Keine Testphase',
+    'plan.alpha_excl':'Nur bei Alpha','plan.alpha_proincl':'+ Alles aus Pro',
+    'plan.alpha_btn':'Zu Alpha wechseln','plan.alpha_cta_note':'125 €/Monat + MwSt. · Jederzeit kündbar',
+    'apf.deskread_t':'Desk Read zu jeder Nachricht',
+    'apf.deskread_d':'These, Mechanismus, was der Markt unterschätzt und was die Idee widerlegt, mit Live-Kursen und Quellenlinks.',
+    'apf.positions_t':'Mit deinen Positionen verknüpft',
+    'apf.positions_d':'Füge dein Portfolio hinzu und Alpha liefert Wert, P&L und was jede Nachricht für deine offenen Positionen bedeutet.',
+    'apf.voice_t':'Frag per Sprache, 24/7',
+    'apf.voice_d':'Chat oder Sprache, in 6 Sprachen, im Markt verankert. Liest dir die Antwort laut vor.',
+    'apg.realtime':'Echtzeit-Feed','apg.macro':'Makro- & Anleihen-Hub','apg.earnings':'Earnings-Kalender','apg.cb':'Zentralbanken','apg.sentiment':'Marktstimmung','apg.squawk':'Live-Squawk','apg.tv':'Live-Finanz-TV','apg.screener':'Market Screener','apg.ai':'KI-Nachrichtenanalyse','apg.hsearch':'Historische Suche','apg.insiders':'Insider-Trades','apg.briefing':'Tägliches Briefing',
     'plan.tgp_badge':'📲 Eigenständiges Add-on',
     'plan.tgp_note':'Jederzeit kündbar, 1-Klick via Stripe',
     'plan.tgp_desc':'Jede Echtzeit-Markt-Schlagzeile auf deinem Handy. Eigenständiges Produkt, funktioniert ohne TNT Pro. Sub-Sekunden-Lieferung bei Zentralbank-Entscheidungen und Makro-Releases.',
@@ -3206,6 +3327,19 @@ const _LS = {
     'ppf.insiders':'<strong>Trade degli Insider</strong> dal SEC Form 4 (acquisti e vendite CEO e CFO)',
     'ppf.playbook':'<strong>AI Playbook Giornaliero</strong> con 3 a 5 setup di trade ogni mattina',
     'ppf.adfree':'100% senza pubblicità, nessuna sollecitazione di upgrade','ppf.support':'Supporto prioritario',
+    'ppf.briefing':'<strong>Briefing giornaliero con IA</strong> con la lettura dell\'apertura ogni mattina',
+    'plan.alpha_badge':'Il più completo','plan.per_year':'/anno',
+    'plan.alpha_annual_note':'€1.250/anno · 2 mesi gratis',
+    'plan.alpha_vat':'€125/mese + IVA · Fatturato in EUR · Nessuna prova',
+    'plan.alpha_excl':'Solo in Alpha','plan.alpha_proincl':'+ Tutto ciò che include Pro',
+    'plan.alpha_btn':'Passa ad Alpha','plan.alpha_cta_note':'€125/mese + IVA · Disdici quando vuoi',
+    'apf.deskread_t':'Lettura di Mercato su ogni notizia',
+    'apf.deskread_d':'Tesi, meccanismo, ciò che il mercato sottovaluta e ciò che invalida l\'idea, con prezzi live e link alla fonte.',
+    'apf.positions_t':'Collegato alle tue posizioni',
+    'apf.positions_d':'Aggiungi il portafoglio e Alpha ti dà valore, P&L e cosa significa ogni notizia per ciò che hai aperto.',
+    'apf.voice_t':'Chiedi a voce, 24/7',
+    'apf.voice_d':'Chat o voce, in 6 lingue, ancorato al mercato. Ti legge la risposta ad alta voce.',
+    'apg.realtime':'Feed in tempo reale','apg.macro':'Hub Macro e Obbligazioni','apg.earnings':'Calendario Earnings','apg.cb':'Banche Centrali','apg.sentiment':'Sentiment di Mercato','apg.squawk':'Squawk live','apg.tv':'TV Finanziaria live','apg.screener':'Market Screener','apg.ai':'Analisi con IA','apg.hsearch':'Ricerca storica','apg.insiders':'Insider Trades','apg.briefing':'Briefing giornaliero',
     'plan.tgp_badge':'📲 Add-on Indipendente',
     'plan.tgp_note':'Cancella quando vuoi, 1-click via Stripe',
     'plan.tgp_desc':'Ogni titolo di mercato in tempo reale inviato al tuo cellulare. Prodotto autonomo, funziona senza TNT Pro. Consegna sub-secondo su decisioni di banche centrali e release macro.',
@@ -3422,6 +3556,9 @@ function setBilling(mode) {
   // O botão Pro passa a levar ao checkout ANUAL quando o toggle está em Anual (deep-link ?checkout=annual)
   const _cta = document.getElementById('pro-cta');
   if (_cta) _cta.setAttribute('href', isAnnual ? '/login?checkout=annual' : '/login?plan=pro');
+  // Alpha: preço mostrado fica €125/mês fixo (o anual está sempre na sub-linha); o toggle muda só o destino do checkout.
+  const _actaA = document.getElementById('alpha-cta');
+  if (_actaA) _actaA.setAttribute('href', isAnnual ? '/login?plan=alpha&checkout=annual' : '/login?plan=alpha');
 }
 
 function toggleFaq(el) {
