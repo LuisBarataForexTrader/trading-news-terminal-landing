@@ -904,7 +904,7 @@ function _gclid() {
     return m ? decodeURIComponent(m[1]) : '';
   } catch(_) { return ''; }
 }
-// ── FIRST-TOUCH ORIGIN (referrer host + UTM) — guarda na 1a visita, envia no signup ──
+// ── FIRST-TOUCH ORIGIN (referrer host + UTM): guarda na 1a visita, envia no signup ──
 (function() {
   try {
     var _p = new URLSearchParams(location.search);
@@ -942,7 +942,7 @@ const ANNUAL_FROM_URL = (_params.get('checkout') || '').toLowerCase() === 'annua
 const PRO_PENDING    = localStorage.getItem('pendingPro') === '1';
 const TRIAL_PENDING  = localStorage.getItem('pendingTrial') === '1';
 // ── Alpha (tier premium €125/mes +IVA, SEM trial): ?plan=alpha (+ &checkout=annual p/ €1250/ano).
-// Ramo ADITIVO — nao mexe no fluxo Pro. Um utilizador que ja e pro/trial NAO vai a novo checkout
+// Ramo ADITIVO: nao mexe no fluxo Pro. Um utilizador que ja e pro/trial NAO vai a novo checkout
 // (alreadyPro protege de dupla subscricao; Pro->Alpha e' o upgrade self-serve, separado).
 const ALPHA_FROM_URL = _params.get('plan') === 'alpha';
 const ALPHA_ANNUAL   = ALPHA_FROM_URL && (_params.get('checkout') || '').toLowerCase() === 'annual';
