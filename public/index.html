@@ -596,6 +596,24 @@ section { padding:100px 24px; }
 .plan-btn-alpha{background:linear-gradient(135deg,#7458e0,#4a2fb0);color:#fff;border:none;box-shadow:0 4px 24px rgba(167,139,250,0.35);}
 .plan-btn-alpha:hover{box-shadow:0 6px 32px rgba(167,139,250,0.55);transform:translateY(-1px);}
 @media(max-width:768px){.alpha-progrid{grid-template-columns:1fr;}}
+
+/* CTA recap -> 3 tiers (Pro ciano scoped, Alpha violeta). Prefixo .cta-section p/ ganhar ao CSS original do CTA que vem depois no ficheiro. */
+.cta-section .cta-dual{grid-template-columns:1fr 1fr 1fr;max-width:1040px;}
+@media(max-width:900px){.cta-section .cta-dual{grid-template-columns:1fr;max-width:440px;}}
+.cta-section .cta-card-pro{background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(0,153,204,0.05));border:1px solid rgba(0,212,255,0.3);}
+.cta-section .cta-card-pro::before{background:linear-gradient(90deg,var(--accent2),var(--accent),var(--accent2));}
+.cta-section .cta-card-pro .cta-card-badge{color:var(--accent);background:rgba(0,212,255,0.12);border:1px solid rgba(0,212,255,0.25);}
+.cta-section .cta-card-pro .cta-card-features li::before{color:var(--accent);}
+.cta-section .cta-card-pro .btn-pro{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#04222b;box-shadow:0 0 32px rgba(0,212,255,0.3);}
+.cta-section .cta-card-pro .btn-pro:hover{box-shadow:0 4px 40px rgba(0,212,255,0.5);}
+.cta-section .cta-card-alpha{background:linear-gradient(135deg,rgba(116,88,224,0.16),rgba(74,47,176,0.06));border:1px solid var(--pro-border);position:relative;overflow:hidden;}
+.cta-section .cta-card-alpha::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#7458e0,#a78bfa,#7458e0);}
+.cta-section .cta-card-alpha .cta-card-badge{color:#fff;background:linear-gradient(135deg,#7458e0,#4a2fb0);border:none;}
+.cta-section .cta-card-alpha .cta-card-price{color:#fff;}
+.cta-section .cta-card-alpha .cta-gsym{font-family:Georgia,'Times New Roman',serif;font-size:26px;color:#c7b3ff;filter:drop-shadow(0 0 6px rgba(167,139,250,0.5));}
+.cta-section .cta-card-alpha .cta-card-features li::before{color:var(--pro);}
+.cta-section .cta-card-alpha .btn-alpha{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 32px;background:linear-gradient(135deg,#7458e0,#4a2fb0);color:#fff;font-family:var(--font);font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;border:none;border-radius:3px;text-decoration:none;box-shadow:0 0 32px rgba(167,139,250,0.3);transition:all .2s;}
+.cta-section .cta-card-alpha .btn-alpha:hover{box-shadow:0 4px 40px rgba(167,139,250,0.5);transform:translateY(-2px);}
 .plan-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;}
 .plan-cta-note{font-size:12px;color:rgba(255,255,255,0.5);text-align:center;line-height:1.4;}
 .plan-cta-link{display:block;text-align:center;font-size:12px;color:var(--accent);text-decoration:underline;opacity:0.7;}
@@ -1846,7 +1864,7 @@ footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px
       <!-- Pro card -->
       <div class="cta-card cta-card-pro">
         <div class="cta-card-badge" data-i18n="cta.pro_badge">Pro, €40/month</div>
-        <div class="cta-card-price" style="color:#a78bfa;">€40 <span data-i18n="cta.per_month">/ month</span></div>
+        <div class="cta-card-price" style="color:var(--accent);">€40 <span data-i18n="cta.per_month">/ month</span></div>
         <p class="cta-card-desc" data-i18n="cta.pro_desc">Full professional suite. Real-time data, all tools, zero ads.</p>
         <ul class="cta-card-features">
           <li data-i18n-html="cta.p1"><strong>Real-time</strong> zero-delay news</li>
@@ -1854,11 +1872,25 @@ footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px
           <li data-i18n="cta.p3">Central Banks Tracker · Sentiment</li>
           <li data-i18n="cta.p4">Market Screener, 6 asset classes</li>
           <li data-i18n="cta.p5">Live Squawk · 7 TV channels · Ad-free</li>
-          <li data-i18n="cta.p6">Telegram mobile alerts</li>
+          <li data-i18n="apg.briefing">Daily Briefing</li>
         </ul>
         <a href="/login?plan=pro" class="btn-pro" data-i18n="plan.pro_btn">Get Pro Access →</a>
         <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:8px;text-align:center" data-i18n="pricing.trial_note">€40/month + VAT · Cancel anytime</div>
         <a href="/login?plan=trial" style="display:block;text-align:center;font-size:12px;color:var(--accent);margin-top:8px;text-decoration:underline;opacity:0.7" data-i18n="pricing.subscribe_now">Or try free for 5 days →</a>
+      </div>
+      <!-- Alpha card (recap) -->
+      <div class="cta-card cta-card-alpha">
+        <div class="cta-card-badge" data-i18n="cta.alpha_badge">Alpha, &euro;125/month</div>
+        <div class="cta-card-price"><span class="cta-gsym">&#945;</span> &euro;125 <span data-i18n="cta.per_month">/ month</span></div>
+        <p class="cta-card-desc" data-i18n="cta.alpha_desc">Your private market strategist: desk read, your positions and voice, 24/7.</p>
+        <ul class="cta-card-features">
+          <li data-i18n="apf.deskread_t">Desk Read on every headline</li>
+          <li data-i18n="apf.positions_t">Tied to your positions</li>
+          <li data-i18n="apf.voice_t">Ask by voice, 24/7</li>
+          <li data-i18n="plan.alpha_proincl">+ Everything Pro includes</li>
+        </ul>
+        <a href="/login?plan=alpha" class="btn-alpha" data-i18n="plan.alpha_btn">Get Alpha</a>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:8px;text-align:center" data-i18n="plan.alpha_cta_note">&euro;125/month + VAT · Cancel anytime</div>
       </div>
     </div>
     <p class="cta-note" style="margin-top:28px;" data-i18n="cta.note">Works in Chrome, Firefox, Safari, Edge · No installation required</p>
@@ -2249,6 +2281,8 @@ const _LS = {
     'cta.p4':'Market Screener, 6 asset classes',
     'cta.p5':'Live Squawk · 7 TV channels · Ad-free',
     'cta.p6':'Telegram mobile alerts',
+    'cta.alpha_badge':'Alpha, €125/month',
+    'cta.alpha_desc':'Your private market strategist: desk read, your positions and voice, 24/7.',
     'cta.note':'Works in Chrome, Firefox, Safari, Edge · No installation required',
     'footer.brand_tagline':'Professional real-time financial news terminal for forex, crypto and macro traders. Live economic calendar, squawk box, TradingView charts and live TV in one place.',
     'footer.col_product':'Product','footer.open_terminal':'Open Terminal',
@@ -2495,6 +2529,8 @@ const _LS = {
     'cta.p4':'Screener de Mercado, 6 classes de ativos',
     'cta.p5':'Squawk Ao Vivo · 7 canais TV · Sem anúncios',
     'cta.p6':'Alertas Telegram · Filtros por ativo',
+    'cta.alpha_badge':'Alpha, €125/mês',
+    'cta.alpha_desc':'O teu estratega de mercado privado: leitura de mesa, as tuas posições e voz, 24/7.',
     'cta.note':'Funciona no Chrome, Firefox, Safari, Edge · Sem instalação',
     'footer.brand_tagline':'Terminal profissional de notícias financeiras em tempo real para traders de forex, cripto e macro. Calendário económico ao vivo, squawk box, gráficos TradingView e TV num só lugar.',
     'footer.col_product':'Produto','footer.open_terminal':'Abrir Terminal',
@@ -2729,6 +2765,8 @@ const _LS = {
     'cta.p4':'Screener de Mercado, 6 clases de activos',
     'cta.p5':'Squawk en Vivo · 7 canales TV · Sin anuncios',
     'cta.p6':'Alertas Telegram · Filtros por activo',
+    'cta.alpha_badge':'Alpha, €125/mes',
+    'cta.alpha_desc':'Tu estratega de mercado privado: lectura de mesa, tus posiciones y voz, 24/7.',
     'cta.note':'Funciona en Chrome, Firefox, Safari, Edge · Sin instalación requerida',
     'footer.brand_tagline':'Terminal profesional de noticias financieras en tiempo real para traders de forex, cripto y macro.',
     'footer.col_product':'Producto','footer.open_terminal':'Abrir Terminal',
@@ -2964,6 +3002,8 @@ const _LS = {
     'cta.p4':'Screener de Marché, 6 classes d\'actifs',
     'cta.p5':'Squawk en Direct · 7 chaînes TV · Sans publicité',
     'cta.p6':'Alertes Telegram · Filtres par actif',
+    'cta.alpha_badge':'Alpha, 125 €/mois',
+    'cta.alpha_desc':'Votre stratège de marché privé : lecture de marché, vos positions et la voix, 24/7.',
     'cta.note':'Fonctionne sur Chrome, Firefox, Safari, Edge · Aucune installation requise',
     'footer.brand_tagline':'Terminal professionnel d\'actualités financières en temps réel pour les traders forex, crypto et macro.',
     'footer.col_product':'Produit','footer.open_terminal':'Ouvrir Terminal',
@@ -3198,6 +3238,8 @@ const _LS = {
     'cta.p4':'Marktscreener, 6 Asset-Klassen',
     'cta.p5':'Live-Squawk · 7 TV-Kanäle · Werbefrei',
     'cta.p6':'Telegram-Alarme · Asset-Filter',
+    'cta.alpha_badge':'Alpha, 125 €/Monat',
+    'cta.alpha_desc':'Dein privater Markt-Stratege: Desk Read, deine Positionen und Sprache, 24/7.',
     'cta.note':'Funktioniert in Chrome, Firefox, Safari, Edge · Keine Installation erforderlich',
     'footer.brand_tagline':'Professionelles Echtzeit-Finanznachrichten-Terminal für Forex-, Krypto- und Makro-Trader.',
     'footer.col_product':'Produkt','footer.open_terminal':'Terminal öffnen',
@@ -3432,6 +3474,8 @@ const _LS = {
     'cta.p4':'Screener di Mercato, 6 classi di attivi',
     'cta.p5':'Squawk in Diretta · 7 canali TV · Senza pubblicità',
     'cta.p6':'Avvisi Telegram · Filtri per asset',
+    'cta.alpha_badge':'Alpha, €125/mese',
+    'cta.alpha_desc':'Il tuo stratega di mercato privato: lettura di mercato, le tue posizioni e la voce, 24/7.',
     'cta.note':'Funziona in Chrome, Firefox, Safari, Edge · Nessuna installazione richiesta',
     'footer.brand_tagline':'Terminale professionale di notizie finanziarie in tempo reale per trader forex, cripto e macro.',
     'footer.col_product':'Prodotto','footer.open_terminal':'Apri Terminale',
