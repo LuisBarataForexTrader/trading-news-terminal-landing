@@ -1241,13 +1241,15 @@ async function handleLogin(e) {
       localStorage.removeItem('pendingPro');
       localStorage.removeItem('pendingTrial');
     }
+    // Alpha pedido por quem ja tem subscricao (Pro ou teste gratis): a app abre a janela que muda essa subscricao.
+    const _alphaInApp = (ALPHA_FROM_URL || ALPHA_PENDING) && alreadyPro;
     if ((TRIAL_FROM_URL || hasPendingTrial) && !alreadyPro) {
       // Show plan picker so user can choose Trial / Monthly / Annual
       localStorage.removeItem('pendingTrial');
       _showPlanPicker(data.token);
     } else if ((ALPHA_FROM_URL || ALPHA_PENDING) && !alreadyPro) {
       // Alpha: utilizador novo/Basic -> checkout do preco Alpha (mensal ou anual). Pro/trial cai no ramo
-      // seguinte via alreadyPro=true -> sem checkout (nao duplica subscricao; Pro->Alpha e' self-serve).
+      // seguinte via alreadyPro=true -> sem checkout (nao duplica subscricao): vai a app, com ?upgrade=alpha.
       localStorage.removeItem('pendingAlpha');
       const _alphaAnnual = ALPHA_ANNUAL || localStorage.getItem('pendingAlphaAnnual') === '1';
       localStorage.removeItem('pendingAlphaAnnual');
@@ -1257,11 +1259,12 @@ async function handleLogin(e) {
     } else {
       localStorage.removeItem('pendingPro');
       localStorage.removeItem('pendingTrial');
+      if (_alphaInApp) { localStorage.removeItem('pendingAlpha'); localStorage.removeItem('pendingAlphaAnnual'); }
       showMsg(_tl('msg.welcome.back'), 'success');
       const user = encodeURIComponent(JSON.stringify({id:data.id, email:data.email, name:data.name, plan:data.plan}));
       const _affR2 = (localStorage.getItem('aff_ref') || '').toUpperCase();
       const _affSuffix2 = _affR2 ? '&ref=' + encodeURIComponent(_affR2) : '';
-      setTimeout(() => { window.location.href = APP_URL + '#token=' + encodeURIComponent(data.token) + '&user=' + user + _affSuffix2; }, 800);
+      setTimeout(() => { window.location.href = APP_URL + (_alphaInApp ? '/?upgrade=alpha' : '') + '#token=' + encodeURIComponent(data.token) + '&user=' + user + _affSuffix2; }, 800);
     }
   } catch(err) {
     showMsg(_tl('msg.connection.error'), 'error');
