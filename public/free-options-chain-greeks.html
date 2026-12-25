@@ -15,8 +15,8 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Options Chain with Greeks, Delta, Gamma, Theta, Vega (Pro)</title>
-  <meta name="description" content="Live options chain for SPY, QQQ, NVDA, TSLA and 19+ tickers with Black-Scholes Greeks (Delta, Gamma, Theta, Vega). Buy/Sell highlight, ITM/OTM filter. Trading News Terminal Pro, 5-day free trial, no credit card.">
+  <title>How to Read an Options Chain: Delta, Gamma, Theta, Vega</title>
+  <meta name="description" content="Options chain guide with a worked example: calls, puts, strikes, bid and ask, open interest, implied volatility, and what Delta, Gamma, Theta and Vega tell you.">
   <link rel="canonical" href="https://www.tradingnewsterminal.com/free-options-chain-greeks">
 <link rel="alternate" hreflang="en" href="https://www.tradingnewsterminal.com/free-options-chain-greeks">
 <link rel="alternate" hreflang="en-US" href="https://www.tradingnewsterminal.com/free-options-chain-greeks">
@@ -25,18 +25,18 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
-  <meta property="og:title" content="Live Options Chain with Greeks, Delta, Gamma, Theta, Vega (Pro)">
-  <meta property="og:description" content="Live options chain for SPY, QQQ, NVDA, TSLA and 19+ tickers with Black-Scholes Greeks (Delta, Gamma, Theta, Vega). Buy/Sell highlight, ITM/OTM filter. Trading News Terminal Pro, 5-day free trial, no credit card.">
+  <meta property="og:title" content="How to Read an Options Chain: Delta, Gamma, Theta, Vega">
+  <meta property="og:description" content="Options chain guide with a worked example: calls, puts, strikes, bid and ask, open interest, implied volatility, and what Delta, Gamma, Theta and Vega tell you.">
   <meta property="og:url" content="https://www.tradingnewsterminal.com/free-options-chain-greeks">
   <meta property="og:image" content="https://www.tradingnewsterminal.com/og-image.png">
   <meta property="og:type" content="website">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Luís Barata, Trading News Terminal">
   <meta property="article:author" content="Luís Barata">
-  <meta property="article:modified_time" content="2026-05-31T12:00:00Z">
+  <meta property="article:modified_time" content="2026-12-25T12:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Live Options Chain with Greeks, Delta, Gamma, Theta, Vega (Pro)">
-  <meta name="twitter:description" content="Live options chain for SPY, QQQ, NVDA, TSLA and 19+ tickers with Black-Scholes Greeks (Delta, Gamma, Theta, Vega). Buy/Sell highlight, ITM/OTM filter. Trading News Terminal Pro, 5-day free trial, no credit card.">
+  <meta name="twitter:title" content="How to Read an Options Chain: Delta, Gamma, Theta, Vega">
+  <meta name="twitter:description" content="Options chain guide with a worked example: calls, puts, strikes, bid and ask, open interest, implied volatility, and what Delta, Gamma, Theta and Vega tell you.">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +47,7 @@
       "url": "https://www.tradingnewsterminal.com",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
-      "description": "Live options chain for SPY, QQQ, NVDA, TSLA and 19+ tickers with Black-Scholes Greeks (Delta, Gamma, Theta, Vega). Buy/Sell highlight, ITM/OTM filter. Trading News Terminal Pro, 5-day free trial, no credit card.",
+      "description": "Financial news terminal with impact-rated headlines, audio squawk, economic calendar and earnings calendar.",
       "offers": [
         {
           "@type": "Offer",
@@ -85,49 +85,49 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is the options chain really free?",
+          "name": "Does Trading News Terminal have an options chain?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It's included in Trading News Terminal Pro (€40/month) with a 5-day free trial, no credit card required to start. The Basic free-forever tier does not include the options chain."
+            "text": "Not at the moment. The terminal covers the news, the economic calendar, earnings and the squawk around your options trades. For option quotes, use your broker's chain."
           }
         },
         {
           "@type": "Question",
-          "name": "Where does the data come from?",
+          "name": "What is the difference between volume and open interest?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yahoo Finance via the public yfinance library. Delayed by ~15 minutes during market hours, real-time near open/close."
+            "text": "Volume counts the contracts traded today. Open interest counts the contracts that are still open, and it is updated once a day. High volume with low open interest often means new positions are being opened."
           }
         },
         {
           "@type": "Question",
-          "name": "Which Greeks are computed?",
+          "name": "Which Greek matters most?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Delta (always shown), Gamma, Theta (per day), Vega (per 1% IV). Rho is omitted because most traders ignore it for non-LEAPS positions."
+            "text": "It depends on the position. Gamma and Theta dominate options close to expiration, and Vega matters more in longer-dated ones. Delta shows your exposure to direction in both cases."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I filter by calls or puts only?",
+          "name": "Why did my option lose value when the stock moved my way?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes \u2014 the View toggle has BOTH / CALLS / PUTS. Useful when you only care about hedging downside (puts) or capturing upside (calls)."
+            "text": "Usually because implied volatility fell, time passed, or both, and together they outweighed the gain from Delta. It is common right after earnings."
           }
         },
         {
           "@type": "Question",
-          "name": "How fresh is the data?",
+          "name": "Are the Greeks exact?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Live mode refreshes every 5 seconds; default mode every 60 seconds. The 5-second mode is ideal for tracking IV crush after earnings or watching premium decay before expiration."
+            "text": "No. They are estimates from a pricing model, and they change as price, time and volatility change. Platforms can show slightly different values because they use different interest rates, dividends or models."
           }
         }
       ]
     }
   ]
 }
-  </script>
+</script>
   <style>
   :root {
     --bg: #0a0e14; --card: #0d1117; --border: #1e2a3a; --text: #e0e8f0; --muted: #8899aa;
@@ -200,11 +200,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Free Options Chain with Greeks, Live Delta, Gamma, Theta, Vega",
-  "description": "Live options chain for SPY, QQQ, NVDA, TSLA and 19+ tickers with Black-Scholes Greeks (Delta, Gamma, Theta, Vega). Buy/Sell highlight, ITM/OTM filter. Trading News Terminal Pro, 5-day free trial, no credit card.",
+  "headline": "How to Read an Options Chain: Delta, Gamma, Theta, Vega",
+  "description": "Options chain guide with a worked example: calls, puts, strikes, bid and ask, open interest, implied volatility, and what Delta, Gamma, Theta and Vega tell you.",
   "url": "https://www.tradingnewsterminal.com/free-options-chain-greeks",
   "datePublished": "2026-05-31T00:00:00Z",
-  "dateModified": "2026-05-31T12:00:00Z",
+  "dateModified": "2026-12-25T12:00:00Z",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -257,7 +257,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Live Options Chain with Greeks",
+      "name": "How to Read an Options Chain",
       "item": "https://www.tradingnewsterminal.com/free-options-chain-greeks"
     }
   ]
@@ -281,12 +281,13 @@
 
 <section class="hero">
   <div class="container">
-    <div class="hero-badge">Pro Feature</div>
-    <h1>Live <span>Options Chain</span> with Greeks</h1>
-    <p class="hero-sub">Real-time options chain with Black-Scholes Greeks (Delta, Gamma, Theta, Vega) for SPY, QQQ, NVDA, TSLA, AAPL, MSFT and 13+ more tickers. Buy/Sell side highlighting, ITM/OTM filter, ATM auto-scroll. Pro feature on Trading News Terminal, 5-day free trial, no credit card.</p>
+    <div class="hero-badge">Guide</div>
+    <h1>How to Read an <span>Options Chain</span> and the Greeks</h1>
+    <p class="hero-sub">What each column means, how Delta, Gamma, Theta and Vega behave, and a worked example with numbers. Free to read, no account needed.</p>
+    <p class="hero-sub" style="font-size:15px;max-width:640px;padding:14px 18px;border:1px solid var(--border);border-radius:8px;background:var(--card);">Trading News Terminal does not include an options chain at the moment. Use your broker's chain for quotes, and the terminal for the news and events that move them.</p>
 
     <p class="byline" style="font-size:13px;color:var(--muted, #8899aa);margin:18px auto 28px;max-width:640px;line-height:1.6;text-align:center;">
-      <span style="color:var(--accent, #00d4ff);font-weight:600;">Updated 31 May 2026</span>
+      <span style="color:var(--accent, #00d4ff);font-weight:600;">Updated 25 December 2026</span>
       &nbsp;·&nbsp; By <a href="https://www.tradingnewsterminal.com/about" style="color:var(--text);text-decoration:underline;text-decoration-color:rgba(0,212,255,0.35);text-underline-offset:3px;">Luís Barata</a>, founder of Trading News Terminal · 13+ years in macro &amp; FX markets
     </p>
     <div class="hero-ctas">
@@ -299,13 +300,13 @@
 
 <section>
   <div class="container">
-    <div class="section-label">What You Get</div>
-    <h2>Built for professional traders</h2>
+    <div class="section-label">Where We Help</div>
+    <h2>What the terminal adds for options traders</h2>
     <div class="cards">
-      <div class="card"><div class="card-icon">Δ</div><h3>Delta Always Visible</h3><p>Yellow column showing Delta from 0 to 1 for calls, 0 to -1 for puts. Computed via Black-Scholes server-side. No paid data source.</p></div>
-<div class="card"><div class="card-icon">Σ</div><h3>Greeks Toggle</h3><p>One click adds Gamma, Theta (daily decay $), and Vega columns. Risk-free rate uses current 10Y treasury yield.</p></div>
-<div class="card"><div class="card-icon">⇄</div><h3>Buy/Sell Side</h3><p>BUY toggle highlights the Ask column (what you pay); SELL highlights Bid (what you receive). Visual aid for spread analysis.</p></div>
-<div class="card"><div class="card-icon">⚡</div><h3>Live 5s Refresh</h3><p>Toggle Live ON for 5-second auto-refresh during market hours. Pulsing green indicator. Defaults to 60s OFF to save bandwidth.</p></div>
+      <div class="card"><div class="card-icon">📰</div><h3>Impact-rated news</h3><p>Headlines are rated HIGH, MEDIUM or LOW, so the ones most likely to move volatility stand out. Pro removes the delay.</p></div>
+<div class="card"><div class="card-icon">📅</div><h3>Economic calendar</h3><p>CPI, NFP, FOMC and other releases with forecast, previous and actual. Option premium tends to build before scheduled events and drop right after them.</p></div>
+<div class="card"><div class="card-icon">💰</div><h3>Earnings calendar (Pro)</h3><p>Report dates, estimates, actual results and surprise for US companies, so you know when a name you trade is about to report.</p></div>
+<div class="card"><div class="card-icon">🔊</div><h3>Audio squawk (Pro)</h3><p>High-impact headlines read out loud, so you can keep your eyes on your broker platform.</p></div>
     </div>
   </div>
 </section>
@@ -313,21 +314,28 @@
 <section>
   <div class="container">
     <div class="guide-content">
-      <h3>Why options chain visualization matters</h3>
-<p>Reading an options chain efficiently is a skill that separates retail traders from institutions. The chain compresses dozens of contracts into a single view, bid/ask spreads, implied volatility per strike, open interest concentration, and the Greeks that govern risk. <strong>Trading News Terminal</strong> renders the chain in classic Bloomberg-style layout: calls on the left, strike in the middle, puts on the right, with ATM highlighted and ITM/OTM color-coded.</p>
+<h3>The layout of an options chain</h3>
+<p>An options chain lists every contract available on one underlying for one expiration date. The usual layout puts <strong>calls on the left</strong>, the <strong>strike price in the middle</strong> and <strong>puts on the right</strong>. Each row is one strike.</p>
+<ul><li><strong>Bid:</strong> the highest price a buyer is offering. It is roughly what you receive if you sell now.</li><li><strong>Ask:</strong> the lowest price a seller is accepting. It is roughly what you pay if you buy now.</li><li><strong>Last:</strong> the price of the most recent trade. On a quiet contract it can be hours or days old.</li><li><strong>Volume:</strong> contracts traded today.</li><li><strong>Open interest:</strong> contracts still open, updated once a day.</li><li><strong>Implied volatility (IV):</strong> the yearly volatility that makes a pricing model match the option's market price.</li></ul>
 
-<h3>Greeks computed server-side, no third-party data needed</h3>
-<p>Most free options chains (Yahoo Finance, Google Finance) display bid/ask and open interest but skip the Greeks entirely. Paid platforms charge €40-€150/month for Greeks alone. We compute them inline using <strong>Black-Scholes</strong> with the current spot, strike, time to expiration, implied volatility, and a 4.5% risk-free rate proxy. The math runs on every refresh, when Live mode is ON, that's every 5 seconds.</p>
-<ul><li><strong>Delta:</strong> price sensitivity to a $1 spot move (≈0.5 for ATM)</li><li><strong>Gamma:</strong> rate of change of Delta, peaks near ATM, decays at the wings</li><li><strong>Theta:</strong> daily time decay in dollars (always negative for long options)</li><li><strong>Vega:</strong> price change per 1 percentage point IV move</li></ul>
-<h3>Buy / Sell side intent, the spread visualized</h3>
-<p>Every option has two prices: bid (what market-makers will pay you) and ask (what they'll charge you to buy). The difference is the bid/ask spread, your transaction cost on entry and exit. The <strong>Side toggle</strong> highlights whichever side matters to your intent. Buying a contract? BUY highlights Ask. Selling premium? SELL highlights Bid. The cyan outline keeps your eye on the column that affects your P&L.</p>
+<h3>In the money, at the money, out of the money</h3>
+<p>A call is <strong>in the money</strong> when the strike is below the current price, and a put when the strike is above it. The strike closest to the current price is <strong>at the money</strong>. The rest are <strong>out of the money</strong>: they have no exercise value today, so their whole price is time and volatility.</p>
 
-<h3>ITM / OTM color coding + Moneyness % below each strike</h3>
-<p><strong>In-the-Money</strong> rows are shaded soft green (calls when strike &lt; spot, puts when strike &gt; spot). <strong>Out-of-the-Money</strong> rows are shaded soft red. The ATM strike, closest to spot, is highlighted with a cyan outline. Below each strike we display <strong>moneyness</strong>: the percentage distance from spot. +5.28% means the call is 5.28% in-the-money. -3.01% means the call is 3.01% out-of-the-money (puts read inverse).</p>
+<h3>The four main Greeks</h3>
+<ul><li><strong>Delta:</strong> how much the option price changes when the underlying moves $1. Calls run from 0 to 1 and puts from 0 to -1. At the money is close to 0.5 in size.</li><li><strong>Gamma:</strong> how much Delta itself changes for that same $1. It peaks near the money and grows as expiration approaches.</li><li><strong>Theta:</strong> how much value the option loses per day if nothing else changes. It is almost always negative for the buyer.</li><li><strong>Vega:</strong> how much the price changes when implied volatility moves by one percentage point.</li></ul>
 
-<h3>19+ tickers preset, any ticker via input</h3>
-<p>The dropdown autocomplete is pre-populated with the most-traded options underlyings: SPY, QQQ, IWM, DIA, VIX, AAPL, MSFT, NVDA, GOOGL, AMZN, META, TSLA, AMD, NFLX, BRK-B, GME, AMC, PLTR, COIN. Type any other ticker (MCD, NVO, JPM, XLF, etc.) and hit Enter, if Yahoo Finance has options data for it, the chain loads in &lt;2 seconds.</p>
+<h3>A worked example</h3>
+<p>The values below were calculated with the <strong>Black-Scholes</strong> model for an invented stock at $500, with 30 days to expiration, 15% implied volatility, a 4.5% interest rate and no dividends. They are model values, not market quotes.</p>
+<div style="overflow-x:auto;margin:16px 0 20px;"><table style="border-collapse:collapse;width:100%;font-size:14px;color:var(--text);"><thead><tr><th style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">Strike</th><th style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">Call price</th><th style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">Call Delta</th><th style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">Put Delta</th><th style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">Gamma</th><th style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">Call Theta / day</th><th style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">Vega / 1 pt IV</th></tr></thead><tbody><tr><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">$480</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">$23.41</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.85</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">-0.15</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.0106</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">-0.13</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.33</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">$490</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">$15.66</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.72</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">-0.28</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.0157</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">-0.16</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.48</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">$500</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">$9.52</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.54</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">-0.46</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.0184</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">-0.17</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.57</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">$510</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">$5.19</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.36</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">-0.64</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.0174</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">-0.16</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.54</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">$520</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">$2.51</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.21</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">-0.79</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.0134</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">-0.12</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;">0.41</td></tr></tbody></table></div>
+<p>Take the $500 call at $9.52. One contract normally covers 100 shares, so it costs $952.</p>
+<ul><li><strong>The stock rises $1:</strong> the option gains about $0.54.</li><li><strong>One day passes:</strong> it loses about $0.17.</li><li><strong>Implied volatility falls from 15% to 10%:</strong> it loses about 5 × $0.57 = $2.85, close to 30% of its price, without the stock moving at all.</li><li><strong>Held to expiration:</strong> it only makes money above $509.52, a rise of 1.9%.</li></ul>
+<p>The third line is what traders call <strong>IV crush</strong>. It is why an option bought just before earnings can lose money even when the stock moves the right way.</p>
 
+<h3>The spread is a real cost</h3>
+<p>If the bid is $9.40 and the ask is $9.60, buying and selling straight away costs $0.20 per share, or $20 per contract. Contracts with low volume and low open interest often have much wider spreads, so check both before you look at the Greeks.</p>
+
+<h3>What moves the chain</h3>
+<p>Implied volatility usually rises before scheduled events and falls once the result is known. See how that works in <a href="/options-trading-news">options trading news</a>, check the dates in the <a href="/earnings-calendar">earnings calendar</a> and the <a href="/real-time-economic-calendar">economic calendar</a>, and read about the volatility of the whole market in the <a href="/vix-term-structure-chart">VIX term structure guide</a>.</p>
     </div>
   </div>
 </section>
@@ -337,11 +345,11 @@
     <div class="section-label">Frequently Asked Questions</div>
     <h2>Common Questions</h2>
     <div class="faq">
-      <div class="faq-item"><h3>Is the options chain really free?</h3><p>It's included in Trading News Terminal Pro (€40/month) with a 5-day free trial, no credit card required to start. The Basic free-forever tier does not include the options chain.</p></div>
-<div class="faq-item"><h3>Where does the data come from?</h3><p>Yahoo Finance via the public yfinance library. Delayed by ~15 minutes during market hours, real-time near open/close.</p></div>
-<div class="faq-item"><h3>Which Greeks are computed?</h3><p>Delta (always shown), Gamma, Theta (per day), Vega (per 1% IV). Rho is omitted because most traders ignore it for non-LEAPS positions.</p></div>
-<div class="faq-item"><h3>Can I filter by calls or puts only?</h3><p>Yes, the View toggle has BOTH / CALLS / PUTS. Useful when you only care about hedging downside (puts) or capturing upside (calls).</p></div>
-<div class="faq-item"><h3>How fresh is the data?</h3><p>Live mode refreshes every 5 seconds; default mode every 60 seconds. The 5-second mode is ideal for tracking IV crush after earnings or watching premium decay before expiration.</p></div>
+      <div class="faq-item"><h3>Does Trading News Terminal have an options chain?</h3><p>Not at the moment. The terminal covers the news, the economic calendar, earnings and the squawk around your options trades. For option quotes, use your broker's chain.</p></div>
+<div class="faq-item"><h3>What is the difference between volume and open interest?</h3><p>Volume counts the contracts traded today. Open interest counts the contracts that are still open, and it is updated once a day. High volume with low open interest often means new positions are being opened.</p></div>
+<div class="faq-item"><h3>Which Greek matters most?</h3><p>It depends on the position. Gamma and Theta dominate options close to expiration, and Vega matters more in longer-dated ones. Delta shows your exposure to direction in both cases.</p></div>
+<div class="faq-item"><h3>Why did my option lose value when the stock moved my way?</h3><p>Usually because implied volatility fell, time passed, or both, and together they outweighed the gain from Delta. It is common right after earnings.</p></div>
+<div class="faq-item"><h3>Are the Greeks exact?</h3><p>No. They are estimates from a pricing model, and they change as price, time and volatility change. Platforms can show slightly different values because they use different interest rates, dividends or models.</p></div>
     </div>
   </div>
 </section>
@@ -366,7 +374,7 @@
 <section class="footer-cta">
   <div class="container">
     <h2>Start Trading with Professional Intelligence</h2>
-    <p>Create your free account in under 30 seconds, no credit card required. Upgrade to Pro when you need zero-delay news, squawk box, live financial TV, and the full options/sentiment suite.</p>
+    <p>Create your free account in under 30 seconds, no credit card required. Upgrade to Pro when you need zero-delay news, squawk box, live financial TV, and the market sentiment tools.</p>
     <div class="hero-ctas">
       <a href="https://www.tradingnewsterminal.com/login?plan=trial&utm_source=seo&utm_medium=organic&utm_campaign=free-options-chain-greeks&utm_content=footer" class="btn btn-primary btn-lg">Start Free Trial</a>
       <a href="https://www.tradingnewsterminal.com/signup?utm_source=seo&utm_medium=organic&utm_campaign=free-options-chain-greeks&utm_content=footer" class="btn btn-outline btn-lg">Open Free Terminal</a>

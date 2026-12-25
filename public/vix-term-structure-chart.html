@@ -15,8 +15,8 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live VIX Term Structure Chart, 9D, 30D, 3M, 6M (Pro)</title>
-  <meta name="description" content="Live VIX term structure: VIX9D · VIX (30D) · VIX3M · VXMT. Real-time contango/backwardation detection. Regime badge, 30-day sparkline, VVIX, expected ±σ moves. Trading News Terminal Pro, 5-day free trial.">
+  <title>VIX Term Structure Explained: Contango and Backwardation</title>
+  <meta name="description" content="What the VIX term structure is, how VIX9D, VIX, VIX3M and VIX6M fit together, how to read contango and backwardation, and how to estimate an S&amp;P 500 move.">
   <link rel="canonical" href="https://www.tradingnewsterminal.com/vix-term-structure-chart">
 <link rel="alternate" hreflang="en" href="https://www.tradingnewsterminal.com/vix-term-structure-chart">
 <link rel="alternate" hreflang="en-US" href="https://www.tradingnewsterminal.com/vix-term-structure-chart">
@@ -25,18 +25,18 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
-  <meta property="og:title" content="Live VIX Term Structure Chart, 9D, 30D, 3M, 6M (Pro)">
-  <meta property="og:description" content="Live VIX term structure: VIX9D · VIX (30D) · VIX3M · VXMT. Real-time contango/backwardation detection. Regime badge, 30-day sparkline, VVIX, expected ±σ moves. Trading News Terminal Pro, 5-day free trial.">
+  <meta property="og:title" content="VIX Term Structure Explained: Contango and Backwardation">
+  <meta property="og:description" content="What the VIX term structure is, how VIX9D, VIX, VIX3M and VIX6M fit together, how to read contango and backwardation, and how to estimate an S&amp;P 500 move.">
   <meta property="og:url" content="https://www.tradingnewsterminal.com/vix-term-structure-chart">
   <meta property="og:image" content="https://www.tradingnewsterminal.com/og-image.png">
   <meta property="og:type" content="website">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Luís Barata, Trading News Terminal">
   <meta property="article:author" content="Luís Barata">
-  <meta property="article:modified_time" content="2026-05-31T12:00:00Z">
+  <meta property="article:modified_time" content="2026-12-25T12:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Live VIX Term Structure Chart, 9D, 30D, 3M, 6M (Pro)">
-  <meta name="twitter:description" content="Live VIX term structure: VIX9D · VIX (30D) · VIX3M · VXMT. Real-time contango/backwardation detection. Regime badge, 30-day sparkline, VVIX, expected ±σ moves. Trading News Terminal Pro, 5-day free trial.">
+  <meta name="twitter:title" content="VIX Term Structure Explained: Contango and Backwardation">
+  <meta name="twitter:description" content="What the VIX term structure is, how VIX9D, VIX, VIX3M and VIX6M fit together, how to read contango and backwardation, and how to estimate an S&amp;P 500 move.">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +47,7 @@
       "url": "https://www.tradingnewsterminal.com",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
-      "description": "Free VIX term structure chart: VIX9D \u00b7 VIX (30D) \u00b7 VIX3M \u00b7 VXMT. Real-time contango/backwardation detection. Regime badge (complacent/normal/elevated/panic), 30-day sparkline, VVIX, expected moves.",
+      "description": "Financial news terminal with impact-rated headlines, audio squawk, economic calendar and earnings calendar.",
       "offers": [
         {
           "@type": "Offer",
@@ -85,49 +85,49 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Where does the VIX data come from?",
+          "name": "Does Trading News Terminal show the VIX term structure?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CBOE indices via Yahoo Finance free chart API. Refresh rate 60 seconds; Live mode 5 seconds."
+            "text": "Not at the moment. Pro shows the VIX level in the Macro tab and uses it in the risk appetite score in Sentiment."
           }
         },
         {
           "@type": "Question",
-          "name": "Is the chart really free?",
+          "name": "Where can I see the VIX term structure?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It's included in Trading News Terminal Pro (€40/month) with a 5-day free trial, no credit card required to start. The Basic free-forever tier shows only the VIX spot value, not the term structure or expected moves."
+            "text": "Cboe publishes VIX9D, VIX, VIX3M and VIX6M on its website. Compare the four values: rising with time is contango, falling with time is backwardation."
           }
         },
         {
           "@type": "Question",
-          "name": "How is the regime classification done?",
+          "name": "What is the difference between contango and backwardation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Heuristic based on VIX spot levels with the breakpoints noted above (13, 18, 25, 35). Calibrated against 30 years of VIX data \u2014 these are the levels professional vol traders use."
+            "text": "In contango the curve slopes up, with short horizons cheaper than long ones, which is the calm state. In backwardation the curve is inverted because near-term protection costs more, which signals stress."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I see the expected move for tickers other than SPX?",
+          "name": "Is a very high VIX a signal to buy stocks?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Currently SPX only. Adding per-ticker IV30 (NVDA, TSLA, AAPL) is on the roadmap."
+            "text": "Not by itself. A high VIX says that options are expensive because large moves are expected in either direction. It does not say when a sell-off ends."
           }
         },
         {
           "@type": "Question",
-          "name": "What's the difference between contango and backwardation?",
+          "name": "How reliable is the expected move?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Contango = upward curve (calm); Backwardation = inverted curve (stress). The bottom of the chart labels which one is active in real time, plus the 9D\u201330D and 3M\u201330D spreads in vol points."
+            "text": "It is a one standard deviation estimate, so moves beyond it are normal about one time in three. It describes what options are pricing, not a forecast of direction."
           }
         }
       ]
     }
   ]
 }
-  </script>
+</script>
   <style>
   :root {
     --bg: #0a0e14; --card: #0d1117; --border: #1e2a3a; --text: #e0e8f0; --muted: #8899aa;
@@ -200,11 +200,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Free VIX Term Structure Chart, 9D, 30D, 3M, 6M Live",
-  "description": "Free VIX term structure chart: VIX9D · VIX (30D) · VIX3M · VXMT. Real-time contango/backwardation detection. Regime badge (complacent/normal/elevated/panic), 30-day sparkline, VVIX, expected moves.",
+  "headline": "VIX Term Structure Explained: Contango and Backwardation",
+  "description": "What the VIX term structure is, how VIX9D, VIX, VIX3M and VIX6M fit together, how to read contango and backwardation, and how to estimate an S&P 500 move.",
   "url": "https://www.tradingnewsterminal.com/vix-term-structure-chart",
   "datePublished": "2026-05-31T00:00:00Z",
-  "dateModified": "2026-05-31T12:00:00Z",
+  "dateModified": "2026-12-25T12:00:00Z",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -257,7 +257,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Live VIX Term Structure Chart",
+      "name": "VIX Term Structure Explained",
       "item": "https://www.tradingnewsterminal.com/vix-term-structure-chart"
     }
   ]
@@ -281,12 +281,13 @@
 
 <section class="hero">
   <div class="container">
-    <div class="hero-badge">Pro Feature</div>
-    <h1>Live <span>VIX Term Structure</span> 9D · 30D · 3M · 6M</h1>
-    <p class="hero-sub">The complete CBOE volatility complex: VIX9D, VIX (30-day), VIX3M, VXMT (6-month), VVIX (vol of vol). Live contango/backwardation detection, regime classification (complacent / normal / elevated / high / panic), 30-day sparkline, and expected ±σ moves for the next 6 HIGH-impact events. Pro feature, 5-day free trial, no credit card.</p>
+    <div class="hero-badge">Guide</div>
+    <h1>The <span>VIX Term Structure</span> Explained</h1>
+    <p class="hero-sub">How the 9-day, 30-day, 3-month and 6-month volatility indices fit together, what contango and backwardation mean, and how to turn the VIX into an expected S&P 500 move.</p>
+    <p class="hero-sub" style="font-size:15px;max-width:640px;padding:14px 18px;border:1px solid var(--border);border-radius:8px;background:var(--card);">Trading News Terminal does not include a term structure chart at the moment. Pro shows the VIX level in the Macro tab and uses it in the risk appetite score in Sentiment.</p>
 
     <p class="byline" style="font-size:13px;color:var(--muted, #8899aa);margin:18px auto 28px;max-width:640px;line-height:1.6;text-align:center;">
-      <span style="color:var(--accent, #00d4ff);font-weight:600;">Updated 31 May 2026</span>
+      <span style="color:var(--accent, #00d4ff);font-weight:600;">Updated 25 December 2026</span>
       &nbsp;·&nbsp; By <a href="https://www.tradingnewsterminal.com/about" style="color:var(--text);text-decoration:underline;text-decoration-color:rgba(0,212,255,0.35);text-underline-offset:3px;">Luís Barata</a>, founder of Trading News Terminal · 13+ years in macro &amp; FX markets
     </p>
     <div class="hero-ctas">
@@ -299,13 +300,13 @@
 
 <section>
   <div class="container">
-    <div class="section-label">What You Get</div>
-    <h2>Built for professional traders</h2>
+    <div class="section-label">Where We Help</div>
+    <h2>What the terminal adds when volatility moves</h2>
     <div class="cards">
-      <div class="card"><div class="card-icon">📐</div><h3>Full Term Structure</h3><p>Visual bars showing VIX9D (9-day), VIX (30-day), VIX3M (3-month), VXMT (6-month). Heights scale to relative IV. Color flips based on contango (green) vs backwardation (red).</p></div>
-<div class="card"><div class="card-icon">🚦</div><h3>Regime Badge</h3><p>Auto-classified: Complacent (&lt;13), Normal (13-18), Elevated (18-25), High (25-35), Panic (35+). Color-coded with matching VIX spot color.</p></div>
-<div class="card"><div class="card-icon">📊</div><h3>30-Day Sparkline</h3><p>SVG line chart of VIX last 30 trading days. Low/avg/high stats below. See regime shifts at a glance.</p></div>
-<div class="card"><div class="card-icon">🎯</div><h3>Expected Moves Pre-Event</h3><p>For the next 6 HIGH-impact events: ±σ in SPX points and percent. Computed from SPX × VIX/100 × √(days/365). Plan straddles, size stops, assess pre-event risk.</p></div>
+      <div class="card"><div class="card-icon">📰</div><h3>Impact-rated news</h3><p>Headlines are rated HIGH, MEDIUM or LOW, so the ones most likely to move volatility stand out. Pro removes the delay.</p></div>
+<div class="card"><div class="card-icon">📅</div><h3>Economic calendar</h3><p>CPI, NFP, FOMC and other releases with forecast, previous and actual. Option premium tends to build before scheduled events and drop right after them.</p></div>
+<div class="card"><div class="card-icon">📊</div><h3>VIX level (Pro)</h3><p>The VIX sits in the Macro tab next to the main stock indices, Treasury yields and the dollar index.</p></div>
+<div class="card"><div class="card-icon">🎯</div><h3>Risk appetite score (Pro)</h3><p>One reading that combines Fear &amp; Greed, the VIX, S&amp;P 500 momentum and COT positioning.</p></div>
     </div>
   </div>
 </section>
@@ -313,21 +314,24 @@
 <section>
   <div class="container">
     <div class="guide-content">
-      <h3>What is the VIX term structure</h3>
-<p>The <strong>VIX index</strong> represents the market's 30-day forward expected volatility, implied from S&P 500 options. CBOE publishes multiple VIX-style indices at different time horizons: <strong>VIX9D</strong> (9-day), <strong>VIX</strong> (30-day, the famous one), <strong>VIX3M</strong> (3-month), <strong>VXMT</strong> (6-month). Plotting all four together gives you the <strong>volatility term structure</strong>, a snapshot of how the options market prices uncertainty across time.</p>
+<h3>What is the VIX term structure</h3>
+<p>The <strong>VIX index</strong> is the market's expected volatility over the next 30 days, implied from S&amp;P 500 options. Cboe publishes the same measure for other horizons: <strong>VIX9D</strong> (9 days), <strong>VIX3M</strong> (3 months) and <strong>VIX6M</strong> (6 months, formerly VXMT). Put them side by side and you get the <strong>volatility term structure</strong>, a snapshot of how the options market prices uncertainty across time.</p>
 
-<h3>Contango vs Backwardation, calm vs stress</h3>
-<p>When the curve is upward sloping (short-end &lt; long-end), the market is in <strong>contango</strong>: calm, vol sellers comfortable, no immediate stress priced in. When the curve inverts (short-end &gt; long-end), the market is in <strong>backwardation</strong>: near-term stress, hedging demand spikes, often precedes or accompanies sharp sell-offs.</p>
-<ul><li><strong>Contango:</strong> VIX9D &lt; VIX &lt; VIX3M &lt; VXMT, normal regime, mean reversion bias</li><li><strong>Mild backwardation:</strong> VIX9D &gt; VIX, short-term jitters, event risk priced in</li><li><strong>Strong backwardation:</strong> entire front of curve inverted, crisis pricing</li></ul>
-<h3>Regime classification, five tiers, one badge</h3>
-<p>We map the VIX spot to a 5-tier regime classification used by professional options desks:</p>
-<ul><li><strong>Complacent (&lt;13):</strong> historically risky to be short vol; mean reversion likely</li><li><strong>Normal (13-18):</strong> standard environment, vol-selling strategies profitable</li><li><strong>Elevated (18-25):</strong> increased uncertainty; reduce position size</li><li><strong>High (25-35):</strong> stress; defensive positioning warranted</li><li><strong>Panic (35+):</strong> crisis pricing; historically tradable bottoms within weeks</li></ul>
-<h3>VVIX, the vol of vol</h3>
-<p><strong>VVIX</strong> measures the volatility of VIX itself, how nervous options traders are about VIX moves. Above 110 signals elevated tail-risk hedging (VIX call buying, S&P put protection); below 85 signals compressed conditions. We classify VVIX into the same 5 tiers as VIX and display both side-by-side. Divergences (e.g., VIX low but VVIX high) often precede regime changes.</p>
+<h3>Contango vs backwardation, calm vs stress</h3>
+<p>When longer horizons are higher than shorter ones, the curve is in <strong>contango</strong>. That is the usual state: little stress is priced in for the coming days. When the short end rises above the long end, the curve is in <strong>backwardation</strong>: traders are paying more for protection now than for later. It often accompanies sharp sell-offs.</p>
+<ul><li><strong>Contango:</strong> VIX9D &lt; VIX &lt; VIX3M &lt; VIX6M, the normal regime</li><li><strong>Front-end inversion:</strong> VIX9D &gt; VIX, often a single event such as CPI or the Fed priced into the next few days</li><li><strong>Full backwardation:</strong> the whole curve inverted, typical of market stress</li></ul>
 
-<h3>Expected ±σ pre-event, size stops, plan straddles</h3>
-<p>For every HIGH-impact event in the next 7 days (CPI, NFP, FOMC, ECB), we compute the 1-standard-deviation expected SPX move from now until the event using the Black-Scholes formula: <code>±σ = SPX × VIX/100 × √(days/365)</code>. Result is shown in both points (±83 SPX pts) and percent (±1.10%). This is the move the options market is currently pricing, straddles trade at roughly this level. Use it to size stops, decide whether to enter pre-event, and assess whether vol is rich or cheap vs the realized historical move.</p>
+<h3>How to read the VIX level</h3>
+<p>There are no official cut-offs. The bands below are a rule of thumb, and the long-run average is a little under 20.</p>
+<ul><li><strong>Below 13:</strong> very calm. Small surprises can cause large percentage jumps in the VIX.</li><li><strong>13 to 18:</strong> a normal environment.</li><li><strong>18 to 25:</strong> uncertainty above normal.</li><li><strong>25 to 35:</strong> stress, with large daily moves.</li><li><strong>Above 35:</strong> crisis pricing. Readings this high have been rare.</li></ul>
 
+<h3>VVIX, the volatility of the VIX</h3>
+<p><strong>VVIX</strong> measures how much the VIX itself is expected to move. It rises when traders pay up for VIX options, usually to protect against a sudden shock. A low VIX with a high VVIX means the surface is calm but demand for protection is growing.</p>
+
+<h3>From the VIX to an expected move</h3>
+<p>You can estimate a one standard deviation move for the S&amp;P 500 yourself: <code>move = index × VIX/100 × √(days/365)</code>.</p>
+<p>For example, with the index at 6,000, the VIX at 16 and 7 days to go, the result is about 133 points, or 2.2%. In the model, the index ends within that range roughly two times out of three. An at-the-money straddle for the same period costs around 80% of that figure.</p>
+<p>It is a quick estimate. The VIX looks 30 days ahead, so for a move over a few days VIX9D is a closer match, and one large event can make the real move much bigger.</p>
     </div>
   </div>
 </section>
@@ -337,11 +341,11 @@
     <div class="section-label">Frequently Asked Questions</div>
     <h2>Common Questions</h2>
     <div class="faq">
-      <div class="faq-item"><h3>Where does the VIX data come from?</h3><p>CBOE indices via Yahoo Finance free chart API. Refresh rate 60 seconds; Live mode 5 seconds.</p></div>
-<div class="faq-item"><h3>Is the chart really free?</h3><p>It's included in Trading News Terminal Pro (€40/month) with a 5-day free trial, no credit card required to start. The Basic free-forever tier shows only the VIX spot value, not the term structure or expected moves.</p></div>
-<div class="faq-item"><h3>How is the regime classification done?</h3><p>Heuristic based on VIX spot levels with the breakpoints noted above (13, 18, 25, 35). Calibrated against 30 years of VIX data, these are the levels professional vol traders use.</p></div>
-<div class="faq-item"><h3>Can I see the expected move for tickers other than SPX?</h3><p>Currently SPX only. Adding per-ticker IV30 (NVDA, TSLA, AAPL) is on the roadmap.</p></div>
-<div class="faq-item"><h3>What&#x27;s the difference between contango and backwardation?</h3><p>Contango = upward curve (calm); Backwardation = inverted curve (stress). The bottom of the chart labels which one is active in real time, plus the 9D-30D and 3M-30D spreads in vol points.</p></div>
+      <div class="faq-item"><h3>Does Trading News Terminal show the VIX term structure?</h3><p>Not at the moment. Pro shows the VIX level in the Macro tab and uses it in the risk appetite score in Sentiment.</p></div>
+<div class="faq-item"><h3>Where can I see the VIX term structure?</h3><p>Cboe publishes VIX9D, VIX, VIX3M and VIX6M on its website. Compare the four values: rising with time is contango, falling with time is backwardation.</p></div>
+<div class="faq-item"><h3>What is the difference between contango and backwardation?</h3><p>In contango the curve slopes up, with short horizons cheaper than long ones, which is the calm state. In backwardation the curve is inverted because near-term protection costs more, which signals stress.</p></div>
+<div class="faq-item"><h3>Is a very high VIX a signal to buy stocks?</h3><p>Not by itself. A high VIX says that options are expensive because large moves are expected in either direction. It does not say when a sell-off ends.</p></div>
+<div class="faq-item"><h3>How reliable is the expected move?</h3><p>It is a one standard deviation estimate, so moves beyond it are normal about one time in three. It describes what options are pricing, not a forecast of direction.</p></div>
     </div>
   </div>
 </section>
@@ -351,7 +355,7 @@
     <div class="section-label">Explore More</div>
     <h2>Everything in the Trading News Terminal</h2>
     <div class="explore-grid">
-      <a href="/free-options-chain-greeks" class="explore-link"><span class="arrow">→</span> Free Options Chain</a>
+      <a href="/free-options-chain-greeks" class="explore-link"><span class="arrow">→</span> Options Chain Guide</a>
 <a href="/cot-report-chart-free" class="explore-link"><span class="arrow">→</span> COT 52W Trend Chart</a>
 <a href="/market-sentiment-tool" class="explore-link"><span class="arrow">→</span> Market Sentiment Tool</a>
 <a href="/fed-rate-decision-news" class="explore-link"><span class="arrow">→</span> Fed Rate Decision News</a>
@@ -366,7 +370,7 @@
 <section class="footer-cta">
   <div class="container">
     <h2>Start Trading with Professional Intelligence</h2>
-    <p>Create your free account in under 30 seconds, no credit card required. Upgrade to Pro when you need zero-delay news, squawk box, live financial TV, and the full options/sentiment suite.</p>
+    <p>Create your free account in under 30 seconds, no credit card required. Upgrade to Pro when you need zero-delay news, squawk box, live financial TV, and the market sentiment tools.</p>
     <div class="hero-ctas">
       <a href="https://www.tradingnewsterminal.com/login?plan=trial&utm_source=seo&utm_medium=organic&utm_campaign=vix-term-structure-chart&utm_content=footer" class="btn btn-primary btn-lg">Start Free Trial</a>
       <a href="https://www.tradingnewsterminal.com/signup?utm_source=seo&utm_medium=organic&utm_campaign=vix-term-structure-chart&utm_content=footer" class="btn btn-outline btn-lg">Open Free Terminal</a>
