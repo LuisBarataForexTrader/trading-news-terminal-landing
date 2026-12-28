@@ -1386,7 +1386,7 @@ footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px
 
     <div class="billing-toggle" role="group" aria-label="Billing period">
       <button class="bill-btn bill-active" id="bill-monthly" onclick="setBilling('monthly')" data-i18n="pricing.monthly">Monthly</button>
-      <button class="bill-btn" id="bill-annual" onclick="setBilling('annual')"><span data-i18n="pricing.annual">Annual</span> <span class="bill-save" data-i18n="pricing.save">3 months free</span></button>
+      <button class="bill-btn" id="bill-annual" onclick="setBilling('annual')"><span data-i18n="pricing.annual">Annual</span> <span class="bill-save" data-i18n="pricing.save">Up to 3 months free</span></button>
     </div>
 
     <div class="pricing-grid">
@@ -1442,7 +1442,7 @@ footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px
         </ul>
         <div class="plan-foot">
           <a href="/login?plan=pro" class="plan-btn plan-btn-pro" id="pro-cta" data-i18n="plan.pro_btn">Get Pro Access</a>
-          <div class="plan-cta-note" data-i18n="pricing.trial_note">€40/month + VAT · Cancel anytime</div>
+          <div class="plan-cta-note" id="pro-cta-note" data-i18n="pricing.trial_note">€40/month + VAT · Cancel anytime</div>
           <a href="/login?plan=trial" class="plan-cta-link" data-i18n="pricing.subscribe_now">Or try free for 5 days</a>
         </div>
       </div>
@@ -1454,8 +1454,8 @@ footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px
         <div class="plan-name plan-name-alpha" itemprop="name"><span class="alpha-gsym">&#945;</span>Alpha</div>
         <div class="plan-price plan-price-alpha">&euro;<span id="alpha-price" itemprop="price">125</span></div>
         <div class="plan-price-sub" id="alpha-period" data-i18n="plan.per_month">/month</div>
-        <div class="alpha-annual-always" data-i18n="plan.alpha_annual_note">&euro;1,250/year · 2 months free</div>
-        <div class="plan-vat-note" data-i18n="plan.alpha_vat">&euro;125/month + VAT · Billed in EUR · No trial</div>
+        <div class="alpha-annual-always" id="alpha-annual-note" data-i18n="plan.alpha_annual_note">&euro;1,250/year · 2 months free</div>
+        <div class="plan-vat-note" id="alpha-vat" data-i18n="plan.alpha_vat">&euro;125/month + VAT · Billed in EUR · No trial</div>
         <div class="plan-divider plan-divider-alpha"></div>
         <div class="alpha-sectlabel" data-i18n="plan.alpha_excl">Alpha only</div>
         <div class="alpha-xblocks">
@@ -1480,7 +1480,7 @@ footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px
         </div>
         <div class="plan-foot">
           <a href="/login?plan=alpha" class="plan-btn plan-btn-alpha" id="alpha-cta" data-i18n="plan.alpha_btn">Get Alpha</a>
-          <div class="plan-cta-note" data-i18n="plan.alpha_cta_note">&euro;125/month + VAT · Cancel anytime</div>
+          <div class="plan-cta-note" id="alpha-cta-note" data-i18n="plan.alpha_cta_note">&euro;125/month + VAT · Cancel anytime</div>
         </div>
       </div>
 
@@ -2153,7 +2153,7 @@ const _LS = {
     'pricing.eyebrow':'Plans & Pricing',
     'pricing.h2':'Start free. Upgrade when you\'re ready.',
     'pricing.sub':'Basic is free forever. Pro is €40/month, professional-grade market intelligence at a retail price.',
-    'pricing.monthly':'Monthly','pricing.annual':'Annual','pricing.save':'3 months free',
+    'pricing.monthly':'Monthly','pricing.annual':'Annual','pricing.save':'Up to 3 months free',
     'plan.basic_badge':'Free Forever','plan.no_cc':'No credit card required',
     'plan.basic_desc':'Essential market intelligence for traders getting started. Full terminal access at no cost, forever.',
     'plan.basic_vat':'Forever free, no commitment',
@@ -2183,6 +2183,8 @@ const _LS = {
     'ppf.adfree':'100% ad-free, no upgrade prompts','ppf.support':'Priority support',
     'ppf.briefing':'<strong>AI Daily Briefing</strong> with the market-open read every morning',
     'plan.alpha_badge':'Most Complete','plan.per_year':'/year',
+    'plan.alpha_note_y':'2 months free, €1,250/year vs €1,500 (save €250)','plan.alpha_vat_y':'€1,250/year + VAT · Billed in EUR · No trial',
+    'plan.alpha_cta_y':'€1,250/year + VAT · Cancel anytime','plan.pro_cta_y':'€360/year + VAT · Cancel anytime',
     'plan.alpha_annual_note':'€1,250/year · 2 months free',
     'plan.alpha_vat':'€125/month + VAT · Billed in EUR · No trial',
     'plan.alpha_excl':'Alpha only','plan.alpha_proincl':'+ Everything Pro includes',
@@ -2400,7 +2402,7 @@ const _LS = {
     'pricing.eyebrow':'Planos & Preços',
     'pricing.h2':'Começa grátis. Faz upgrade quando estiveres pronto.',
     'pricing.sub':'O Basic é gratuito para sempre. O Pro é €40/mês, inteligência de mercado profissional a um preço retail.',
-    'pricing.monthly':'Mensal','pricing.annual':'Anual','pricing.save':'3 meses grátis',
+    'pricing.monthly':'Mensal','pricing.annual':'Anual','pricing.save':'Até 3 meses grátis',
     'plan.basic_badge':'Grátis Para Sempre','plan.no_cc':'Sem cartão de crédito',
     'plan.basic_desc':'Inteligência de mercado essencial para traders que estão a começar. Acesso completo ao terminal sem custo, para sempre.',
     'plan.basic_vat':'Sempre grátis, sem compromisso',
@@ -2430,6 +2432,8 @@ const _LS = {
     'ppf.adfree':'100% sem anúncios, sem pedidos de upgrade','ppf.support':'Suporte prioritário',
     'ppf.briefing':'<strong>Briefing diário por IA</strong> com a leitura da abertura todas as manhãs',
     'plan.alpha_badge':'O mais completo','plan.per_year':'/ano',
+    'plan.alpha_note_y':'2 meses grátis, €1.250/ano vs €1.500 (poupa €250)','plan.alpha_vat_y':'€1.250/ano + IVA · Faturado em EUR · Sem trial',
+    'plan.alpha_cta_y':'€1.250/ano + IVA · Cancela quando quiseres','plan.pro_cta_y':'€360/ano + IVA · Cancele a qualquer momento',
     'plan.alpha_annual_note':'€1.250/ano · 2 meses grátis',
     'plan.alpha_vat':'€125/mês + IVA · Faturado em EUR · Sem trial',
     'plan.alpha_excl':'Só no Alpha','plan.alpha_proincl':'+ Tudo o que o Pro inclui',
@@ -2643,7 +2647,7 @@ const _LS = {
     'pricing.eyebrow':'Planes & Precios',
     'pricing.h2':'Empieza gratis. Actualiza cuando estés listo.',
     'pricing.sub':'Basic es gratis para siempre. Pro es €40/mes, inteligencia de mercado profesional a precio retail.',
-    'pricing.monthly':'Mensual','pricing.annual':'Anual','pricing.save':'3 meses gratis',
+    'pricing.monthly':'Mensual','pricing.annual':'Anual','pricing.save':'Hasta 3 meses gratis',
     'plan.basic_badge':'Gratis Para Siempre','plan.no_cc':'Sin tarjeta de crédito',
     'plan.basic_desc':'Inteligencia de mercado esencial para traders que empiezan. Acceso completo al terminal sin costo, para siempre.',
     'plan.basic_vat':'Siempre gratis, sin compromiso',
@@ -2673,6 +2677,8 @@ const _LS = {
     'ppf.adfree':'100% sin anuncios, sin solicitudes de upgrade','ppf.support':'Soporte prioritario',
     'ppf.briefing':'<strong>Briefing diario por IA</strong> con la lectura de la apertura cada mañana',
     'plan.alpha_badge':'El más completo','plan.per_year':'/año',
+    'plan.alpha_note_y':'2 meses gratis, €1.250/año vs €1.500 (ahorra €250)','plan.alpha_vat_y':'€1.250/año + IVA · Facturado en EUR · Sin prueba',
+    'plan.alpha_cta_y':'€1.250/año + IVA · Cancela cuando quieras','plan.pro_cta_y':'€360/año + IVA · Cancela en cualquier momento',
     'plan.alpha_annual_note':'€1.250/año · 2 meses gratis',
     'plan.alpha_vat':'€125/mes + IVA · Facturado en EUR · Sin prueba',
     'plan.alpha_excl':'Solo en Alpha','plan.alpha_proincl':'+ Todo lo que incluye Pro',
@@ -2878,7 +2884,7 @@ const _LS = {
     'pricing.eyebrow':'Plans & Tarifs',
     'pricing.h2':'Commencez gratuitement. Mettez à niveau quand vous êtes prêt.',
     'pricing.sub':'Basic est gratuit pour toujours. Pro est €40/mois, intelligence de marché professionnelle au prix retail.',
-    'pricing.monthly':'Mensuel','pricing.annual':'Annuel','pricing.save':'3 mois gratuits',
+    'pricing.monthly':'Mensuel','pricing.annual':'Annuel','pricing.save':'Jusqu\'à 3 mois gratuits',
     'plan.basic_badge':'Gratuit Pour Toujours','plan.no_cc':'Sans carte de crédit',
     'plan.basic_desc':'Intelligence de marché essentielle pour les traders débutants. Accès complet au terminal gratuitement, pour toujours.',
     'plan.basic_vat':'Toujours gratuit, sans engagement',
@@ -2909,6 +2915,8 @@ const _LS = {
     'ppf.adfree':'100% sans publicité, sans sollicitations','ppf.support':'Support prioritaire',
     'ppf.briefing':'<strong>Briefing quotidien par IA</strong> avec la lecture de l\'ouverture chaque matin',
     'plan.alpha_badge':'Le plus complet','plan.per_year':'/an',
+    'plan.alpha_note_y':'2 mois offerts, 1 250 €/an vs 1 500 € (économisez 250 €)','plan.alpha_vat_y':'1 250 €/an + TVA · Facturé en EUR · Sans essai',
+    'plan.alpha_cta_y':'1 250 €/an + TVA · Annulable à tout moment','plan.pro_cta_y':'€360/an + TVA · Annulez à tout moment',
     'plan.alpha_annual_note':'1 250 €/an · 2 mois offerts',
     'plan.alpha_vat':'125 €/mois + TVA · Facturé en EUR · Sans essai',
     'plan.alpha_excl':'Alpha uniquement','plan.alpha_proincl':'+ Tout ce qu\'inclut Pro',
@@ -3114,7 +3122,7 @@ const _LS = {
     'pricing.eyebrow':'Pläne & Preise',
     'pricing.h2':'Kostenlos starten. Upgraden wenn bereit.',
     'pricing.sub':'Basic ist kostenlos für immer. Pro ist €40/Monat, professionelle Marktintelligenz zum Retail-Preis.',
-    'pricing.monthly':'Monatlich','pricing.annual':'Jährlich','pricing.save':'3 Monate gratis',
+    'pricing.monthly':'Monatlich','pricing.annual':'Jährlich','pricing.save':'Bis zu 3 Monate gratis',
     'plan.basic_badge':'Für immer kostenlos','plan.no_cc':'Keine Kreditkarte erforderlich',
     'plan.basic_desc':'Wesentliche Marktintelligenz für Trader, die anfangen. Vollständiger Terminal-Zugang kostenlos, für immer.',
     'plan.basic_vat':'Für immer kostenlos, keine Verpflichtung',
@@ -3144,6 +3152,8 @@ const _LS = {
     'ppf.adfree':'100% werbefrei, keine Upgrade-Aufforderungen','ppf.support':'Prioritätssupport',
     'ppf.briefing':'<strong>Tägliches KI-Briefing</strong> mit der Eröffnungs-Einschätzung jeden Morgen',
     'plan.alpha_badge':'Am umfassendsten','plan.per_year':'/Jahr',
+    'plan.alpha_note_y':'2 Monate gratis, 1.250 €/Jahr vs. 1.500 € (spare 250 €)','plan.alpha_vat_y':'1.250 €/Jahr + MwSt. · Abrechnung in EUR · Keine Testphase',
+    'plan.alpha_cta_y':'1.250 €/Jahr + MwSt. · Jederzeit kündbar','plan.pro_cta_y':'€360/Jahr + MwSt · Jederzeit kündbar',
     'plan.alpha_annual_note':'1.250 €/Jahr · 2 Monate gratis',
     'plan.alpha_vat':'125 €/Monat + MwSt. · Abrechnung in EUR · Keine Testphase',
     'plan.alpha_excl':'Nur bei Alpha','plan.alpha_proincl':'+ Alles aus Pro',
@@ -3349,7 +3359,7 @@ const _LS = {
     'pricing.eyebrow':'Piani & Prezzi',
     'pricing.h2':'Inizia gratis. Fai upgrade quando sei pronto.',
     'pricing.sub':'Basic è gratis per sempre. Pro è €40/mese, intelligenza di mercato professionale a prezzo retail.',
-    'pricing.monthly':'Mensile','pricing.annual':'Annuale','pricing.save':'3 mesi gratis',
+    'pricing.monthly':'Mensile','pricing.annual':'Annuale','pricing.save':'Fino a 3 mesi gratis',
     'plan.basic_badge':'Gratis Per Sempre','plan.no_cc':'Nessuna carta di credito richiesta',
     'plan.basic_desc':'Intelligenza di mercato essenziale per i trader che iniziano. Accesso completo al terminale senza costo, per sempre.',
     'plan.basic_vat':'Sempre gratis, senza impegno',
@@ -3379,6 +3389,8 @@ const _LS = {
     'ppf.adfree':'100% senza pubblicità, nessuna sollecitazione di upgrade','ppf.support':'Supporto prioritario',
     'ppf.briefing':'<strong>Briefing giornaliero con IA</strong> con la lettura dell\'apertura ogni mattina',
     'plan.alpha_badge':'Il più completo','plan.per_year':'/anno',
+    'plan.alpha_note_y':'2 mesi gratis, €1.250/anno vs €1.500 (risparmia €250)','plan.alpha_vat_y':'€1.250/anno + IVA · Fatturato in EUR · Nessuna prova',
+    'plan.alpha_cta_y':'€1.250/anno + IVA · Disdici quando vuoi','plan.pro_cta_y':'€360/anno + IVA · Cancella in qualsiasi momento',
     'plan.alpha_annual_note':'€1.250/anno · 2 mesi gratis',
     'plan.alpha_vat':'€125/mese + IVA · Fatturato in EUR · Nessuna prova',
     'plan.alpha_excl':'Solo in Alpha','plan.alpha_proincl':'+ Tutto ciò che include Pro',
@@ -3583,6 +3595,7 @@ function setLandingLang(l) {
   const m = document.getElementById('landingLangMenu');
   if (m) m.hidden = true;
   _applyLandingTranslations();
+  setBilling(_billing);   // o preço do anual muda de ponto para vírgula com a língua
 }
 
 document.addEventListener('click', function(e) {
@@ -3598,19 +3611,30 @@ _updateLandingLangUI(_landingLang);
 _applyLandingTranslations();
 // ─── End Translation System ───────────────────────────────────────
 
+let _billing = 'monthly';
 function setBilling(mode) {
-  const isAnnual = mode === 'annual';
-  document.getElementById('bill-monthly').classList.toggle('bill-active', !isAnnual);
-  document.getElementById('bill-annual').classList.toggle('bill-active', isAnnual);
-  document.getElementById('pro-price').textContent = isAnnual ? '30' : '40';
-  document.getElementById('pro-period').textContent = '/month';
-  document.getElementById('pro-annual-note').style.display = isAnnual ? 'block' : 'none';
-  // O botão Pro passa a levar ao checkout ANUAL quando o toggle está em Anual (deep-link ?checkout=annual)
-  const _cta = document.getElementById('pro-cta');
-  if (_cta) _cta.setAttribute('href', isAnnual ? '/login?checkout=annual' : '/login?plan=pro');
-  // Alpha: preço mostrado fica €125/mês fixo (o anual está sempre na sub-linha); o toggle muda só o destino do checkout.
-  const _actaA = document.getElementById('alpha-cta');
-  if (_actaA) _actaA.setAttribute('href', isAnnual ? '/login?plan=alpha&checkout=annual' : '/login?plan=alpha');
+  _billing = mode === 'annual' ? 'annual' : 'monthly';
+  const isAnnual = _billing === 'annual', $ = id => document.getElementById(id);
+  $('bill-monthly').classList.toggle('bill-active', !isAnnual);
+  $('bill-annual').classList.toggle('bill-active', isAnnual);
+  $('bill-monthly').setAttribute('aria-pressed', String(!isAnnual));
+  $('bill-annual').setAttribute('aria-pressed', String(isAnnual));
+  // Pro: no anual mostra o equivalente por mes e leva ao checkout ANUAL (deep-link ?checkout=annual)
+  $('pro-price').textContent = isAnnual ? '30' : '40';
+  $('pro-annual-note').style.display = isAnnual ? 'block' : 'none';
+  $('pro-cta').setAttribute('href', isAnnual ? '/login?checkout=annual' : '/login?plan=pro');
+  _billText('pro-cta-note', isAnnual ? 'plan.pro_cta_y' : 'pricing.trial_note');
+  // Alpha: a mesma regra. 1250 / 12 = 104,17 por mes
+  $('alpha-price').textContent = isAnnual ? (_landingLang === 'en' ? '104.17' : '104,17') : '125';
+  _billText('alpha-annual-note', isAnnual ? 'plan.alpha_note_y' : 'plan.alpha_annual_note');
+  _billText('alpha-vat', isAnnual ? 'plan.alpha_vat_y' : 'plan.alpha_vat');
+  _billText('alpha-cta-note', isAnnual ? 'plan.alpha_cta_y' : 'plan.alpha_cta_note');
+  $('alpha-cta').setAttribute('href', isAnnual ? '/login?plan=alpha&checkout=annual' : '/login?plan=alpha');
+}
+// Troca a chave data-i18n, para a frase certa ficar tambem quando se muda de lingua
+function _billText(id, key) {
+  const el = document.getElementById(id); if (!el) return;
+  el.setAttribute('data-i18n', key); el.textContent = _tl(key);
 }
 
 function toggleFaq(el) {
