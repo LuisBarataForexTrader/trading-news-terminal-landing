@@ -42,7 +42,7 @@ html,body{height:100%;overflow:hidden;background:#0a0c0f;font-family:'Inter',-ap
 .widget-footer{padding:8px 14px;background:#070910;border-top:1px solid #1c2535;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
 .widget-footer-brand{font-size:9px;font-weight:700;letter-spacing:0.1em;color:#3a5a76;text-transform:uppercase}
 .widget-footer-brand span{color:#00d4ff}
-.empty{padding:30px;text-align:center;color:#3a5a76;font-size:12px}
+.empty{padding:30px;text-align:center;color:#8aa4bc;font-size:12px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -50,7 +50,7 @@ html,body{height:100%;overflow:hidden;background:#0a0c0f;font-family:'Inter',-ap
   <div class="widget-header">
     <div class="widget-dot"></div>
     <div class="widget-title">Market News</div>
-    <div class="widget-live">10 MIN DELAY</div>
+    <div class="widget-live" id="live">10 MIN DELAY</div>
   </div>
   <div class="news-list" id="newsList">
     <div class="empty">Loading...</div>
@@ -67,37 +67,29 @@ const impact = params.get('impact') || 'all';
 const theme  = params.get('theme') || 'dark';
 
 
-const PLACEHOLDERS = [
-  {impact:'high',assets:['USD','EUR'],title:'Fed signals cautious approach amid inflation uncertainty, markets reprice rate cuts'},
-  {impact:'high',assets:['GOLD','USD'],title:'Gold hits 3-month high as safe-haven demand surges on geopolitical tensions'},
-  {impact:'medium',assets:['EUR','GBP'],title:'ECB Lagarde: inflation trajectory remains on track despite energy volatility'},
-  {impact:'high',assets:['SPX','NDX'],title:'US equities rally as tech earnings beat consensus estimates across the board'},
-  {impact:'medium',assets:['BTC','ETH'],title:'Crypto markets stabilise after regulatory clarity from SEC on digital assets'},
-  {impact:'low',assets:['OIL','USD'],title:'OPEC+ maintains production targets, output discipline holding firm through Q2'},
-  {impact:'medium',assets:['USD','JPY'],title:'BoJ board member signals possible rate adjustment if wage data confirms trend'},
-];
-
-let _retryCount = 0;
+let _ok = 0, _retryCount = 0;
+const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 async function loadNews() {
   const list = document.getElementById('newsList');
   try {
-    const url = BE + '/widget/news?limit=20' + (impact !== 'all' ? '&impact=' + impact : '');
+    const url = BE + '/widget/news?limit=20' + (impact !== 'all' ? '&impact=' + encodeURIComponent(impact) : '');
     const r = await fetch(url, {signal: AbortSignal.timeout(8000)});
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    const data = await r.json();
-    const items = (data.items || []).slice(0, 12);
-    if (!items.length) { renderPlaceholders(); return; }
-    _retryCount = 0;
+    const items = ((await r.json()).items || []).filter(n => n && n.title).slice(0, 12);
+    if (!items.length) throw new Error('empty');
+    _retryCount = 0; _ok = Date.now();
+    document.getElementById('live').textContent = '10 MIN DELAY';
     list.innerHTML = items.map(n => renderItem(
-      (n.impact || 'low').toLowerCase(),
+      ['high','medium','low'].includes((n.impact || '').toLowerCase()) ? n.impact.toLowerCase() : 'low',
       (n.assets || []).slice(0, 2),
-      n.title || ''
+      n.title
     )).join('');
   } catch(e) {
-    _retryCount++;
-    if (_retryCount <= 2) { setTimeout(loadNews, 5000); }
-    renderPlaceholders();
+    // never fill the box with made-up headlines: keep the last real ones and say when they are from, or say there are none
+    if (++_retryCount <= 2) setTimeout(loadNews, 5000);
+    if (_ok) document.getElementById('live').textContent = 'LAST UPDATE ' + new Date(_ok).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+    else list.innerHTML = '<div class="empty">News is temporarily unavailable.<br>Trying again automatically.</div>';
   }
 }
 
@@ -105,17 +97,10 @@ function renderItem(imp, assets, title) {
   return `<div class="news-item">
     <div class="news-meta">
       <span class="impact ${imp}">${imp.toUpperCase()}</span>
-      ${assets.length ? `<span class="asset-tag">${assets.join(' · ')}</span>` : ''}
+      ${assets.length ? `<span class="asset-tag">${assets.map(esc).join(' · ')}</span>` : ''}
     </div>
-    <div class="news-headline">${title}</div>
+    <div class="news-headline">${esc(title)}</div>
   </div>`;
-}
-
-function renderPlaceholders() {
-  const list = document.getElementById('newsList');
-  list.innerHTML = PLACEHOLDERS.map(p =>
-    renderItem(p.impact, p.assets, p.title)
-  ).join('');
 }
 
 loadNews();
