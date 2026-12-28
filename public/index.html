@@ -579,7 +579,7 @@ section { padding:100px 24px; }
 .plan-btn-pro{background:linear-gradient(135deg,#7c3aed,var(--pro));color:#fff;border:none;box-shadow:0 4px 24px rgba(167,139,250,0.3);}
 .plan-btn-pro:hover{box-shadow:0 6px 32px rgba(167,139,250,0.5);transform:translateY(-1px);}
 
-/* ── ALPHA LAUNCH (19-dez-2026): Pro passa a CIANO (--accent), Alpha = VIOLETA (flagship) ── */
+/* ── ALPHA LAUNCH (19-dez-2026): Pro passa a CIANO (--accent), Alpha = LIMA SERENA #c9e47a (28-dez-2026, a cor do Alpha na app) ── */
 .plan-name-pro{color:var(--accent);}
 .plan-price-pro{color:var(--accent);}
 .plan-badge-pro{color:var(--accent);border-color:rgba(0,212,255,0.4);background:rgba(0,212,255,0.1);}
@@ -591,29 +591,29 @@ section { padding:100px 24px; }
 .plan-btn-pro{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#04222b;box-shadow:0 4px 24px rgba(0,212,255,0.25);}
 .plan-btn-pro:hover{box-shadow:0 6px 32px rgba(0,212,255,0.45);transform:translateY(-1px);}
 
-/* Alpha: cartão flagship violeta */
-.plan-card-alpha{background:linear-gradient(160deg,#120d24 0%,#0e0a1c 100%);border-left:1px solid var(--pro-border);position:relative;}
-.plan-card-alpha::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top right,rgba(167,139,250,0.12) 0%,transparent 60%);pointer-events:none;}
-.plan-badge-alpha{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#7458e0,#4a2fb0);padding:5px 13px;border-radius:2px;margin-bottom:20px;width:fit-content;box-shadow:0 0 16px rgba(167,139,250,0.45);}
+/* Alpha: cartão flagship lima */
+.plan-card-alpha{background:linear-gradient(160deg,#151a21 0%,#0c0f13 100%);border-left:1px solid rgba(201,228,122,0.35);position:relative;}
+.plan-card-alpha::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top right,rgba(201,228,122,0.10) 0%,transparent 60%);pointer-events:none;}
+.plan-badge-alpha{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#0e1000;background:#c9e47a;padding:5px 13px;border-radius:2px;margin-bottom:20px;width:fit-content;box-shadow:0 0 16px rgba(201,228,122,0.35);}
 .plan-name-alpha{color:#fff;display:flex;align-items:center;gap:8px;}
-.alpha-gsym{font-family:Georgia,'Times New Roman',serif;font-size:26px;color:#c7b3ff;line-height:1;filter:drop-shadow(0 0 7px rgba(167,139,250,0.6));}
+.alpha-gsym{font-family:Georgia,'Times New Roman',serif;font-size:26px;color:#c9e47a;line-height:1;filter:drop-shadow(0 0 7px rgba(201,228,122,0.5));}
 .plan-price-alpha{color:#fff;}
-.plan-divider-alpha{background:var(--pro-border);}
-.alpha-annual-always{font-size:11px;color:#b9a8ef;font-weight:600;margin-top:2px;}
+.plan-divider-alpha{background:rgba(201,228,122,0.3);}
+.alpha-annual-always{font-size:11px;color:#dbe9b0;font-weight:600;margin-top:2px;}
 .alpha-sectlabel{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#fff;margin:10px 0 20px;}
 .alpha-xblocks{display:flex;flex-direction:column;gap:26px;margin-bottom:30px;}
 .alpha-xitem{display:flex;gap:10px;}
-.alpha-xa{font-family:Georgia,'Times New Roman',serif;font-weight:800;color:#c7b3ff;font-size:16px;flex-shrink:0;line-height:1.3;filter:drop-shadow(0 0 5px rgba(167,139,250,0.5));}
+.alpha-xa{font-family:Georgia,'Times New Roman',serif;font-weight:800;color:#c9e47a;font-size:16px;flex-shrink:0;line-height:1.3;filter:drop-shadow(0 0 5px rgba(201,228,122,0.4));}
 .alpha-xtitle{font-size:13px;font-weight:800;color:#fff;margin-bottom:6px;line-height:1.3;}
-.alpha-xd{font-size:11.5px;line-height:1.6;color:#cfc8e6;}
+.alpha-xd{font-size:11.5px;line-height:1.6;color:#cbd3dc;}
 .alpha-progrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin:4px 0 4px;}
 .alpha-progrid span{display:flex;gap:7px;font-size:13px;line-height:1.4;color:var(--text);align-items:flex-start;}
-.alpha-progrid span::before{content:'✓';color:var(--pro);font-weight:800;font-size:12px;flex-shrink:0;margin-top:1px;}
-.plan-btn-alpha{background:linear-gradient(135deg,#7458e0,#4a2fb0);color:#fff;border:none;box-shadow:0 4px 24px rgba(167,139,250,0.35);}
-.plan-btn-alpha:hover{box-shadow:0 6px 32px rgba(167,139,250,0.55);transform:translateY(-1px);}
+.alpha-progrid span::before{content:'✓';color:#c9e47a;font-weight:800;font-size:12px;flex-shrink:0;margin-top:1px;}
+.plan-btn-alpha{background:linear-gradient(135deg,#d6ec94,#b3cf5f);color:#0e1000;border:none;box-shadow:0 4px 24px rgba(201,228,122,0.28);}
+.plan-btn-alpha:hover{box-shadow:0 6px 32px rgba(201,228,122,0.45);transform:translateY(-1px);}
 @media(max-width:768px){.alpha-progrid{grid-template-columns:1fr;}}
 
-/* CTA recap -> 3 tiers (Pro ciano scoped, Alpha violeta). Prefixo .cta-section p/ ganhar ao CSS original do CTA que vem depois no ficheiro. */
+/* CTA recap -> 3 tiers (Pro ciano scoped, Alpha lima). Prefixo .cta-section p/ ganhar ao CSS original do CTA que vem depois no ficheiro. */
 .cta-section .cta-dual{grid-template-columns:1fr 1fr 1fr;max-width:1040px;}
 @media(max-width:900px){.cta-section .cta-dual{grid-template-columns:1fr;max-width:440px;}}
 .cta-section .cta-card-pro{background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(0,153,204,0.05));border:1px solid rgba(0,212,255,0.3);}
@@ -622,14 +622,14 @@ section { padding:100px 24px; }
 .cta-section .cta-card-pro .cta-card-features li::before{color:var(--accent);}
 .cta-section .cta-card-pro .btn-pro{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#04222b;box-shadow:0 0 32px rgba(0,212,255,0.3);}
 .cta-section .cta-card-pro .btn-pro:hover{box-shadow:0 4px 40px rgba(0,212,255,0.5);}
-.cta-section .cta-card-alpha{background:linear-gradient(135deg,rgba(116,88,224,0.16),rgba(74,47,176,0.06));border:1px solid var(--pro-border);position:relative;overflow:hidden;}
-.cta-section .cta-card-alpha::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#7458e0,#a78bfa,#7458e0);}
-.cta-section .cta-card-alpha .cta-card-badge{color:#fff;background:linear-gradient(135deg,#7458e0,#4a2fb0);border:none;}
+.cta-section .cta-card-alpha{background:linear-gradient(135deg,#161b22,#0c0f13);border:1px solid rgba(201,228,122,0.35);position:relative;overflow:hidden;}
+.cta-section .cta-card-alpha::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#7f9a3a,#c9e47a,#7f9a3a);}
+.cta-section .cta-card-alpha .cta-card-badge{color:#0e1000;background:#c9e47a;border:none;}
 .cta-section .cta-card-alpha .cta-card-price{color:#fff;}
-.cta-section .cta-card-alpha .cta-gsym{font-family:Georgia,'Times New Roman',serif;font-size:26px;color:#c7b3ff;filter:drop-shadow(0 0 6px rgba(167,139,250,0.5));}
-.cta-section .cta-card-alpha .cta-card-features li::before{color:var(--pro);}
-.cta-section .cta-card-alpha .btn-alpha{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 32px;background:linear-gradient(135deg,#7458e0,#4a2fb0);color:#fff;font-family:var(--font);font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;border:none;border-radius:3px;text-decoration:none;box-shadow:0 0 32px rgba(167,139,250,0.3);transition:all .2s;}
-.cta-section .cta-card-alpha .btn-alpha:hover{box-shadow:0 4px 40px rgba(167,139,250,0.5);transform:translateY(-2px);}
+.cta-section .cta-card-alpha .cta-gsym{font-family:Georgia,'Times New Roman',serif;font-size:26px;color:#c9e47a;filter:drop-shadow(0 0 6px rgba(201,228,122,0.45));}
+.cta-section .cta-card-alpha .cta-card-features li::before{color:#c9e47a;}
+.cta-section .cta-card-alpha .btn-alpha{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 32px;background:linear-gradient(135deg,#d6ec94,#b3cf5f);color:#0e1000;font-family:var(--font);font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;border:none;border-radius:3px;text-decoration:none;box-shadow:0 0 32px rgba(201,228,122,0.22);transition:all .2s;}
+.cta-section .cta-card-alpha .btn-alpha:hover{box-shadow:0 4px 40px rgba(201,228,122,0.42);transform:translateY(-2px);}
 .plan-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;}
 .plan-cta-note{font-size:12px;color:rgba(255,255,255,0.5);text-align:center;line-height:1.4;}
 .plan-cta-link{display:block;text-align:center;font-size:12px;color:var(--accent);text-decoration:underline;opacity:0.7;}

@@ -245,6 +245,16 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font
   --panel-bg: linear-gradient(160deg, #0d1520 0%, #0a0c0f 60%, #0d1a10 100%);
 }
 
+/* ── ALPHA (?plan=alpha): lima, a mesma cor da app e da tabela de planos ── */
+.alpha-flow{
+  --panel-accent: #c9e47a;
+  --panel-accent2: #b3cf5f;
+  --panel-glow: rgba(201,228,122,0.10);
+  --panel-border: rgba(201,228,122,0.22);
+  --panel-bg: linear-gradient(160deg, #12161c 0%, #0a0c0f 60%, #101317 100%);
+}
+.alpha-flow .auth-tab.active,.alpha-flow .btn-submit{color:#0e1000;}
+
 /* ── FORM AREA BOTTOM BAR ── */
 .form-bottom{
   padding:16px 40px;border-top:1px solid var(--border);
@@ -990,6 +1000,7 @@ function _initProFlow() {
   else localStorage.setItem('pendingPro', '1');
   // Apply premium theme to entire layout
   document.getElementById('auth-layout').classList.add('pro-flow');
+  if (ALPHA_FROM_URL) document.getElementById('auth-layout').classList.add('alpha-flow');
   // Update left panel
   if (TRIAL_FROM_URL) {
     document.getElementById('panel-badge').textContent = _tl('panel.badge.trial');
