@@ -1162,26 +1162,52 @@ async function _pickPlan(type, el) {
 }
 
 // ── Browser fingerprint (lightweight, for trial abuse detection) ─────────────
-async function _getTrialFingerprint() {
+// Marca do aparelho para o teste gratis: lingua, ecra, fuso, processador, memoria, desenho e placa grafica, resumidos num codigo.
+// TEM DE SER IGUAL na app (index.html) e no site (login.html): quem faz o teste num lado nao o repete no outro.
+function _tntDeviceFp() {
   try {
-    const parts = [
+    var parts = [
       navigator.language || '',
       screen.width + 'x' + screen.height,
       (Intl.DateTimeFormat().resolvedOptions().timeZone) || '',
       String(navigator.hardwareConcurrency || ''),
+      String(navigator.deviceMemory || ''),
       navigator.platform || '',
+      String(screen.colorDepth || ''),
+      String(screen.pixelDepth || ''),
     ];
+    // Canvas fingerprint: stable across IP and VPN
     try {
-      const c = document.createElement('canvas');
-      const ctx = c.getContext('2d');
-      ctx.textBaseline = 'top'; ctx.font = '13px sans-serif';
-      ctx.fillText('TNT-fp', 2, 2);
-      parts.push(c.toDataURL().slice(-24));
+      var c = document.createElement('canvas');
+      var ctx = c.getContext('2d');
+      ctx.textBaseline = 'top';
+      ctx.font = '14px Arial';
+      ctx.fillStyle = '#f60';
+      ctx.fillRect(0, 0, 60, 18);
+      ctx.fillStyle = '#069';
+      ctx.fillText('TNT-fp ' + (navigator.platform || ''), 2, 2);
+      ctx.fillStyle = 'rgba(102, 204, 0, 0.7)';
+      ctx.fillText('TNT-fp ' + (navigator.platform || ''), 4, 4);
+      parts.push(c.toDataURL().slice(-48));
     } catch(_) {}
-    const str = parts.join('|');
-    let h = 5381;
-    for (let i = 0; i < str.length; i++) h = Math.imul(h, 33) ^ str.charCodeAt(i);
-    return (h >>> 0).toString(16);
+    // WebGL renderer: stable, GPU-specific
+    try {
+      var gl = document.createElement('canvas').getContext('webgl');
+      if (gl) {
+        var ext = gl.getExtension('WEBGL_debug_renderer_info');
+        if (ext) {
+          parts.push(gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) || '');
+          parts.push(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '');
+        }
+      }
+    } catch(_) {}
+    // Hash to compact hex, plus a second hash from the end for more entropy
+    var str = parts.join('|');
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = Math.imul(h, 33) ^ str.charCodeAt(i);
+    var h2 = 0;
+    for (var j = str.length-1; j >= 0; j--) h2 = Math.imul(h2, 31) + str.charCodeAt(j);
+    return (h >>> 0).toString(16) + (h2 >>> 0).toString(16);
   } catch(_) { return ''; }
 }
 
@@ -1195,7 +1221,7 @@ async function _redirectToCheckout(token, isTrial, priceId) {
     if (affRef) checkoutBody.aff_ref = affRef;   // no teste, o servidor so credita o afiliado na 1a fatura paga
     const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
     if (isTrial) {
-      const fp = await _getTrialFingerprint();
+      const fp = _tntDeviceFp();
       if (fp) headers['X-Trial-Fingerprint'] = fp;
     }
     const r = await fetch(BACKEND + '/create-checkout-session', {
