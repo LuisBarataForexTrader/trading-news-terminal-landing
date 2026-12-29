@@ -6,8 +6,9 @@
 /login.html            /login            301
 /signin                /login            302
 /signin.html           /login            301
-/signup                /login?plan=trial 302
-/signup.html           /signup           301
+# /signup e /signup.html: tratados em functions/_middleware.js para nao perder ref, utm e plan; isto e so a rede de seguranca
+/signup                /login?signup=1   302
+/signup.html           /login?signup=1   302
 /terms.html            /terms            301
 /privacy.html          /privacy          301
 /reset-password.html   /reset-password   301

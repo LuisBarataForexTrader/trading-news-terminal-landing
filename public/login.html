@@ -9,7 +9,10 @@
   fbq('init',META); fbq('track','PageView');
   window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
   var g=document.createElement('script'); g.async=1; g.src='https://www.googletagmanager.com/gtag/js?id='+GA4; document.head.appendChild(g);
-  gtag('js',new Date()); gtag('config',GA4);
+  gtag('js',new Date()); var u=new URL(location.href),q=u.searchParams;
+  // as etiquetas utm das nossas paginas servem so o nosso registo: no GA4 trocavam a origem verdadeira (Google, ChatGPT) por "seo"
+  if(q.get('signup')==='1'&&q.get('utm_source')==='seo') ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){q.delete(k)});
+  gtag('config',GA4,{page_location:u.href});
 }catch(e){}})();
 </script>
 
@@ -285,7 +288,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font
 #plan-picker{display:none;flex-direction:column;gap:14px;width:100%;}
 #plan-picker.visible{display:flex;}
 .pp-title{font-size:18px;font-weight:800;color:#fff;margin-bottom:4px;}
-.pp-sub{font-size:12px;color:#7a9ab0;margin-bottom:8px;}
+.pp-sub{font-size:13px;line-height:1.5;color:#9db3c4;margin-bottom:10px;}
 .pp-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:18px 20px;cursor:pointer;transition:all .22s ease;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;}
 .pp-card:hover{border-color:rgba(0,212,255,0.6);background:rgba(0,212,255,0.07);transform:translateY(-1px);box-shadow:0 0 24px rgba(0,212,255,0.18),0 0 60px rgba(0,212,255,0.08),inset 0 1px 0 rgba(0,212,255,0.15);}
 .pp-card.selected{border-color:rgba(0,212,255,0.8);background:rgba(0,212,255,0.1);box-shadow:0 0 32px rgba(0,212,255,0.25),0 0 80px rgba(0,212,255,0.1),inset 0 1px 0 rgba(0,212,255,0.2);}
@@ -300,6 +303,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font
 .pp-card-price{text-align:right;flex-shrink:0;}
 .pp-card-amount{font-size:20px;font-weight:800;color:#fff;}
 .pp-card-amount span{font-size:12px;font-weight:500;color:#7a9ab0;}
+.pp-card-then{font-size:12px;font-weight:600;color:#c3d3de;margin-top:3px;}
+.pp-note{font-size:12.5px;line-height:1.5;color:#ffd7a1;background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.35);border-radius:8px;padding:11px 13px;margin:4px 0 10px;}
 .pp-card-save{font-size:10px;color:#a78bfa;font-weight:700;margin-top:2px;}
 .pp-card-badge{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#a78bfa;color:#fff;padding:2px 7px;border-radius:2px;margin-bottom:6px;display:inline-block;}
 .pp-loading{text-align:center;font-size:12px;color:#7a9ab0;padding:10px 0;}
@@ -526,31 +531,27 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font
 
         <!-- PLAN PICKER (shown after auth in trial flow) -->
         <div id="plan-picker">
-          <div class="pp-title">Choose your plan</div>
-          <div class="pp-sub">Full Pro access · Cancel anytime</div>
+          <div class="pp-title" id="pp-title"></div>
+          <div class="pp-sub" id="pp-sub"></div>
+          <div class="pp-note" id="pp-note" role="alert" style="display:none"></div>
           <div class="pp-card" onclick="_pickPlan('monthly',this)">
             <div class="pp-card-left">
-              <div class="pp-card-label">Monthly</div>
-              <div class="pp-card-name">Pro Monthly</div>
-              <div class="pp-card-desc">Billed monthly · Cancel anytime</div>
+              <div class="pp-card-label" id="pp-m-label"></div>
+              <div class="pp-card-name" id="pp-m-name"></div>
+              <div class="pp-card-desc" id="pp-m-desc"></div>
             </div>
-            <div class="pp-card-price">
-              <div class="pp-card-amount">€40<span>/mo</span></div>
-            </div>
+            <div class="pp-card-price" id="pp-m-price"></div>
           </div>
           <div class="pp-card featured" onclick="_pickPlan('annual',this)">
             <div class="pp-card-left">
-              <div class="pp-card-badge">Best Value</div>
-              <div class="pp-card-label">Annual</div>
-              <div class="pp-card-name">Pro Annual</div>
-              <div class="pp-card-desc">€360/year · Save €120 vs monthly</div>
+              <div><span class="pp-card-badge" id="pp-a-badge"></span></div>
+              <div class="pp-card-label" id="pp-a-label"></div>
+              <div class="pp-card-name" id="pp-a-name"></div>
+              <div class="pp-card-desc" id="pp-a-desc"></div>
             </div>
-            <div class="pp-card-price">
-              <div class="pp-card-amount">€30<span>/mo</span></div>
-              <div class="pp-card-save">25% off</div>
-            </div>
+            <div class="pp-card-price" id="pp-a-price"></div>
           </div>
-          <div id="pp-loading" class="pp-loading" style="display:none">Redirecting to Stripe…</div>
+          <div id="pp-loading" class="pp-loading" style="display:none"></div>
         </div>
 
         <div class="auth-footer-note">
@@ -577,6 +578,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font
 try { if(!localStorage.getItem('tnt_lang')){ var _nl=(navigator.language||'en').slice(0,2).toLowerCase(); if(['pt','es','fr','de','it'].indexOf(_nl)>=0) localStorage.setItem('tnt_lang', _nl); } } catch(_e){}
 const _AUTH_STR = {
   en: {
+    'pp.title.trial':'Start your 5-day free trial','pp.sub.trial':'€0 today. The plan you pick starts when the trial ends. Cancel before {d} and you pay nothing.','pp.title.paid':'Choose your plan','pp.sub.paid':'Full Pro access. Charged today, cancel anytime.','pp.m.label':'Monthly','pp.a.label':'Annual','pp.best':'Best Value','pp.m.name':'Pro Monthly','pp.a.name':'Pro Annual','pp.first':'First payment on {d}','pp.m.desc':'Billed monthly','pp.a.desc':'€360/year, save €120 vs monthly','pp.today':'today','pp.m.then':'then €40/month + VAT','pp.a.then':'then €360/year + VAT','pp.mo':'/mo','pp.off':'25% off','pp.vat':'+ VAT','pp.refused':'The free trial has already been used on this account, device or network. You can subscribe now: both plans below are charged today. If this looks wrong, write to support@tradingnewsterminal.com.',
     'panel.badge.trial':'5-DAY FREE TRIAL','panel.title.trial':'Try Pro free for 5 days','panel.desc.trial':'Full access to all Pro features','panel.stat.days.label':'for 5 days','panel.note.trial':'Then €40/month + VAT · Cancel anytime',
     'logo.sub':'Real-time Market Intelligence','topbar.back':'← Back to tradingnewsterminal.com',
     'panel.badge.basic':'Free Access · No Credit Card','panel.title.basic':'Your edge in<br><span>financial markets.</span>',
@@ -623,6 +625,7 @@ const _AUTH_STR = {
     'footer.terms':'Terms','footer.privacy':'Privacy','footer.pricing':'Pricing','signin.badge':'Live Market Intelligence',
   },
   pt: {
+    'pp.title.trial':'Teste grátis de 5 dias','pp.sub.trial':'€0 hoje. O plano escolhido começa quando o teste acabar. Cancelando antes de {d}, nada é cobrado.','pp.title.paid':'Planos Pro','pp.sub.paid':'Acesso completo ao Pro. Cobrança hoje, cancelamento a qualquer momento.','pp.m.label':'Mensal','pp.a.label':'Anual','pp.best':'Melhor preço','pp.m.name':'Pro Mensal','pp.a.name':'Pro Anual','pp.first':'Primeiro pagamento: {d}','pp.m.desc':'Cobrança mensal','pp.a.desc':'€360/ano, economia de €120','pp.today':'hoje','pp.m.then':'depois €40/mês + IVA','pp.a.then':'depois €360/ano + IVA','pp.mo':'/mês','pp.off':'25% de desconto','pp.vat':'+ IVA','pp.refused':'O teste grátis já foi usado nesta conta, neste aparelho ou nesta rede. É possível assinar já: os dois planos abaixo são cobrados hoje. Se for engano, escreva para support@tradingnewsterminal.com.',
     'panel.badge.trial':'TRIAL GRÁTIS DE 5 DIAS','panel.title.trial':'Experimenta o Pro grátis durante 5 dias','panel.desc.trial':'Acesso total a todas as funcionalidades Pro','panel.stat.days.label':'por 5 dias','panel.note.trial':'Depois €40/mês + IVA · Cancela quando quiseres',
     'logo.sub':'Inteligência de Mercado em Tempo Real','topbar.back':'← Voltar para tradingnewsterminal.com',
     'panel.badge.basic':'Acesso Gratuito · Sem Cartão','panel.title.basic':'A tua vantagem nos<br><span>mercados financeiros.</span>',
@@ -669,6 +672,7 @@ const _AUTH_STR = {
     'footer.terms':'Termos','footer.privacy':'Privacidade','footer.pricing':'Preços','signin.badge':'Inteligência de Mercado ao Vivo',
   },
   es: {
+    'pp.title.trial':'Prueba gratis de 5 días','pp.sub.trial':'€0 hoy. El plan elegido empieza cuando termina la prueba. Si cancelas antes del {d}, no pagas nada.','pp.title.paid':'Elige tu plan','pp.sub.paid':'Acceso completo a Pro. Se cobra hoy, cancela cuando quieras.','pp.m.label':'Mensual','pp.a.label':'Anual','pp.best':'Mejor precio','pp.m.name':'Pro Mensual','pp.a.name':'Pro Anual','pp.first':'Primer pago el {d}','pp.m.desc':'Facturación mensual','pp.a.desc':'€360/año, ahorras €120','pp.today':'hoy','pp.m.then':'después €40/mes + IVA','pp.a.then':'después €360/año + IVA','pp.mo':'/mes','pp.off':'25% de descuento','pp.vat':'+ IVA','pp.refused':'La prueba gratis ya se ha usado en esta cuenta, dispositivo o red. Puedes suscribirte ahora: los dos planes de abajo se cobran hoy. Si es un error, escribe a support@tradingnewsterminal.com.',
     'panel.badge.trial':'PRUEBA GRATIS DE 5 DÍAS','panel.title.trial':'Prueba Pro gratis durante 5 días','panel.desc.trial':'Acceso total a todas las funciones Pro','panel.stat.days.label':'por 5 días','panel.note.trial':'Luego €40/mes + IVA · Cancela cuando quieras',
     'logo.sub':'Inteligencia de Mercado en Tiempo Real','topbar.back':'← Volver a tradingnewsterminal.com',
     'panel.badge.basic':'Acceso Gratuito · Sin Tarjeta','panel.title.basic':'Tu ventaja en los<br><span>mercados financieros.</span>',
@@ -715,6 +719,7 @@ const _AUTH_STR = {
     'footer.terms':'Términos','footer.privacy':'Privacidad','footer.pricing':'Precios','signin.badge':'Inteligencia de Mercado en Directo',
   },
   fr: {
+    'pp.title.trial':'Essai gratuit de 5 jours','pp.sub.trial':'€0 aujourd\'hui. Le forfait choisi commence à la fin de l\'essai. Si vous annulez avant le {d}, vous ne payez rien.','pp.title.paid':'Choisissez votre forfait','pp.sub.paid':'Accès Pro complet. Débité aujourd\'hui, annulable à tout moment.','pp.m.label':'Mensuel','pp.a.label':'Annuel','pp.best':'Meilleur prix','pp.m.name':'Pro Mensuel','pp.a.name':'Pro Annuel','pp.first':'Premier paiement le {d}','pp.m.desc':'Facturation mensuelle','pp.a.desc':'€360/an, €120 d\'économie','pp.today':'aujourd\'hui','pp.m.then':'puis €40/mois + TVA','pp.a.then':'puis €360/an + TVA','pp.mo':'/mois','pp.off':'25% de réduction','pp.vat':'+ TVA','pp.refused':'L\'essai gratuit a déjà été utilisé sur ce compte, cet appareil ou ce réseau. Vous pouvez vous abonner maintenant : les deux forfaits ci-dessous sont débités aujourd\'hui. En cas d\'erreur, écrivez à support@tradingnewsterminal.com.',
     'panel.badge.trial':'ESSAI GRATUIT DE 5 JOURS','panel.title.trial':'Essayez Pro gratuitement pendant 5 jours','panel.desc.trial':'Accès complet à toutes les fonctionnalités Pro','panel.stat.days.label':'pendant 5 jours','panel.note.trial':'Puis 40 €/mois + TVA · Annulez à tout moment',
     'logo.sub':'Intelligence de Marché en Temps Réel','topbar.back':'← Retour à tradingnewsterminal.com',
     'panel.badge.basic':'Accès Gratuit · Sans Carte','panel.title.basic':'Votre avantage sur<br><span>les marchés financiers.</span>',
@@ -761,6 +766,7 @@ const _AUTH_STR = {
     'footer.terms':'Conditions','footer.privacy':'Confidentialité','footer.pricing':'Tarifs','signin.badge':'Intelligence de Marché en Direct',
   },
   de: {
+    'pp.title.trial':'5 Tage kostenlos testen','pp.sub.trial':'€0 heute. Der gewählte Plan beginnt nach der Testphase. Wenn du vor dem {d} kündigst, zahlst du nichts.','pp.title.paid':'Wähle deinen Plan','pp.sub.paid':'Voller Pro-Zugang. Zahlung heute, jederzeit kündbar.','pp.m.label':'Monatlich','pp.a.label':'Jährlich','pp.best':'Bester Preis','pp.m.name':'Pro Monatlich','pp.a.name':'Pro Jährlich','pp.first':'Erste Zahlung am {d}','pp.m.desc':'Monatliche Abrechnung','pp.a.desc':'€360/Jahr, €120 gespart','pp.today':'heute','pp.m.then':'danach €40/Monat + MwSt.','pp.a.then':'danach €360/Jahr + MwSt.','pp.mo':'/Monat','pp.off':'25% Rabatt','pp.vat':'+ MwSt.','pp.refused':'Die kostenlose Testphase wurde mit diesem Konto, Gerät oder Netzwerk bereits genutzt. Du kannst jetzt abonnieren: Beide Pläne unten werden heute abgebucht. Falls das ein Fehler ist, schreib an support@tradingnewsterminal.com.',
     'panel.badge.trial':'5 TAGE KOSTENLOS TESTEN','panel.title.trial':'Teste Pro 5 Tage kostenlos','panel.desc.trial':'Voller Zugriff auf alle Pro-Funktionen','panel.stat.days.label':'für 5 Tage','panel.note.trial':'Danach 40 €/Monat + MwSt. · Jederzeit kündbar',
     'logo.sub':'Echtzeit-Marktintelligenz','topbar.back':'← Zurück zu tradingnewsterminal.com',
     'panel.badge.basic':'Kostenloser Zugang · Keine Karte','panel.title.basic':'Dein Vorteil auf<br><span>den Finanzmärkten.</span>',
@@ -807,6 +813,7 @@ const _AUTH_STR = {
     'footer.terms':'Bedingungen','footer.privacy':'Datenschutz','footer.pricing':'Preise','signin.badge':'Live Marktintelligenz',
   },
   it: {
+    'pp.title.trial':'Prova gratuita di 5 giorni','pp.sub.trial':'€0 oggi. Il piano scelto parte alla fine della prova. Se annulli prima del {d}, non paghi nulla.','pp.title.paid':'Scegli il tuo piano','pp.sub.paid':'Accesso completo a Pro. Addebito oggi, annulli quando vuoi.','pp.m.label':'Mensile','pp.a.label':'Annuale','pp.best':'Miglior prezzo','pp.m.name':'Pro Mensile','pp.a.name':'Pro Annuale','pp.first':'Primo pagamento il {d}','pp.m.desc':'Fatturazione mensile','pp.a.desc':'€360/anno, risparmi €120','pp.today':'oggi','pp.m.then':'poi €40/mese + IVA','pp.a.then':'poi €360/anno + IVA','pp.mo':'/mese','pp.off':'25% di sconto','pp.vat':'+ IVA','pp.refused':'La prova gratuita è già stata usata su questo account, dispositivo o rete. Puoi abbonarti ora: entrambi i piani qui sotto vengono addebitati oggi. Se è un errore, scrivi a support@tradingnewsterminal.com.',
     'panel.badge.trial':'PROVA GRATUITA DI 5 GIORNI','panel.title.trial':'Prova Pro gratis per 5 giorni','panel.desc.trial':'Accesso completo a tutte le funzionalità Pro','panel.stat.days.label':'per 5 giorni','panel.note.trial':'Poi 40 €/mese + IVA · Disdici quando vuoi',
     'logo.sub':'Intelligence di Mercato in Tempo Reale','topbar.back':'← Torna a tradingnewsterminal.com',
     'panel.badge.basic':'Accesso Gratuito · Nessuna Carta','panel.title.basic':'Il tuo vantaggio nei<br><span>mercati finanziari.</span>',
@@ -949,24 +956,35 @@ const _params = new URLSearchParams(location.search);
 const PRO_FROM_URL   = _params.get('plan') === 'pro';
 const TRIAL_FROM_URL = _params.get('plan') === 'trial';
 const ANNUAL_FROM_URL = (_params.get('checkout') || '').toLowerCase() === 'annual';  // ?checkout=annual -> checkout Pro ANUAL apos login
-// Registo GRATIS pedido de proposito (?signup=1, sem plano nem checkout): apaga os pedidos de Pro, teste ou
-// Alpha que tenham ficado de uma visita anterior. Sem isto, quem ja tivesse aberto o ecra do teste Pro criava
-// a conta gratis e, ao entrar, ia parar ao pagamento. (Luis 29-dez-2026)
-if (_params.get('signup') === '1' && !_params.get('plan') && !_params.get('checkout')) {
-  try { ['pendingPro','pendingTrial','pendingAlpha','pendingAlphaAnnual'].forEach(function(k){ localStorage.removeItem(k); }); } catch(_) {}
-}
-const PRO_PENDING    = localStorage.getItem('pendingPro') === '1';
-const TRIAL_PENDING  = localStorage.getItem('pendingTrial') === '1';
 // ── Alpha (tier premium €125/mes +IVA, SEM trial): ?plan=alpha (+ &checkout=annual p/ €1250/ano).
 // Ramo ADITIVO: nao mexe no fluxo Pro. Um utilizador que ja e pro/trial NAO vai a novo checkout
 // (alreadyPro protege de dupla subscricao; Pro->Alpha e' o upgrade self-serve, separado).
 const ALPHA_FROM_URL = _params.get('plan') === 'alpha';
 const ALPHA_ANNUAL   = ALPHA_FROM_URL && (_params.get('checkout') || '').toLowerCase() === 'annual';
-const ALPHA_PENDING  = localStorage.getItem('pendingAlpha') === '1';
-// Visual premium theme shown for pro/trial/annual/alpha; checkout redirect also fires on a saved
-// pending flag (returning after email verification).
+// Visual premium theme shown for pro/trial/annual/alpha.
 const PRO_FLOW    = PRO_FROM_URL || TRIAL_FROM_URL || ANNUAL_FROM_URL || ALPHA_FROM_URL;
-const PRO_CHECKOUT = PRO_FROM_URL || TRIAL_FROM_URL || ANNUAL_FROM_URL || PRO_PENDING || TRIAL_PENDING || ALPHA_FROM_URL || ALPHA_PENDING;
+
+// ── PLANO ESCOLHIDO (vale sempre o ultimo) ──────────────────────────────────
+// O endereco manda. So se guarda o plano quando a pessoa cria a conta (ou pede nova password) a partir dele, com
+// o email e a hora, para o encontrar quando volta do email de confirmacao. Abrir a pagina de um plano nao guarda
+// nada: antes guardava, os pedidos acumulavam-se e quem abria o Alpha e depois escolhia o Pro ia pagar o Alpha.
+const PLAN_KEY = 'tnt_plan_choice', PLAN_DAYS = 7;
+const URL_PLAN = ALPHA_FROM_URL ? 'alpha' : TRIAL_FROM_URL ? 'trial' : (PRO_FROM_URL || ANNUAL_FROM_URL) ? 'pro' : (_params.has('signup') ? 'basic' : '');
+try { ['pendingPro','pendingTrial','pendingAlpha','pendingAlphaAnnual'].forEach(function(k){ localStorage.removeItem(k); }); } catch(_) {}
+function _rememberPlan(email) {
+  if (URL_PLAN === 'basic') return _forgetPlan();
+  if (!URL_PLAN) return;
+  try { localStorage.setItem(PLAN_KEY, JSON.stringify({ p: URL_PLAN, a: ANNUAL_FROM_URL ? 1 : 0, e: String(email || '').trim().toLowerCase(), t: Date.now() })); } catch(_) {}
+}
+function _planFor(email) {
+  if (URL_PLAN) return { p: URL_PLAN, a: ANNUAL_FROM_URL };
+  try {
+    const c = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null');
+    if (c && c.e && c.e === String(email || '').trim().toLowerCase() && Date.now()-c.t < PLAN_DAYS * 864e5) return { p: c.p, a: !!c.a };
+  } catch(_) {}
+  return { p: '', a: false };
+}
+function _forgetPlan() { try { localStorage.removeItem(PLAN_KEY); } catch(_) {} }
 
 function _buildProFeaturesHTML() {
   return `
@@ -1001,9 +1019,6 @@ function _buildBasicBenefitsHTML() {
 
 function _initProFlow() {
   if (!PRO_FLOW) return;
-  if (TRIAL_FROM_URL) localStorage.setItem('pendingTrial', '1');
-  else if (ALPHA_FROM_URL) { localStorage.setItem('pendingAlpha', '1'); if (ALPHA_ANNUAL) localStorage.setItem('pendingAlphaAnnual', '1'); }
-  else localStorage.setItem('pendingPro', '1');
   // Apply premium theme to entire layout
   document.getElementById('auth-layout').classList.add('pro-flow');
   if (ALPHA_FROM_URL) document.getElementById('auth-layout').classList.add('alpha-flow');
@@ -1021,7 +1036,7 @@ function _initProFlow() {
     const statsEl = document.getElementById('panel-stats');
     const noteEl = document.createElement('div');
     noteEl.style.cssText = 'text-align:center;font-size:0.85rem;color:rgba(255,255,255,0.7);margin-top:0.5rem;';
-    noteEl.textContent = _tl('panel.note.trial');
+    noteEl.textContent = _tl('panel.note.trial'); noteEl.id = 'panel-trial-note';
     statsEl.parentNode.insertBefore(noteEl, statsEl.nextSibling);
   } else if (ALPHA_FROM_URL) {
     // Painel Alpha (€125/mes +IVA, sem trial). Reusa features Pro (Alpha inclui tudo o que o Pro tem)
@@ -1080,24 +1095,39 @@ const ANNUAL_PRICE_ID  = 'price_1THo41PgXWxcInoUF3o6fKDh';
 // TNT Alpha (LIVE, go-live 19-dez-2026): €125/mes +IVA e €1250/ano +IVA (exclusivo).
 const ALPHA_MONTHLY_PRICE_ID = 'price_1UoRzWPgXWxcInoUAw5ZDK7L';
 const ALPHA_ANNUAL_PRICE_ID  = 'price_1UoS1APgXWxcInoUWUhD3ukM';
-let _ppToken = null;
+let _ppToken = null, _ppTrial = true;
+
+// Textos da escolha de plano. Teste: EUR 0 hoje e a data do primeiro pagamento. Sem teste: cobrado hoje.
+function _ppNote(text) {
+  const n = document.getElementById('pp-note');
+  if (n) { n.textContent = text || ''; n.style.display = text ? 'block' : 'none'; }
+}
+function _renderPicker() {
+  const lang = localStorage.getItem('tnt_lang') || 'en';
+  const d = new Date(Date.now() + 5 * 864e5).toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long' });
+  const T = (k) => _tl(k).replace('{d}', d), put = (id, html) => { document.getElementById(id).innerHTML = html; };
+  put('pp-title', T(_ppTrial ? 'pp.title.trial' : 'pp.title.paid'));
+  put('pp-sub', T(_ppTrial ? 'pp.sub.trial' : 'pp.sub.paid'));
+  put('pp-m-label', T('pp.m.label')); put('pp-a-label', T('pp.a.label')); put('pp-a-badge', T('pp.best'));
+  put('pp-m-name', T('pp.m.name')); put('pp-a-name', T('pp.a.name'));
+  put('pp-m-desc', T(_ppTrial ? 'pp.first' : 'pp.m.desc')); put('pp-a-desc', T(_ppTrial ? 'pp.first' : 'pp.a.desc'));
+  const amount = (v, u) => '<div class="pp-card-amount">' + v + '<span>' + u + '</span></div>', then = (t) => '<div class="pp-card-then">' + t + '</div>', save = '<div class="pp-card-save">' + T('pp.off') + '</div>';
+  put('pp-m-price', _ppTrial ? amount('€0', ' ' + T('pp.today')) + then(T('pp.m.then')) : amount('€40', T('pp.mo')) + then(T('pp.vat')));
+  put('pp-a-price', (_ppTrial ? amount('€0', ' ' + T('pp.today')) + then(T('pp.a.then')) : amount('€30', T('pp.mo')) + then(T('pp.vat'))) + save);
+  put('pp-loading', _tl('msg.checkout.redirecting'));
+}
 
 function _showPlanPicker(token) {
-  _ppToken = token;
-  const tabsEl = document.querySelector('.auth-tabs');
-  if (tabsEl) tabsEl.style.display = 'none';
-  const boxEl = document.querySelector('.auth-box');
-  if (boxEl) boxEl.style.display = 'none';
+  _ppToken = token; _ppTrial = true;
+  _ppNote(''); _renderPicker();
+  ['.auth-tabs', '.auth-box', '#form-title', '#form-sub'].forEach(q => { const el = document.querySelector(q); if (el) el.style.display = 'none'; });
   document.getElementById('plan-picker').classList.add('visible');
   history.pushState({ planPicker: true }, '', location.href);
 }
 
 function _hidePlanPicker() {
   document.getElementById('plan-picker').classList.remove('visible');
-  const boxEl = document.querySelector('.auth-box');
-  if (boxEl) boxEl.style.display = '';
-  const tabsEl = document.querySelector('.auth-tabs');
-  if (tabsEl) tabsEl.style.display = '';
+  ['.auth-tabs', '.auth-box', '#form-title', '#form-sub'].forEach(q => { const el = document.querySelector(q); if (el) el.style.display = ''; });
   _ppToken = null;
 }
 
@@ -1108,17 +1138,27 @@ window.addEventListener('popstate', function(e) {
   }
 });
 
+// Teste recusado: o painel da esquerda deixa de o prometer
+function _panelWithoutTrial() {
+  const n = document.getElementById('panel-trial-note'); if (!n) return;
+  n.remove();
+  document.getElementById('panel-badge').textContent = _tl('panel.badge.pro');
+  document.getElementById('panel-title').innerHTML = _tl('panel.title.pro');
+  const st = document.querySelector('#panel-stats .panel-stat');
+  st.children[0].textContent = '€40'; st.children[1].textContent = _tl('panel.stat.price.label.pro');
+}
+
 async function _pickPlan(type, el) {
   if (!_ppToken) return;
   document.querySelectorAll('.pp-card').forEach(c => c.classList.remove('selected'));
   if (el) el.closest('.pp-card').classList.add('selected');
   document.getElementById('pp-loading').style.display = 'block';
   document.querySelectorAll('.pp-card').forEach(c => c.style.pointerEvents = 'none');
-  const isTrial = type === 'trial';
-  const priceId = type === 'annual' ? ANNUAL_PRICE_ID : (type === 'monthly' ? MONTHLY_PRICE_ID : null);
-  await _redirectToCheckout(_ppToken, isTrial, priceId);
+  const res = await _redirectToCheckout(_ppToken, _ppTrial, type === 'annual' ? ANNUAL_PRICE_ID : MONTHLY_PRICE_ID);
+  if (res === 'ok') return;   // a caminho do Stripe: fica o aviso no ecra
+  if (res === 'trial_refused') { _ppTrial = false; _renderPicker(); _ppNote(_tl('pp.refused')); _panelWithoutTrial(); }
   document.getElementById('pp-loading').style.display = 'none';
-  document.querySelectorAll('.pp-card').forEach(c => c.style.pointerEvents = '');
+  document.querySelectorAll('.pp-card').forEach(c => { c.classList.remove('selected'); c.style.pointerEvents = ''; });
 }
 
 // ── Browser fingerprint (lightweight, for trial abuse detection) ─────────────
@@ -1147,15 +1187,12 @@ async function _getTrialFingerprint() {
 
 // ── STRIPE REDIRECT ─────────────────────────────────────────────────────────
 async function _redirectToCheckout(token, isTrial, priceId) {
-  // isTrial / priceId can be passed explicitly (from plan picker)
-  // or inferred from URL/localStorage (legacy direct flow)
-  if (isTrial === undefined) isTrial = TRIAL_FROM_URL || localStorage.getItem('pendingTrial') === '1';
   showMsg(_tl('msg.checkout.redirecting'), 'success');
   try {
-    const affRef = localStorage.getItem('aff_ref') || '';
+    const affRef = (localStorage.getItem('aff_ref') || '').toUpperCase();
     const checkoutBody = isTrial ? { trial: true } : {};
     if (priceId) checkoutBody.price_id = priceId;
-    if (affRef && !isTrial) checkoutBody.aff_ref = affRef;
+    if (affRef) checkoutBody.aff_ref = affRef;   // no teste, o servidor so credita o afiliado na 1a fatura paga
     const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
     if (isTrial) {
       const fp = await _getTrialFingerprint();
@@ -1168,21 +1205,22 @@ async function _redirectToCheckout(token, isTrial, priceId) {
     });
     const data = await r.json();
     if (r.ok && data.url) {
-      localStorage.removeItem('pendingPro');
-      localStorage.removeItem('pendingTrial');
       window.location.href = data.url;
-    } else {
-      showMsg(_tl('msg.checkout.error'), 'error');
-      setTimeout(() => {
-        localStorage.removeItem('pendingPro');
-        localStorage.removeItem('pendingTrial');
-        const _affR = (localStorage.getItem('aff_ref') || '').toUpperCase();
-        const _affSuffix = _affR ? '&ref=' + encodeURIComponent(_affR) : '';
-        window.location.href = APP_URL + '#token=' + encodeURIComponent(token) + _affSuffix;
-      }, 2500);
+      return 'ok';
     }
+    // Teste ja usado (conta, aparelho ou rede): nunca passar a um pagamento sem avisar. Mostra os planos pagos.
+    if (isTrial && r.status === 400 && /free trial/i.test(data.detail || '')) return 'trial_refused';
+    showMsg(_tl('msg.checkout.error'), 'error');
+    _ppNote(_tl('msg.checkout.error'));
+    setTimeout(() => {
+      const _affSuffix = affRef ? '&ref=' + encodeURIComponent(affRef) : '';
+      window.location.href = APP_URL + '#token=' + encodeURIComponent(token) + _affSuffix;
+    }, 2500);
+    return 'error';
   } catch(err) {
     showMsg(_tl('msg.connection.error'), 'error');
+    _ppNote(_tl('msg.connection.error'));
+    return 'error';
   }
 }
 
@@ -1242,6 +1280,7 @@ async function handleLogin(e) {
     if (!r.ok) {
       if (data.detail === 'EMAIL_NOT_VERIFIED') {
         _lastUnverifiedEmail = email;
+        _rememberPlan(email);
         showMsg(_tl('msg.email.not.verified'), 'error');
         document.getElementById('resend-wrap').style.display = 'block';
       } else {
@@ -1250,33 +1289,20 @@ async function handleLogin(e) {
       return;
     }
     const alreadyPro = ['pro','trial'].includes(data.plan);
-    // If no plan was requested in the current URL, clear any stale pending flags
-    // that might have been left over from a previous browser session. Without this,
-    // a user switching accounts would be unexpectedly redirected to trial checkout.
-    const hasPendingTrial = localStorage.getItem('pendingTrial') === '1';
-    if (!PRO_FROM_URL && !TRIAL_FROM_URL) {
-      localStorage.removeItem('pendingPro');
-      localStorage.removeItem('pendingTrial');
-    }
+    const choice = _planFor(email);
+    _forgetPlan();
     // Alpha pedido por quem ja tem subscricao (Pro ou teste gratis): a app abre a janela que muda essa subscricao.
-    const _alphaInApp = (ALPHA_FROM_URL || ALPHA_PENDING) && alreadyPro;
-    if ((TRIAL_FROM_URL || hasPendingTrial) && !alreadyPro) {
-      // Show plan picker so user can choose Trial / Monthly / Annual
-      localStorage.removeItem('pendingTrial');
+    const _alphaInApp = choice.p === 'alpha' && alreadyPro;
+    if (choice.p === 'trial' && !alreadyPro) {
+      // Teste de 5 dias: escolhe o plano que comeca depois dele (mensal ou anual)
       _showPlanPicker(data.token);
-    } else if ((ALPHA_FROM_URL || ALPHA_PENDING) && !alreadyPro) {
+    } else if (choice.p === 'alpha' && !alreadyPro) {
       // Alpha: utilizador novo/Basic -> checkout do preco Alpha (mensal ou anual). Pro/trial cai no ramo
       // seguinte via alreadyPro=true -> sem checkout (nao duplica subscricao): vai a app, com ?upgrade=alpha.
-      localStorage.removeItem('pendingAlpha');
-      const _alphaAnnual = ALPHA_ANNUAL || localStorage.getItem('pendingAlphaAnnual') === '1';
-      localStorage.removeItem('pendingAlphaAnnual');
-      await _redirectToCheckout(data.token, false, _alphaAnnual ? ALPHA_ANNUAL_PRICE_ID : ALPHA_MONTHLY_PRICE_ID);
-    } else if (PRO_CHECKOUT && !alreadyPro && (PRO_FROM_URL || ANNUAL_FROM_URL)) {
-      await _redirectToCheckout(data.token, false, ANNUAL_FROM_URL ? 'price_1THo41PgXWxcInoUF3o6fKDh' : null);
+      await _redirectToCheckout(data.token, false, choice.a ? ALPHA_ANNUAL_PRICE_ID : ALPHA_MONTHLY_PRICE_ID);
+    } else if (choice.p === 'pro' && !alreadyPro) {
+      await _redirectToCheckout(data.token, false, choice.a ? ANNUAL_PRICE_ID : null);
     } else {
-      localStorage.removeItem('pendingPro');
-      localStorage.removeItem('pendingTrial');
-      if (_alphaInApp) { localStorage.removeItem('pendingAlpha'); localStorage.removeItem('pendingAlphaAnnual'); }
       showMsg(_tl('msg.welcome.back'), 'success');
       const user = encodeURIComponent(JSON.stringify({id:data.id, email:data.email, name:data.name, plan:data.plan}));
       const _affR2 = (localStorage.getItem('aff_ref') || '').toUpperCase();
@@ -1317,7 +1343,8 @@ async function handleSignup(e) {
     // Google Ads / GA4 signup conversion (GA4 attributes it to the ad click in this session)
     try { if (window.gtag) gtag('event', 'sign_up', { method: 'email' }); } catch(_) {}
     _lastUnverifiedEmail = email;
-    showMsg(PRO_CHECKOUT ? _tl('msg.signup.pro') : _tl('msg.signup.basic'), 'success');
+    _rememberPlan(email);
+    showMsg(PRO_FLOW ? _tl('msg.signup.pro') : _tl('msg.signup.basic'), 'success');
     setTimeout(() => { document.getElementById('resend-wrap').style.display = 'block'; }, 3000);
   } catch(err) {
     showMsg(_tl('msg.connection.error'), 'error');
@@ -1340,6 +1367,7 @@ async function handleForgot() {
       body: JSON.stringify({email})
     });
     const data = await r.json();
+    if (r.ok) _rememberPlan(email);
     showMsg(data.message || 'If this email is registered, a reset link has been sent.', 'success');
   } catch(err) {
     showMsg(_tl('msg.connection.error'), 'error');
@@ -1435,8 +1463,7 @@ function _applyAuthTranslations() {
 }
 
 // ── INIT ─────────────────────────────────────────────────────────────────────
-if (_params.get('plan') === 'pro' || _params.get('plan') === 'alpha') showTab('signup');
-else if (location.search.includes('signup')) showTab('signup');
+if (['pro','alpha','trial'].includes(_params.get('plan')) || _params.has('signup')) showTab('signup');
 _initProFlow();
 _applyAuthTranslations();
 

@@ -33,6 +33,13 @@ export async function onRequest(context) {
     return Response.redirect(url.toString(), 301);
   }
 
+  // /signup -> registo gratis em /login, sem perder ref, utm_* nem um plan pedido no endereco
+  if (url.pathname === "/signup" || url.pathname === "/signup.html") {
+    url.pathname = "/login";
+    if (!url.searchParams.get("plan") && !url.searchParams.get("checkout")) url.searchParams.set("signup", "1");
+    return new Response(null, { status: 302, headers: { Location: url.toString(), "Cache-Control": "no-store" } });
+  }
+
   // transparent proxy to backend for content/SEO paths
   if (isProxied(url.pathname)) {
     const target = BACKEND + url.pathname + url.search;
