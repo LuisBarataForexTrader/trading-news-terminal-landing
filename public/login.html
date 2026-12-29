@@ -949,6 +949,12 @@ const _params = new URLSearchParams(location.search);
 const PRO_FROM_URL   = _params.get('plan') === 'pro';
 const TRIAL_FROM_URL = _params.get('plan') === 'trial';
 const ANNUAL_FROM_URL = (_params.get('checkout') || '').toLowerCase() === 'annual';  // ?checkout=annual -> checkout Pro ANUAL apos login
+// Registo GRATIS pedido de proposito (?signup=1, sem plano nem checkout): apaga os pedidos de Pro, teste ou
+// Alpha que tenham ficado de uma visita anterior. Sem isto, quem ja tivesse aberto o ecra do teste Pro criava
+// a conta gratis e, ao entrar, ia parar ao pagamento. (Luis 29-dez-2026)
+if (_params.get('signup') === '1' && !_params.get('plan') && !_params.get('checkout')) {
+  try { ['pendingPro','pendingTrial','pendingAlpha','pendingAlphaAnnual'].forEach(function(k){ localStorage.removeItem(k); }); } catch(_) {}
+}
 const PRO_PENDING    = localStorage.getItem('pendingPro') === '1';
 const TRIAL_PENDING  = localStorage.getItem('pendingTrial') === '1';
 // ── Alpha (tier premium €125/mes +IVA, SEM trial): ?plan=alpha (+ &checkout=annual p/ €1250/ano).
