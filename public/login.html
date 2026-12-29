@@ -1324,7 +1324,7 @@ async function handleLogin(e) {
       _showPlanPicker(data.token);
     } else if (choice.p === 'alpha' && !alreadyPro) {
       // Alpha: utilizador novo/Basic -> checkout do preco Alpha (mensal ou anual). Pro/trial cai no ramo
-      // seguinte via alreadyPro=true -> sem checkout (nao duplica subscricao): vai a app, com ?upgrade=alpha.
+      // seguinte via alreadyPro=true -> sem checkout (nao duplica subscricao): vai a app, com ?upgrade=alpha (ou alpha-annual).
       await _redirectToCheckout(data.token, false, choice.a ? ALPHA_ANNUAL_PRICE_ID : ALPHA_MONTHLY_PRICE_ID);
     } else if (choice.p === 'pro' && !alreadyPro) {
       await _redirectToCheckout(data.token, false, choice.a ? ANNUAL_PRICE_ID : null);
@@ -1333,7 +1333,7 @@ async function handleLogin(e) {
       const user = encodeURIComponent(JSON.stringify({id:data.id, email:data.email, name:data.name, plan:data.plan}));
       const _affR2 = (localStorage.getItem('aff_ref') || '').toUpperCase();
       const _affSuffix2 = _affR2 ? '&ref=' + encodeURIComponent(_affR2) : '';
-      setTimeout(() => { window.location.href = APP_URL + (_alphaInApp ? '/?upgrade=alpha' : '') + '#token=' + encodeURIComponent(data.token) + '&user=' + user + _affSuffix2; }, 800);
+      setTimeout(() => { window.location.href = APP_URL + (_alphaInApp ? '/?upgrade=alpha' + (choice.a ? '-annual' : '') : '') + '#token=' + encodeURIComponent(data.token) + '&user=' + user + _affSuffix2; }, 800);
     }
   } catch(err) {
     showMsg(_tl('msg.connection.error'), 'error');
