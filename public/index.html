@@ -1343,7 +1343,7 @@ footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px
     </ul>
 
     <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:30px;">
-      <a href="https://app.tradingnewsterminal.com/signup?utm_source=seo&amp;utm_medium=organic&amp;utm_campaign=workspace" class="btn-primary" data-i18n="ws.cta">▶ Open Terminal, Free</a>
+      <a href="/login?signup=1" class="btn-primary" data-i18n="ws.cta">▶ Open Terminal, Free</a>
       <a href="/custom-news-workspace" style="font-weight:600;color:var(--accent);" data-i18n="ws.learn">How the workspace works →</a>
     </div>
   </div>
@@ -3656,6 +3656,21 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 window.addEventListener('scroll', () => {
   document.querySelector('nav').style.boxShadow = window.scrollY > 10 ? '0 4px 24px rgba(0,0,0,0.4)' : '';
 });
+
+// ── FIRST-TOUCH ORIGIN (UTM + referrer host): a mesma regra do login.html, para os links dos diretorios que abrem aqui ──
+(function(){
+  try {
+    var _p=new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign'].forEach(function(k){
+      var v=_p.get(k);
+      try { if (v && !localStorage.getItem('tnt_'+k)) localStorage.setItem('tnt_'+k, v.slice(0,120)); } catch(_){}
+    });
+    if (!localStorage.getItem('tnt_ref') && document.referrer) {
+      var _rh=new URL(document.referrer).hostname.replace(/^www\./,'');
+      if (_rh && _rh.indexOf('tradingnewsterminal.com')<0) localStorage.setItem('tnt_ref', _rh.slice(0,255));
+    }
+  } catch(_) {}
+})();
 
 // ── Track landing page visit (admin analytics) ────────────────
 (function(){
