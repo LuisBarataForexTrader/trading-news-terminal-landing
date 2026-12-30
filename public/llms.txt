@@ -1,6 +1,6 @@
 # Trading News Terminal
 
-> Professional real-time financial news terminal for active traders. Live market-moving news (forex, crypto, stocks, commodities, macro), economic calendar, squawk box, central banks tracker and TradingView charts in one zero-clutter interface. Basic is free forever; Pro is €40/month.
+> Professional real-time financial news terminal for active traders. Live market-moving news (forex, crypto, stocks, commodities, macro), economic calendar, squawk box, central banks tracker and TradingView charts in one zero-clutter interface. Basic is free forever; Pro is €40/month; Alpha is €125/month.
 
 Trading News Terminal (TNT) delivers institutional-grade market news the moment it crosses the wire, plus the tools traders use to act on it. It is built for active forex, futures, crypto and macro traders who need speed and signal over noise. Founded by Luís Barata, a forex and macro trader with 13+ years in the markets.
 
@@ -21,6 +21,7 @@ Trading News Terminal (TNT) delivers institutional-grade market news the moment 
 ## Pricing
 - Basic: Free forever, no credit card. News feed with a ~5-minute delay.
 - Pro: €40/month, or €360/year (3 months free vs monthly). 5-day free trial, cancel anytime. Removes the news delay and unlocks Squawk, 7 live TV channels, Market Screener, Central Banks Tracker, Market Sentiment and the Macro & Bonds Hub.
+- Alpha: €125/month, or €1,250/year (2 months free vs monthly). No free trial. Everything in Pro plus an AI market strategist: a Desk Read on every headline, answers tied to the positions you add, and chat or voice in 6 languages.
 - Telegram Premium: €19/month, unlimited real-time HIGH-impact alerts, ad-free.
 
 ## Key pages

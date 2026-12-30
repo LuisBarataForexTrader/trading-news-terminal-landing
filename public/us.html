@@ -193,6 +193,25 @@
   .pricing-features { list-style: none; text-align: left; margin: 0 0 30px; }
   .pricing-features li { padding: 7px 0; font-size: 14px; color: var(--text); }
   .pricing-features li::before { content: "✓ "; color: var(--green); font-weight: 800; margin-right: 6px; }
+  .alpha-band { position: relative; overflow: hidden; display: grid; grid-template-columns: 330px 1fr; gap: 44px; align-items: center; max-width: 1080px; margin: 28px auto 0; padding: 38px 40px; background: linear-gradient(150deg, #171d1a 0%, #0c0f13 70%); border: 1px solid rgba(201,228,122,0.42); border-radius: 14px; box-shadow: 0 0 44px rgba(201,228,122,0.10); }
+  .alpha-band::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at top left, rgba(201,228,122,0.13) 0%, transparent 58%); pointer-events: none; }
+  .alpha-band > * { position: relative; min-width: 0; }
+  .alpha-tag { display: inline-block; background: #c9e47a; color: #0e1000; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 13px; border-radius: 999px; margin-bottom: 18px; }
+  .alpha-name { font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+  .alpha-name span, .alpha-item > span { color: #c9e47a; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
+  .alpha-price { font-size: 46px; font-weight: 800; color: #fff; line-height: 1; }
+  .alpha-price small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .alpha-year { color: #c9e47a; font-size: 13px; font-weight: 600; margin: 10px 0 22px; }
+  .alpha-btn { display: block; text-align: center; background: linear-gradient(135deg, #d6ec94, #b3cf5f); color: #0e1000; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; padding: 15px 20px; border-radius: 6px; box-shadow: 0 4px 24px rgba(201,228,122,0.28); }
+  .alpha-btn:hover { color: #0e1000; text-decoration: none; transform: translateY(-1px); }
+  .alpha-btn2 { display: block; text-align: center; color: #c9e47a; font-size: 13px; font-weight: 600; margin-top: 14px; }
+  .alpha-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; margin-bottom: 18px; }
+  .alpha-item { display: grid; grid-template-columns: 26px 1fr; gap: 12px; margin-bottom: 20px; text-align: left; }
+  .alpha-item > span { font-size: 21px; line-height: 1.1; }
+  .alpha-item b { display: block; color: #fff; font-size: 15px; margin-bottom: 4px; }
+  .alpha-item p { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0; }
+  .alpha-more { border-top: 1px solid rgba(201,228,122,0.18); padding-top: 16px; font-size: 13.5px; color: var(--text); }
+  @media (max-width: 860px) { .alpha-band { grid-template-columns: 1fr; gap: 30px; padding: 30px 22px; } }
   /* ── FAQ ── */
   .faq { display: grid; gap: 14px; }
   .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 22px 26px; }
@@ -308,7 +327,7 @@
       <a href="https://app.tradingnewsterminal.com/?utm_source=landing&utm_medium=organic&utm_campaign=us&utm_content=hero" class="btn btn-primary btn-lg">Start Free, No Card</a>
       <a href="#pricing" class="btn btn-outline btn-lg">See Pricing</a>
     </div>
-    <p class="price-note">Basic plan is <strong>permanently free</strong> · Pro at <strong>€40/mo</strong> or <strong>€30/mo billed annually</strong> (save 25%) · Cancel anytime</p>
+    <p class="price-note">Basic plan is <strong>permanently free</strong> · Pro at <strong>€40/mo</strong> or <strong>€30/mo billed annually</strong> (save 25%) · Alpha at <strong>€125/mo</strong> · Cancel anytime</p>
     <div class="stats-row">
       <div class="stat"><div class="stat-num">&lt;1s</div><div class="stat-lbl">FOMC scrape latency</div></div>
       <div class="stat"><div class="stat-num">6</div><div class="stat-lbl">SEC form types live</div></div>
@@ -490,7 +509,7 @@
     <div class="pricing-grid">
       <div class="pricing-card">
         <div class="pricing-plan">Basic</div>
-        <div class="pricing-price">$0<span class="per">/forever</span></div>
+        <div class="pricing-price">€0<span class="per">/forever</span></div>
         <div class="pricing-sub">No credit card required</div>
         <ul class="pricing-features">
           <li>News feed (5-min delay)</li>
@@ -536,6 +555,23 @@
           <li>Ad-free experience</li>
         </ul>
         <a href="https://app.tradingnewsterminal.com/?utm_source=landing&utm_medium=organic&utm_campaign=us&utm_content=pricing-monthly&plan=pro-monthly" class="btn btn-outline btn-lg" style="width:100%;">Choose Monthly</a>
+      </div>
+    </div>
+    <div class="alpha-band" id="alpha">
+      <div>
+        <div class="alpha-tag">Most complete</div>
+        <div class="alpha-name"><span>&#945;</span> TNT Alpha</div>
+        <div class="alpha-price">€125<small>/mo</small></div>
+        <div class="alpha-year">or €1,250 per year · 2 months free</div>
+        <a class="alpha-btn" href="/login?plan=alpha">Get Alpha</a>
+        <a class="alpha-btn2" href="/login?plan=alpha&amp;checkout=annual">Prefer the annual plan</a>
+      </div>
+      <div>
+        <div class="alpha-lbl">Alpha only</div>
+        <div class="alpha-item"><span>&#945;</span><div><b>Desk Read on every headline</b><p>Thesis, mechanism, what the market underprices and what invalidates the idea, with live prices and source links.</p></div></div>
+        <div class="alpha-item"><span>&#945;</span><div><b>Tied to your positions</b><p>Add your portfolio and Alpha gives you value, P&amp;L and what each headline means for what you hold.</p></div></div>
+        <div class="alpha-item"><span>&#945;</span><div><b>Ask by voice, 24/7</b><p>Chat or voice, in 6 languages, grounded in the market. Reads the answer back to you out loud.</p></div></div>
+        <div class="alpha-more">Plus everything in Pro. No free trial. Applicable taxes are added at checkout.</div>
       </div>
     </div>
     <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:32px;">Billed in euros (EUR), your card issuer handles the conversion · Cancel anytime from your dashboard</p>

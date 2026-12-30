@@ -52,7 +52,7 @@
         { "@type": "Offer", "name": "Basic", "price": "0", "priceCurrency": "EUR", "description": "Grátis para sempre. Feed de notícias (com delay), calendário econômico, SEC EDGAR, badges de sessão." },
         { "@type": "Offer", "name": "Pro Mensal", "price": "40", "priceCurrency": "EUR", "billingIncrement": "P1M", "description": "Notícias zero-delay, resumos IA de balanços, Reddit retail buzz, squawk live, TV financeira." },
         { "@type": "Offer", "name": "Pro Anual", "price": "30", "priceCurrency": "EUR", "billingIncrement": "P1M", "description": "Plano anual, cobrado €360/ano, economiza 25% vs mensal." },
-        { "@type": "Offer", "name": "Alpha", "price": "125", "priceCurrency": "EUR", "billingIncrement": "P1M", "description": "AI market strategist on top of Pro: desk read on every headline, tied to your positions, and answers by voice 24/7." }
+        { "@type": "Offer", "name": "Alpha", "price": "125", "priceCurrency": "EUR", "billingIncrement": "P1M", "description": "Tudo do Pro mais um estrategista de mercado com IA: Leitura de Mesa em cada notícia, ligado às suas posições, com respostas por voz 24/7." }
       ],
       "featureList": [
         "Decisões Copom (Banco Central do Brasil) em sub-segundo",
@@ -74,7 +74,7 @@
       "mainEntity": [
         { "@type": "Question", "name": "O terminal cobre Bovespa, Ibovespa e ações brasileiras?", "acceptedAnswer": { "@type": "Answer", "text": "Sim, cobertura de ações brasileiras (Petrobras PETR4, Vale VALE3, Itaú ITUB4, Banco do Brasil BBAS3, Magazine Luiza MGLU3, B3 B3SA3, JBS JBSS3, Bradesco BBDC4) e movimentos do Ibovespa via agregação de fontes financeiras. Cobertura completa também de NYSE/Nasdaq, essencial para traders BR que operam ADRs (PBR, VALE, ITUB) e correlações com S&P futures. Calendário Bovespa B3 (10:00-18:25 BRT) com badges de sessão." } },
         { "@type": "Question", "name": "E sobre decisões do Copom?", "acceptedAnswer": { "@type": "Answer", "text": "Decisões da taxa Selic do Comitê de Política Monetária (Copom) são capturadas direto do site do Banco Central do Brasil no momento da publicação. Também monitoramos FOMC (Fed/EUA), BCE (Europa), BoE (UK), BoJ (Japão), RBA (Austrália) em sub-segundo. Crítico para entender o fluxo de dólar/real, taxa Selic vs Fed Funds, e impacto direto no Ibovespa. O calendário Copom de 2026 está pré-carregado." } },
-        { "@type": "Question", "name": "O preço é em real ou em euro?", "acceptedAnswer": { "@type": "Answer", "text": "Cobrança em euros: €40/mês ou €360/ano (equivale a €30/mês), mais impostos aplicáveis. Aceitamos cartão de crédito internacional Visa, Mastercard ou American Express. O valor em reais depende do câmbio do seu cartão no dia da cobrança." } },
+        { "@type": "Question", "name": "O preço é em real ou em euro?", "acceptedAnswer": { "@type": "Answer", "text": "Cobrança em euros, mais impostos aplicáveis. Pro: €40/mês ou €360/ano (equivale a €30/mês). Alpha: €125/mês ou €1.250/ano. Aceitamos cartão de crédito internacional Visa, Mastercard ou American Express. O valor em reais depende do câmbio do seu cartão no dia da cobrança." } },
         { "@type": "Question", "name": "O painel está em português?", "acceptedAnswer": { "@type": "Answer", "text": "Sim, interface 100% traduzida para português. Manchetes em português quando há fonte original PT (blogs financeiros brasileiros, fontes pt-BR); para fontes em inglês, tradução automática para PT-BR via IA. Alertas Telegram em português. Squawk box em português brasileiro (vozes Antônio e Francisca, Microsoft Edge Neural). Também pode escolher PT-PT (Duarte) ou inglês a qualquer momento." } },
         { "@type": "Question", "name": "Funciona com brokers offshore (CFD, forex internacional)?", "acceptedAnswer": { "@type": "Answer", "text": "Funciona com qualquer broker. Nosso terminal é uma fonte de notícias e análise, independente da sua corretora. Muitos traders brasileiros usam brokers internacionais regulados (FCA, ASIC, CySEC) para forex e CFDs, e nosso terminal complementa qualquer setup. Não há integração de execução de ordens, mas a inteligência de mercado é universal." } },
         { "@type": "Question", "name": "Qual a diferença para sites gratuitos de notícias financeiras?", "acceptedAnswer": { "@type": "Answer", "text": "Sites gratuitos de notícias financeiras tipicamente têm delay enorme de notícias, anúncios pesados que distraem, zero AI summaries, sem alertas em sub-segundo de bancos centrais (Copom, Fed, BCE), sem SEC EDGAR ao vivo, sem cobertura sistemática de pré-mercado e after-hours US. Nós entregamos sub-segundo em decisões macro críticas, resumos IA de balanços (Petrobras, Vale, AAPL, NVDA), Reddit retail buzz dos US, e zero anúncios no plano Pro. Para day traders que tomam decisões em segundos, a diferença justifica o investimento." } },
@@ -182,6 +182,25 @@
   .pricing-features { list-style: none; text-align: left; margin: 0 0 30px; }
   .pricing-features li { padding: 7px 0; font-size: 14px; color: var(--text); }
   .pricing-features li::before { content: "✓ "; color: var(--green); font-weight: 800; margin-right: 6px; }
+  .alpha-band { position: relative; overflow: hidden; display: grid; grid-template-columns: 330px 1fr; gap: 44px; align-items: center; max-width: 1080px; margin: 28px auto 0; padding: 38px 40px; background: linear-gradient(150deg, #171d1a 0%, #0c0f13 70%); border: 1px solid rgba(201,228,122,0.42); border-radius: 14px; box-shadow: 0 0 44px rgba(201,228,122,0.10); }
+  .alpha-band::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at top left, rgba(201,228,122,0.13) 0%, transparent 58%); pointer-events: none; }
+  .alpha-band > * { position: relative; min-width: 0; }
+  .alpha-tag { display: inline-block; background: #c9e47a; color: #0e1000; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 13px; border-radius: 999px; margin-bottom: 18px; }
+  .alpha-name { font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+  .alpha-name span, .alpha-item > span { color: #c9e47a; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
+  .alpha-price { font-size: 46px; font-weight: 800; color: #fff; line-height: 1; }
+  .alpha-price small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .alpha-year { color: #c9e47a; font-size: 13px; font-weight: 600; margin: 10px 0 22px; }
+  .alpha-btn { display: block; text-align: center; background: linear-gradient(135deg, #d6ec94, #b3cf5f); color: #0e1000; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; padding: 15px 20px; border-radius: 6px; box-shadow: 0 4px 24px rgba(201,228,122,0.28); }
+  .alpha-btn:hover { color: #0e1000; text-decoration: none; transform: translateY(-1px); }
+  .alpha-btn2 { display: block; text-align: center; color: #c9e47a; font-size: 13px; font-weight: 600; margin-top: 14px; }
+  .alpha-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; margin-bottom: 18px; }
+  .alpha-item { display: grid; grid-template-columns: 26px 1fr; gap: 12px; margin-bottom: 20px; text-align: left; }
+  .alpha-item > span { font-size: 21px; line-height: 1.1; }
+  .alpha-item b { display: block; color: #fff; font-size: 15px; margin-bottom: 4px; }
+  .alpha-item p { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0; }
+  .alpha-more { border-top: 1px solid rgba(201,228,122,0.18); padding-top: 16px; font-size: 13.5px; color: var(--text); }
+  @media (max-width: 860px) { .alpha-band { grid-template-columns: 1fr; gap: 30px; padding: 30px 22px; } }
   .faq { display: grid; gap: 14px; }
   .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 22px 26px; }
   .faq-item h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
@@ -294,7 +313,7 @@
       <a href="https://app.tradingnewsterminal.com/?utm_source=landing&utm_medium=organic&utm_campaign=br&utm_content=hero" class="btn btn-primary btn-lg">Começar Grátis, Sem Cartão</a>
       <a href="#pricing" class="btn btn-outline btn-lg">Ver Planos</a>
     </div>
-    <p class="price-note">Plano Basic é <strong>grátis para sempre</strong> · Pro a <strong>€40/mês</strong> ou <strong>€360/ano</strong> (economize 25%) · Cancele quando quiser</p>
+    <p class="price-note">Plano Basic é <strong>grátis para sempre</strong> · Pro a <strong>€40/mês</strong> ou <strong>€360/ano</strong> (economize 25%) · Alpha a <strong>€125/mês</strong> · Cancele quando quiser</p>
     <div class="stats-row">
       <div class="stat"><div class="stat-num">&lt;1s</div><div class="stat-lbl">Latência Copom/FOMC</div></div>
       <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">UI em português</div></div>
@@ -495,6 +514,23 @@
         <a href="https://app.tradingnewsterminal.com/?utm_source=landing&utm_medium=organic&utm_campaign=br&utm_content=pricing-monthly&plan=pro-monthly" class="btn btn-outline btn-lg" style="width:100%;">Escolher Mensal</a>
       </div>
     </div>
+    <div class="alpha-band" id="alpha">
+      <div>
+        <div class="alpha-tag">O mais completo</div>
+        <div class="alpha-name"><span>&#945;</span> TNT Alpha</div>
+        <div class="alpha-price">€125<small>/mês</small></div>
+        <div class="alpha-year">ou €1.250 por ano · 2 meses grátis</div>
+        <a class="alpha-btn" href="/login?plan=alpha">Assinar o Alpha</a>
+        <a class="alpha-btn2" href="/login?plan=alpha&amp;checkout=annual">Prefiro o plano anual</a>
+      </div>
+      <div>
+        <div class="alpha-lbl">Só no Alpha</div>
+        <div class="alpha-item"><span>&#945;</span><div><b>Leitura de Mesa em cada notícia</b><p>Tese, mecanismo, o que o mercado subestima e o que invalida a ideia, com preços ao vivo e links para a fonte.</p></div></div>
+        <div class="alpha-item"><span>&#945;</span><div><b>Ligado às suas posições</b><p>Adicione sua carteira e o Alpha mostra o valor, o lucro ou prejuízo e o que cada notícia significa para o que você tem aberto.</p></div></div>
+        <div class="alpha-item"><span>&#945;</span><div><b>Pergunte por voz, 24/7</b><p>Chat ou voz, em 6 idiomas, com base no mercado. O Alpha lê a resposta em voz alta.</p></div></div>
+        <div class="alpha-more">Mais tudo o que o Pro inclui. Sem período de teste. Impostos aplicáveis à parte.</div>
+      </div>
+    </div>
     <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:32px;">Cobrança em euros · Cartão internacional aceito (Visa / Mastercard / Amex) · Cancele a qualquer momento</p>
   </div>
 </section>
@@ -514,7 +550,7 @@
       </div>
       <div class="faq-item">
         <h3>O preço é em real ou em euro?</h3>
-        <p>Cobrança em euros: €40/mês ou €360/ano (equivale a €30/mês), mais impostos aplicáveis. Aceitamos cartão de crédito internacional Visa, Mastercard ou American Express. O valor em reais depende do câmbio do seu cartão no dia da cobrança.</p>
+        <p>Cobrança em euros, mais impostos aplicáveis. Pro: €40/mês ou €360/ano (equivale a €30/mês). Alpha: €125/mês ou €1.250/ano. Aceitamos cartão de crédito internacional Visa, Mastercard ou American Express. O valor em reais depende do câmbio do seu cartão no dia da cobrança.</p>
       </div>
       <div class="faq-item">
         <h3>O painel está em português?</h3>
