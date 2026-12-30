@@ -1,18 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- TNT_PIXEL: Meta Pixel + GA4 (aquisicao). TODO: banner de consentimento de cookies (GDPR UE). -->
-<script>
-(function(){try{
-  var META='2279520536314117', GA4='G-QWF0PYDMXD';
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init',META); fbq('track','PageView');
-  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
-  var g=document.createElement('script'); g.async=1; g.src='https://www.googletagmanager.com/gtag/js?id='+GA4; document.head.appendChild(g);
-  gtag('js',new Date()); gtag('config',GA4);
-}catch(e){}})();
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy: Trading News Terminal</title>
@@ -41,11 +29,11 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%;}
-body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;}
 
 /* ── NAV ── */
 nav{background:rgba(10,12,15,0.96);border-bottom:1px solid var(--border);padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);}
-.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo{color:var(--text);display:flex;align-items:center;gap:12px;text-decoration:none;}
 .nav-logo-icon{width:32px;height:32px;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .nav-logo-icon::before{content:'';width:10px;height:10px;background:var(--accent);animation:pulse 2s ease-in-out infinite;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
@@ -59,11 +47,11 @@ nav{background:rgba(10,12,15,0.96);border-bottom:1px solid var(--border);padding
 .page-wrap{display:grid;grid-template-columns:260px 1fr;max-width:1080px;margin:0 auto;padding:56px 32px 80px;gap:64px;align-items:start;}
 
 /* ── SIDEBAR ── */
-.sidebar{position:sticky;top:88px;max-height:calc(100vh, 108px);display:flex;flex-direction:column;}
-.sidebar-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;}
+.sidebar{position:sticky;top:88px;max-height:calc(100vh + -108px);display:flex;flex-direction:column;}
+.sidebar-scroll{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;}
 .sidebar-scroll::-webkit-scrollbar{display:none;}
 .sidebar-label{font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
-.sidebar-nav{display:flex;flex-direction:column;gap:2px;}
+.sidebar-nav{align-items:stretch;height:auto;padding:0;display:flex;flex-direction:column;gap:2px;}
 .sidebar-link{font-size:12px;color:var(--text-muted);text-decoration:none;padding:6px 10px;border-radius:3px;transition:all .15s;border-left:2px solid transparent;}
 .sidebar-link:hover{color:var(--text-dim);background:rgba(255,255,255,0.03);border-left-color:var(--border2);}
 .sidebar-link.active{color:var(--accent);border-left-color:var(--accent);background:rgba(0,212,255,0.04);}
@@ -117,9 +105,24 @@ nav{background:rgba(10,12,15,0.96);border-bottom:1px solid var(--border);padding
 .right-card-title{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;}
 .right-card-desc{font-size:12px;color:var(--text-muted);line-height:1.5;}
 
-footer{background:var(--bg2);border-top:1px solid var(--border);padding:24px 32px;text-align:center;font-size:11px;color:var(--text-muted);}
-footer a{color:var(--text-muted);text-decoration:none;margin:0 8px;}
-footer a:hover{color:var(--accent);}
+footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px 24px 40px; }
+.footer-grid { max-width:var(--fmax); margin:0 auto; display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr 1fr; gap:40px; margin-bottom:56px; }
+.footer-brand .footer-logo-text { font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:12px; }
+.footer-brand .footer-logo-text span { color:var(--accent); }
+.footer-brand p { font-size:13px; color:var(--text-muted); line-height:1.7; max-width:280px; }
+.footer-col h4 { font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-muted); margin-bottom:16px; }
+.footer-col a { display:block; font-size:13px; color:var(--text-dim); margin-bottom:10px; transition:color .15s; }
+.footer-col a:hover { color:var(--accent); }
+.footer-bottom { max-width:var(--fmax); margin:0 auto; border-top:1px solid var(--border); padding-top:28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.footer-bottom p { font-size:12px; color:var(--text-muted); }
+.footer-bottom a { color:var(--text-muted); transition:color .15s; }
+.footer-bottom a:hover { color:var(--accent); }
+footer{--fmax:1200px;text-align:left;font-size:13px;}
+footer a{text-decoration:none;}
+.footer-grid,.footer-grid *{box-sizing:border-box;}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px;}}
+@media(max-width:600px){footer{padding:44px 20px 32px;}.footer-grid{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;text-align:center;}.footer-bottom>div{justify-content:center!important;}}
+
 
 @media(max-width:800px){
   .page-wrap{grid-template-columns:1fr;gap:0;padding:40px 24px 64px;}
@@ -138,8 +141,6 @@ footer a:hover{color:var(--accent);}
   .rights-grid{grid-template-columns:1fr;}
   .data-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
   .callout{padding:12px 14px;}
-  footer{padding:20px 16px;}
-  footer a{display:inline-block;margin:4px 5px;}
 }
 </style>
 </head>
@@ -168,21 +169,17 @@ footer a:hover{color:var(--accent);}
         <a href="#controller" class="sidebar-link">1. Data Controller</a>
         <a href="#data-collected" class="sidebar-link">2. Data We Collect</a>
         <a href="#legal-basis" class="sidebar-link">3. Legal Basis</a>
-        <a href="#how-we-use" class="sidebar-link">4. How We Use Your Data</a>
-        <a href="#sharing" class="sidebar-link">5. Data Sharing</a>
+        <a href="#sharing" class="sidebar-link">4. Data Sharing</a>
+        <a href="#international" class="sidebar-link">5. International Transfers</a>
         <a href="#retention" class="sidebar-link">6. Data Retention</a>
-        <a href="#security" class="sidebar-link">7. Security</a>
-        <a href="#your-rights" class="sidebar-link">8. Your Rights (GDPR)</a>
-        <a href="#cookies" class="sidebar-link">9. Cookies</a>
-        <a href="#international" class="sidebar-link">10. International Transfers</a>
-        <a href="#children" class="sidebar-link">11. Children</a>
-        <a href="#changes-privacy" class="sidebar-link">12. Policy Changes</a>
-        <a href="#contact-privacy" class="sidebar-link">13. Contact & DPA</a>
+        <a href="#your-rights" class="sidebar-link">7. Your Rights (GDPR)</a>
+        <a href="#cookies" class="sidebar-link">8. Cookies</a>
+        <a href="#changes-privacy" class="sidebar-link">9. Policy Changes</a>
       </nav>
     </div>
     <div class="sidebar-footer">
       <div class="sidebar-meta">
-        <p id="sidebar-dates">Effective: 1 April 2026<br>Last updated: 6 April 2026</p>
+        <p id="sidebar-dates">Effective: 30 December 2026<br>Last updated: 30 December 2026</p>
         <a href="/terms" id="sidebar-terms">→ Terms of Use</a>
       </div>
       <div class="gdpr-box">
@@ -190,7 +187,7 @@ footer a:hover{color:var(--accent);}
         <a href="#your-rights" id="gdpr-access">→ Right of Access</a>
         <a href="#your-rights" id="gdpr-erasure">→ Right to Erasure</a>
         <a href="#your-rights" id="gdpr-portability">→ Data Portability</a>
-        <a href="#contact-privacy" id="gdpr-submit">→ Submit a Request</a>
+        <a href="#your-rights" id="gdpr-submit">→ Submit a Request</a>
       </div>
     </div>
   </aside>
@@ -202,330 +199,122 @@ footer a:hover{color:var(--accent);}
       <div class="legal-badge" id="legal-badge">GDPR Compliant</div>
       <h1 class="legal-title" id="legal-title">Privacy Policy</h1>
       <p class="legal-subtitle" id="legal-subtitle">We are committed to protecting your personal data and respecting your privacy. This policy explains how Trading News Terminal collects, uses, stores, and protects your information in compliance with the General Data Protection Regulation (GDPR) and applicable Portuguese data protection law.</p>
-      <div class="legal-updated" id="legal-updated">Last updated: 6 April 2026 · Version 1.0</div>
+      <div class="legal-updated" id="legal-updated">Last updated: 30 December 2026 · Version 2.0</div>
     </div>
 
-    <!-- 1. Controller -->
     <section class="legal-section" id="controller">
       <h2><span class="section-num">01</span> Data Controller</h2>
-      <p>The data controller responsible for your personal data is <strong>FLOW 88 GESTÃO DE ATIVOS LDA</strong>, a company incorporated in Portugal, which owns and operates Trading News Terminal and the services available at <a href="https://tradingnewsterminal.com">tradingnewsterminal.com</a> and <a href="https://app.tradingnewsterminal.com">app.tradingnewsterminal.com</a>.</p>
-      <p>For all privacy-related enquiries, please contact us at:</p>
-      <ul>
-        <li><strong>Email:</strong> <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a></li>
-        <li><strong>Website:</strong> <a href="https://tradingnewsterminal.com">tradingnewsterminal.com</a></li>
-      </ul>
-      <div class="callout callout-green">
-        <div class="callout-title">GDPR Compliance</div>
-        <p>We process personal data in accordance with Regulation (EU) 2016/679 (GDPR) and Portuguese Law No. 58/2019 on data protection. You have the right to lodge a complaint with the Portuguese data protection authority (CNPD) at any time.</p>
-      </div>
+      <p>The controller of your personal data is <strong>FLOW 88 GESTÃO DE ATIVOS LDA</strong>, a company incorporated in Portugal, which operates Trading News Terminal. Contact for any privacy matter: <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a>.</p>
     </section>
 
-    <!-- 2. Data Collected -->
     <section class="legal-section" id="data-collected">
       <h2><span class="section-num">02</span> Data We Collect</h2>
-      <p>We collect and process the following categories of personal data:</p>
-
-      <h3>Account & Registration Data</h3>
-      <table class="data-table">
-        <thead>
-          <tr><th>Data</th><th>Purpose</th><th>Required?</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Full name</td><td>Account personalisation and identification</td><td>Optional</td></tr>
-          <tr><td>Email address</td><td>Account creation, login, and communications</td><td>Required</td></tr>
-          <tr><td>Country of residence</td><td>Regional compliance and currency display</td><td>Optional</td></tr>
-          <tr><td>Password (hashed)</td><td>Account authentication, stored as a one-way hash, never in plain text</td><td>Required</td></tr>
-        </tbody>
-      </table>
-
-      <h3>Billing & Payment Data</h3>
-      <p>For Pro plan subscribers, payment processing is handled entirely by <strong>Stripe, Inc.</strong>, our PCI-compliant payment processor. We do not store your credit card number, CVV, or full card details on our servers. We receive and store only:</p>
-      <ul>
-        <li>Subscription status (active, cancelled, past due)</li>
-        <li>Plan type and billing period</li>
-        <li>Stripe customer ID (a tokenised reference, not your card data)</li>
-        <li>Transaction timestamps and amounts for invoicing</li>
-      </ul>
-      <p>During the free trial signup, your credit card information is collected and processed securely by Stripe. Stripe may store tokenised payment information for recurring billing purposes. For more information about how Stripe handles your data, visit <a href="https://stripe.com/privacy" target="_blank" rel="noopener">stripe.com/privacy</a>.</p>
-
-      <h3>Usage & Technical Data</h3>
-      <ul>
-        <li>IP address and approximate geolocation (country/city level)</li>
-        <li>Browser type, version, and operating system</li>
-        <li>Pages visited, features used, and time spent on the platform</li>
-        <li>Session identifiers and authentication tokens</li>
-        <li>Error logs and performance metrics</li>
-        <li>Referral source (how you found our website)</li>
-      </ul>
-
-      <h3>Communications Data</h3>
-      <ul>
-        <li>Emails you send us (support requests, feedback)</li>
-        <li>Records of communications for support and legal purposes</li>
-      </ul>
-
-      <p>We do not collect sensitive personal data such as racial or ethnic origin, political opinions, religious beliefs, health data, or biometric data.</p>
+      <table class="data-table"><thead><tr><th>Data</th><th>When</th></tr></thead><tbody><tr><td>Email, password and, if you give them, name and country</td><td>When you create an account</td></tr><tr><td>Plan, payments, billing address and tax number. We never receive your full card number</td><td>When you subscribe</td></tr><tr><td>IP address, browser, and pages and features used</td><td>When you use the website or the platform</td></tr><tr><td>Portfolio positions and AI assistant questions</td><td>Only if you use these features</td></tr><tr><td>Trading account number, broker server and read-only password, stored encrypted</td><td>Only if you connect a trading account</td></tr><tr><td>Messages you send us</td><td>When you contact us</td></tr></tbody></table><p>Email and password are needed to open an account, and payment details to subscribe. Everything else is optional.</p>
     </section>
 
-    <!-- 3. Legal Basis -->
     <section class="legal-section" id="legal-basis">
-      <h2><span class="section-num">03</span> Legal Basis for Processing</h2>
-      <p>Under the GDPR (Article 6), we rely on the following legal bases for processing your personal data:</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>Legal Basis</th><th>When It Applies</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Contract performance</strong><br><em>Art. 6(1)(b)</em></td>
-            <td>Processing your account data and subscription information to provide the Service you have requested</td>
-          </tr>
-          <tr>
-            <td><strong>Legitimate interests</strong><br><em>Art. 6(1)(f)</em></td>
-            <td>Improving the Service, preventing fraud, ensuring security, analytics, and sending service-related notifications</td>
-          </tr>
-          <tr>
-            <td><strong>Legal obligation</strong><br><em>Art. 6(1)(c)</em></td>
-            <td>Compliance with applicable laws, regulatory requirements, and responses to lawful requests from public authorities</td>
-          </tr>
-          <tr>
-            <td><strong>Consent</strong><br><em>Art. 6(1)(a)</em></td>
-            <td>Where we send optional marketing communications or use non-essential cookies, you may withdraw consent at any time</td>
-          </tr>
-        </tbody>
-      </table>
+      <h2><span class="section-num">03</span> Purposes and Legal Basis</h2>
+      <table class="data-table"><thead><tr><th>Purpose</th><th>Legal basis</th></tr></thead><tbody><tr><td>Providing the account, the subscription and the features you use, including the AI assistant and the portfolio</td><td>Contract, Art. 6(1)(b) GDPR</td></tr><tr><td>Invoicing and tax records</td><td>Legal obligation, Art. 6(1)(c) GDPR</td></tr><tr><td>Security, fraud prevention and improving the service, which are our legitimate interests</td><td>Legitimate interests, Art. 6(1)(f) GDPR</td></tr><tr><td>Optional marketing messages and non-essential cookies</td><td>Consent, Art. 6(1)(a) GDPR, which you can withdraw at any time</td></tr></tbody></table><p>We do not make automated decisions that have legal or similarly significant effects on you.</p>
     </section>
 
-    <!-- 4. How We Use -->
-    <section class="legal-section" id="how-we-use">
-      <h2><span class="section-num">04</span> How We Use Your Data</h2>
-      <p>We use your personal data for the following purposes:</p>
-      <ul>
-        <li><strong>Service provision.</strong> Creating and managing your account, providing access to features appropriate to your plan, and authenticating your identity.</li>
-        <li><strong>Billing and payments.</strong> Processing subscriptions, managing renewals, issuing invoices, and handling payment-related communications via Stripe.</li>
-        <li><strong>Service communications.</strong> Sending transactional emails such as account verification, password reset, payment confirmations, and important service updates.</li>
-        <li><strong>Customer support.</strong> Responding to your enquiries, resolving technical issues, and providing assistance.</li>
-        <li><strong>Service improvement.</strong> Analysing how users interact with the platform to identify bugs, improve performance, and develop new features. This analysis uses aggregated and anonymised data wherever possible.</li>
-        <li><strong>Security and fraud prevention.</strong> Monitoring for suspicious activity, unauthorised access, and abuse of the Service.</li>
-        <li><strong>Legal compliance.</strong> Retaining records as required by applicable law, responding to legal processes, and enforcing our Terms of Use.</li>
-        <li><strong>Marketing (with consent).</strong> If you have opted in, we may send you news about product updates and relevant information. You may unsubscribe at any time via the link in any such email.</li>
-      </ul>
-      <p>We do not use your personal data to make automated decisions that produce legal or similarly significant effects without human review.</p>
-    </section>
-
-    <!-- 5. Sharing -->
     <section class="legal-section" id="sharing">
-      <h2><span class="section-num">05</span> Data Sharing & Third Parties</h2>
-      <p><strong>We do not sell, rent, or trade your personal data to any third party for marketing purposes.</strong></p>
-      <p>We share data only with the following categories of trusted third-party service providers who process data on our behalf under Data Processing Agreements (DPAs) compliant with GDPR Article 28:</p>
-
-      <table class="data-table">
-        <thead>
-          <tr><th>Provider</th><th>Purpose</th><th>Data Shared</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Stripe, Inc.</strong><br><a href="https://stripe.com/privacy" target="_blank" rel="noopener">stripe.com/privacy</a></td>
-            <td>Payment processing and subscription management</td>
-            <td>Email, name, billing country, subscription data</td>
-          </tr>
-          <tr>
-            <td><strong>Railway (hosting)</strong></td>
-            <td>Cloud infrastructure and backend hosting</td>
-            <td>Account data, usage logs stored on platform servers</td>
-          </tr>
-          <tr>
-            <td><strong>Vercel</strong></td>
-            <td>Frontend website hosting and CDN</td>
-            <td>IP address, browser data (standard web server logs)</td>
-          </tr>
-          <tr>
-            <td><strong>Google Fonts / Font providers</strong></td>
-            <td>Typography rendering</td>
-            <td>IP address (standard browser request)</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Legal Disclosure</h3>
-      <p>We may disclose your personal data to public authorities, regulators, or law enforcement agencies where required to do so by law, court order, or to protect our legal rights or the safety of others. We will inform you of such disclosures where legally permitted to do so.</p>
-
-      <h3>Business Transfers</h3>
-      <p>If we undergo a merger, acquisition, or sale of assets, your personal data may be transferred as part of that transaction. We will notify you via email and/or a prominent notice on our website before your data becomes subject to a different privacy policy.</p>
+      <h2><span class="section-num">04</span> Who Receives Your Data</h2>
+      <p>We do not sell your personal data. We share it only with these categories of recipients, and only as needed:</p><ul><li>Hosting, content delivery and security providers</li><li>Payment and invoicing providers</li><li>Email and notification providers</li><li>Artificial intelligence and speech providers, when you use those features</li><li>Website statistics and advertising measurement providers, only if you accept</li><li>Public authorities, when the law requires it</li></ul>
     </section>
 
-    <!-- 6. Retention -->
+    <section class="legal-section" id="international">
+      <h2><span class="section-num">05</span> International Transfers</h2>
+      <p>Our servers are in the European Union. Some providers may process data outside the European Economic Area, including in the United States. In that case the transfer is covered by an adequacy decision of the European Commission or by its Standard Contractual Clauses. You can ask us for a copy at <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a>.</p>
+    </section>
+
     <section class="legal-section" id="retention">
       <h2><span class="section-num">06</span> Data Retention</h2>
-      <p>We retain your personal data only for as long as necessary for the purposes described in this policy or as required by law:</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>Data Category</th><th>Retention Period</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Account data (name, email, country)</td><td>Duration of account + 2 years after deletion</td></tr>
-          <tr><td>Subscription and billing records</td><td>7 years (Portuguese tax and commercial law requirement)</td></tr>
-          <tr><td>Technical and usage logs</td><td>12 months rolling</td></tr>
-          <tr><td>Support communications</td><td>3 years from last communication</td></tr>
-          <tr><td>Marketing consent records</td><td>Until withdrawal of consent + 1 year</td></tr>
-          <tr><td>Hashed passwords</td><td>Deleted upon account deletion</td></tr>
-        </tbody>
-      </table>
-      <p>When data is no longer required, it is securely deleted or anonymised so that it can no longer be associated with you. You may request deletion of your data at any time, see Section 8 for details.</p>
+      <table class="data-table"><thead><tr><th>Data</th><th>How long</th></tr></thead><tbody><tr><td>Account, portfolio and usage data</td><td>Until you ask us to delete the account</td></tr><tr><td>Trading account connection</td><td>Until you disconnect it or your plan ends</td></tr><tr><td>Invoices and tax records</td><td>10 years, as required by Portuguese law</td></tr><tr><td>Server logs</td><td>14 days</td></tr><tr><td>Backup copies</td><td>Up to 180 days</td></tr><tr><td>Fraud prevention records</td><td>As long as needed to prevent repeated abuse</td></tr></tbody></table>
     </section>
 
-    <!-- 7. Security -->
-    <section class="legal-section" id="security">
-      <h2><span class="section-num">07</span> Data Security</h2>
-      <p>We implement appropriate technical and organisational measures to protect your personal data against unauthorised access, loss, alteration, or disclosure, including:</p>
-      <ul>
-        <li><strong>Encryption in transit.</strong> All data transmitted between your browser and our servers is encrypted using TLS (HTTPS).</li>
-        <li><strong>Password hashing.</strong> Passwords are never stored in plain text. We use industry-standard one-way hashing algorithms.</li>
-        <li><strong>Access controls.</strong> Internal access to personal data is restricted on a need-to-know basis.</li>
-        <li><strong>Authentication tokens.</strong> Session tokens are time-limited and invalidated upon logout.</li>
-        <li><strong>Infrastructure security.</strong> Our hosting providers maintain SOC 2-compliant infrastructure with physical and logical access controls.</li>
-      </ul>
-      <h3>Data Breach Notification</h3>
-      <p>In the event of a personal data breach that is likely to result in a high risk to your rights and freedoms, we will notify you without undue delay and in accordance with our obligations under GDPR Article 33 and 34. We will also notify the Portuguese data protection authority (CNPD) within 72 hours of becoming aware of a qualifying breach.</p>
-      <p>While we implement robust security measures, no system is completely immune to security threats. We cannot guarantee absolute security, and you use the Service at your own risk in this regard.</p>
-    </section>
-
-    <!-- 8. Your Rights -->
     <section class="legal-section" id="your-rights">
-      <h2><span class="section-num">08</span> Your Rights Under GDPR</h2>
-      <p>As a data subject under the GDPR, you have the following rights regarding your personal data. To exercise any of these rights, contact us at <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a>. We will respond within <strong>30 days</strong>.</p>
-
-      <div class="rights-grid">
-        <div class="right-card">
-          <div class="right-card-title">Right of Access</div>
-          <div class="right-card-desc">Request a copy of all personal data we hold about you and information about how it is processed (Art. 15 GDPR).</div>
-        </div>
-        <div class="right-card">
-          <div class="right-card-title">Right to Rectification</div>
-          <div class="right-card-desc">Request correction of inaccurate or incomplete personal data we hold about you (Art. 16 GDPR).</div>
-        </div>
-        <div class="right-card">
-          <div class="right-card-title">Right to Erasure</div>
-          <div class="right-card-desc">Request deletion of your personal data ("right to be forgotten"), subject to our legal retention obligations (Art. 17 GDPR).</div>
-        </div>
-        <div class="right-card">
-          <div class="right-card-title">Right to Restriction</div>
-          <div class="right-card-desc">Request that we restrict the processing of your data in certain circumstances, such as while a dispute is being resolved (Art. 18 GDPR).</div>
-        </div>
-        <div class="right-card">
-          <div class="right-card-title">Right to Data Portability</div>
-          <div class="right-card-desc">Receive your data in a structured, commonly used, machine-readable format, or have it transferred directly to another controller (Art. 20 GDPR).</div>
-        </div>
-        <div class="right-card">
-          <div class="right-card-title">Right to Object</div>
-          <div class="right-card-desc">Object to processing based on legitimate interests or for direct marketing purposes, which we will cease immediately upon request (Art. 21 GDPR).</div>
-        </div>
-      </div>
-
-      <h3>How to Exercise Your Rights</h3>
-      <p>To submit a data subject request, email us at <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a> with the subject line "GDPR Request, [Right Type]". Please include your full name and registered email address so we can verify your identity. We may ask for additional verification before processing requests.</p>
-
-      <h3>Right to Lodge a Complaint</h3>
-      <p>You have the right to lodge a complaint with the competent supervisory authority at any time. In Portugal, this is:</p>
-      <ul>
-        <li><strong>CNPD, Comissão Nacional de Proteção de Dados</strong></li>
-        <li>Rua de São Bento, 148-3º, 1200-821 Lisboa, Portugal</li>
-        <li>Website: <a href="https://www.cnpd.pt" target="_blank" rel="noopener">cnpd.pt</a></li>
-        <li>Email: <a href="mailto:geral@cnpd.pt">geral@cnpd.pt</a></li>
-      </ul>
+      <h2><span class="section-num">07</span> Your Rights</h2>
+      <p>You can ask for access to your data, correction, deletion, restriction or portability, and you can object to processing or withdraw your consent at any time. Write to <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a>. We reply within one month.</p><p>You can also complain to the Portuguese data protection authority, CNPD, at <a href="https://www.cnpd.pt" target="_blank" rel="noopener">cnpd.pt</a>.</p>
     </section>
 
-    <!-- 9. Cookies -->
     <section class="legal-section" id="cookies">
-      <h2><span class="section-num">09</span> Cookies & Tracking Technologies</h2>
-      <p>We use cookies and similar technologies on our website and platform to ensure proper functionality and improve the user experience.</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>Cookie Type</th><th>Purpose</th><th>Duration</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Strictly Necessary</strong></td>
-            <td>Authentication, session management, security. Required for the Service to function. Cannot be disabled.</td>
-            <td>Session / 7 days</td>
-          </tr>
-          <tr>
-            <td><strong>Functional</strong></td>
-            <td>Remembering your preferences such as language, theme settings, and last visited tab.</td>
-            <td>Up to 1 year</td>
-          </tr>
-          <tr>
-            <td><strong>Analytics</strong></td>
-            <td>Understanding how users interact with the platform to improve performance and features. Data is aggregated and anonymised where possible.</td>
-            <td>Up to 2 years</td>
-          </tr>
-        </tbody>
-      </table>
-      <h3>Managing Cookies</h3>
-      <p>You can control and delete cookies through your browser settings. Please note that disabling strictly necessary cookies may prevent the Service from functioning correctly. For more information on managing cookies, visit <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener">allaboutcookies.org</a>.</p>
-      <p>We do not use cookies for advertising or cross-site tracking purposes.</p>
+      <h2><span class="section-num">08</span> Cookies</h2>
+      <p>We use cookies and browser storage needed for login, security and your preferences. Statistics and advertising cookies are used only if you accept them, and refusing them does not limit any feature.</p>
     </section>
 
-    <!-- 10. International Transfers -->
-    <section class="legal-section" id="international">
-      <h2><span class="section-num">10</span> International Data Transfers</h2>
-      <p>Our primary data processing takes place within the European Economic Area (EEA). However, some of our service providers, including Stripe (headquartered in the United States), may process your data outside the EEA.</p>
-      <p>Where we transfer personal data to countries outside the EEA that are not subject to an adequacy decision by the European Commission, we ensure appropriate safeguards are in place, including:</p>
-      <ul>
-        <li><strong>Standard Contractual Clauses (SCCs)</strong> adopted by the European Commission</li>
-        <li><strong>Data Processing Agreements</strong> requiring recipients to protect data to GDPR standards</li>
-      </ul>
-      <p>You may request a copy of the transfer mechanisms in place by contacting us at <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a>.</p>
-    </section>
-
-    <!-- 11. Children -->
-    <section class="legal-section" id="children">
-      <h2><span class="section-num">11</span> Children's Privacy</h2>
-      <p>The Service is intended for users aged 18 and over. We do not knowingly collect personal data from individuals under the age of 18. If we become aware that we have inadvertently collected personal data from a minor, we will take prompt steps to delete such data.</p>
-      <p>If you believe we may have collected data from a minor, please contact us immediately at <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a>.</p>
-    </section>
-
-    <!-- 12. Changes -->
     <section class="legal-section" id="changes-privacy">
-      <h2><span class="section-num">12</span> Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time to reflect changes in our data practices, legal requirements, or the Service itself. When we make material changes, we will:</p>
-      <ul>
-        <li>Send an email notification to your registered email address</li>
-        <li>Display a prominent notice within the Service</li>
-        <li>Update the "Last Updated" date at the top of this page</li>
-      </ul>
-      <p>We encourage you to review this policy periodically. Your continued use of the Service after the effective date of any changes constitutes your acceptance of the updated policy. If you do not agree with the changes, you should stop using the Service and may request deletion of your account.</p>
-    </section>
-
-    <!-- 13. Contact -->
-    <section class="legal-section" id="contact-privacy">
-      <h2><span class="section-num">13</span> Contact & Data Requests</h2>
-      <p>For any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
-      <ul>
-        <li><strong>Privacy enquiries:</strong> <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a></li>
-        <li><strong>General support:</strong> <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a></li>
-        <li><strong>Website:</strong> <a href="https://tradingnewsterminal.com">tradingnewsterminal.com</a></li>
-      </ul>
-      <p>We are committed to resolving privacy concerns promptly and will respond to all data subject requests within <strong>30 days</strong> in accordance with GDPR requirements. If your request is complex or we receive a high volume of requests, we may extend this period by a further two months and will notify you accordingly.</p>
-      <div class="callout callout-info">
-        <div class="callout-title">Supervisory Authority</div>
-        <p>If you are not satisfied with our response, you have the right to lodge a complaint with the CNPD (Comissão Nacional de Proteção de Dados), Portugal's national data protection authority, at <a href="https://www.cnpd.pt" target="_blank" rel="noopener">cnpd.pt</a>.</p>
-      </div>
+      <h2><span class="section-num">09</span> Changes to This Policy</h2>
+      <p>When this policy changes, we update the date at the top of this page. If the change is significant, we also tell you by email or inside the platform.</p>
     </section>
 
   </main>
 </div>
 
-<footer>
-  <span id="footer-copy">© 2026 Trading News Terminal. All rights reserved.</span>
-  <span style="display:block;opacity:.75;margin:6px 0;">FLOW 88 GESTÃO DE ATIVOS LDA</span>
-  <span>
-    <a href="/terms" id="footer-terms">Terms of Use</a>
-    <a href="/privacy" id="footer-privacy">Privacy Policy</a>
-    <a href="/" id="footer-home">Home</a>
-    <a href="/login" id="footer-signin">Sign In</a>
-  </span>
-<div class="footer-yt" style="text-align:center;padding:14px 16px;font-size:12px;opacity:.75"><a href="https://www.youtube.com/@tradingnewsterminal" target="_blank" rel="noopener" style="color:inherit">Trading News Terminal on YouTube</a></div>
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-text">Trading <span>News</span> Terminal</div>
+      <p data-i18n="footer.brand_tagline">Professional real-time financial news terminal for forex, crypto and macro traders. Live economic calendar, squawk box, TradingView charts and live TV in one place.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.col_product">Product</h4>
+      <a href="/login?signup=1" data-i18n="footer.open_terminal">Open Terminal</a>
+      <a href="/#features" data-i18n="nav.features">Features</a>
+      <a href="/#charts" data-i18n="nav.charts">Charts</a>
+      <a href="https://app.tradingnewsterminal.com/blog" data-i18n="nav.blog" target="_blank" rel="noopener">Blog</a>
+      <a href="/#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="/#compare" data-i18n="nav.compare">Compare</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.col_markets">Markets</h4>
+      <a href="/forex-news-feed" data-i18n="footer.forex_news">Forex News</a>
+      <a href="/crypto-news-feed" data-i18n="footer.crypto_news">Crypto News</a>
+      <a href="/macro-bonds-hub" data-i18n="footer.macro_bonds">Macro &amp; Bonds</a>
+      <a href="/commodities-news-feed" data-i18n="footer.commodities">Commodities News</a>
+      <a href="/economic-calendar" data-i18n="footer.econ_cal">Economic Calendar</a>
+      <a href="/stock-market-news-feed">Stock Market News</a>
+    </div>
+    <div class="footer-col">
+      <h4>Compare</h4>
+      <a href="/benzinga-pro-alternative">Benzinga Pro Alternative</a>
+      <a href="/bloomberg-alternative">Bloomberg Alternative</a>
+      <a href="/newsquawk-alternative">Newsquawk Alternative</a>
+      <a href="/investing-com-alternative">Investing.com Alternative</a>
+      <a href="/best-financial-news-terminals-2026">Best Terminals 2026</a>
+      <a href="/forex-factory-alternative">Forex Factory Alternative</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.col_resources">Resources</h4>
+      <a href="/about">About</a>
+      <a href="/guides">Trading Guides</a>
+      <a href="/faq" data-i18n="nav.faq">FAQ</a>
+      <a href="/live-financial-tv" data-i18n="footer.live_tv">Live Financial TV</a>
+      <a href="/squawk-box" data-i18n="footer.live_squawk">Live Squawk</a>
+      <a href="/affiliates" data-i18n="nav.affiliates" target="_blank" rel="noopener">Affiliates</a>
+      <a href="/partners">Partners</a>
+      <a href="/terms" data-i18n="footer.terms">Terms of Use</a>
+      <a href="/privacy" data-i18n="footer.privacy">Privacy Policy</a>
+      <a href="mailto:support@tradingnewsterminal.com" data-i18n="footer.contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p style="flex-basis:100%;max-width:760px;margin:0 auto 22px;padding:0 16px;font-size:12px;color:var(--text-muted);line-height:1.6;text-align:center;">Trading News Terminal provides real-time news, data and educational content only, not investment advice or a recommendation to trade. Trading forex, futures, crypto and other leveraged products carries substantial risk of loss. Always do your own research.</p>
+    <div style="flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <p id="footer-copy">© 2026 Trading News Terminal. All rights reserved.</p>
+      <p style="font-size:12px;color:var(--text-muted);"><strong>FLOW 88 GESTÃO DE ATIVOS LDA</strong></p>
+      <p style="margin-top:2px;">
+        <a href="/privacy" data-i18n="footer.privacy">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="/terms" data-i18n="footer.terms">Terms of Use</a> &nbsp;·&nbsp;
+        <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a>
+      </p>
+    </div>
+    <a href="https://www.youtube.com/@tradingnewsterminal" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--text-muted);font-size:12px;white-space:nowrap;">
+      <svg width="22" height="16" viewBox="0 0 24 17" aria-hidden="true" style="flex-shrink:0;"><path fill="#FF0000" d="M23.5 2.6A3 3 0 0 0 21.4.5C19.5 0 12 0 12 0S4.5 0 2.6.5A3 3 0 0 0 .5 2.6 31 31 0 0 0 0 8.4a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 16.9 12 16.9 12 16.9s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-5.8 31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 12.1V4.8l6.3 3.6-6.3 3.7z"/></svg>
+      <span>Trading News Terminal on YouTube</span>
+    </a>
+    </div>
+  </div>
 </footer>
 
 <script>
@@ -533,17 +322,17 @@ footer a:hover{color:var(--accent);}
 const _PT = {
   en: {
     'logo.sub':'Real-time Market Intelligence','nav.back':'← Back to home',
-    'sidebar.label':'Contents','sidebar.dates':'Effective: 1 April 2026<br>Last updated: 6 April 2026',
+    'sidebar.label':'Contents','sidebar.dates':'Effective: 30 December 2026<br>Last updated: 30 December 2026',
     'sidebar.terms':'→ Terms of Use',
     'gdpr.title':'Your GDPR Rights','gdpr.access':'→ Right of Access','gdpr.erasure':'→ Right to Erasure',
     'gdpr.portability':'→ Data Portability','gdpr.submit':'→ Submit a Request',
     'legal.badge':'GDPR Compliant','legal.title':'Privacy Policy',
     'legal.subtitle':'We are committed to protecting your personal data and respecting your privacy. This policy explains how Trading News Terminal collects, uses, stores, and protects your information in compliance with the General Data Protection Regulation (GDPR) and applicable Portuguese data protection law.',
-    'legal.updated':'Last updated: 6 April 2026 · Version 1.0',
-    's1':'Data Controller','s2':'Data We Collect','s3':'Legal Basis for Processing',
-    's4':'How We Use Your Data','s5':'Data Sharing & Third Parties','s6':'Data Retention',
-    's7':'Data Security','s8':'Your Rights Under GDPR','s9':'Cookies & Tracking Technologies',
-    's10':'International Data Transfers','s11':'Children\'s Privacy','s12':'Changes to This Policy',
+    'legal.updated':'Last updated: 30 December 2026 · Version 2.0',
+    's1':'Data Controller','s2':'Data We Collect','s3':'Purposes and Legal Basis',
+    's4':'How We Use Your Data','s5':'Who Receives Your Data','s6':'Data Retention',
+    's7':'Data Security','s8':'Your Rights','s9':'Cookies',
+    's10':'International Transfers','s11':'Children\'s Privacy','s12':'Changes to This Policy',
     's13':'Contact & Data Requests',
     'footer.copy':'© 2026 Trading News Terminal. All rights reserved.',
     'footer.terms':'Terms of Use','footer.privacy':'Privacy Policy','footer.home':'Home','footer.signin':'Sign In',
@@ -551,13 +340,13 @@ const _PT = {
   },
   pt: {
     'logo.sub':'Inteligência de Mercado em Tempo Real','nav.back':'← Voltar para o início',
-    'sidebar.label':'Conteúdo','sidebar.dates':'Vigência: 1 de Abril de 2026<br>Última atualização: 6 de Abril de 2026',
+    'sidebar.label':'Conteúdo','sidebar.dates':'Vigência: 30 de Dezembro de 2026<br>Última atualização: 30 de Dezembro de 2026',
     'sidebar.terms':'→ Termos de Utilização',
     'gdpr.title':'Os Teus Direitos RGPD','gdpr.access':'→ Direito de Acesso','gdpr.erasure':'→ Direito ao Apagamento',
     'gdpr.portability':'→ Portabilidade de Dados','gdpr.submit':'→ Submeter um Pedido',
     'legal.badge':'Conforme RGPD','legal.title':'Política de Privacidade',
     'legal.subtitle':'Estamos comprometidos com a proteção dos teus dados pessoais e o respeito pela tua privacidade. Esta política explica como a Trading News Terminal recolhe, utiliza, armazena e protege as tuas informações em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD) e a legislação portuguesa aplicável.',
-    'legal.updated':'Última atualização: 6 de Abril de 2026 · Versão 1.0',
+    'legal.updated':'Última atualização: 30 de Dezembro de 2026 · Versão 2.0',
     's1':'Responsável pelo Tratamento','s2':'Dados que Recolhemos','s3':'Base Legal para o Tratamento',
     's4':'Como Utilizamos os Teus Dados','s5':'Partilha de Dados e Terceiros','s6':'Retenção de Dados',
     's7':'Segurança dos Dados','s8':'Os Teus Direitos ao Abrigo do RGPD','s9':'Cookies e Tecnologias de Rastreamento',
@@ -569,13 +358,13 @@ const _PT = {
   },
   es: {
     'logo.sub':'Inteligencia de Mercado en Tiempo Real','nav.back':'← Volver al inicio',
-    'sidebar.label':'Contenido','sidebar.dates':'Vigencia: 1 de abril de 2026<br>Última actualización: 6 de abril de 2026',
+    'sidebar.label':'Contenido','sidebar.dates':'Vigencia: 30 de diciembre de 2026<br>Última actualización: 30 de diciembre de 2026',
     'sidebar.terms':'→ Términos de Uso',
     'gdpr.title':'Tus Derechos RGPD','gdpr.access':'→ Derecho de Acceso','gdpr.erasure':'→ Derecho al Olvido',
     'gdpr.portability':'→ Portabilidad de Datos','gdpr.submit':'→ Enviar una Solicitud',
     'legal.badge':'Conforme con RGPD','legal.title':'Política de Privacidad',
     'legal.subtitle':'Nos comprometemos a proteger tus datos personales y respetar tu privacidad. Esta política explica cómo Trading News Terminal recopila, usa, almacena y protege tu información de conformidad con el Reglamento General de Protección de Datos (RGPD) y la legislación portuguesa aplicable.',
-    'legal.updated':'Última actualización: 6 de abril de 2026 · Versión 1.0',
+    'legal.updated':'Última actualización: 30 de diciembre de 2026 · Versión 2.0',
     's1':'Responsable del Tratamiento','s2':'Datos que Recopilamos','s3':'Base Legal para el Tratamiento',
     's4':'Cómo Usamos tus Datos','s5':'Compartición de Datos y Terceros','s6':'Retención de Datos',
     's7':'Seguridad de los Datos','s8':'Tus Derechos bajo el RGPD','s9':'Cookies y Tecnologías de Seguimiento',
@@ -587,13 +376,13 @@ const _PT = {
   },
   fr: {
     'logo.sub':'Intelligence de Marché en Temps Réel','nav.back':'← Retour à l\'accueil',
-    'sidebar.label':'Sommaire','sidebar.dates':'En vigueur : 1er avril 2026<br>Dernière mise à jour : 6 avril 2026',
+    'sidebar.label':'Sommaire','sidebar.dates':'En vigueur : 30 décembre 2026<br>Dernière mise à jour : 30 décembre 2026',
     'sidebar.terms':'→ Conditions d\'utilisation',
     'gdpr.title':'Vos droits RGPD','gdpr.access':'→ Droit d\'accès','gdpr.erasure':'→ Droit à l\'effacement',
     'gdpr.portability':'→ Portabilité des données','gdpr.submit':'→ Soumettre une demande',
     'legal.badge':'Conforme au RGPD','legal.title':'Politique de Confidentialité',
     'legal.subtitle':'Nous nous engageons à protéger vos données personnelles et à respecter votre vie privée. Cette politique explique comment Trading News Terminal collecte, utilise, stocke et protège vos informations conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi portugaise applicable.',
-    'legal.updated':'Dernière mise à jour : 6 avril 2026 · Version 1.0',
+    'legal.updated':'Dernière mise à jour : 30 décembre 2026 · Version 2.0',
     's1':'Responsable du traitement','s2':'Données collectées','s3':'Base légale du traitement',
     's4':'Utilisation de vos données','s5':'Partage des données et tiers','s6':'Conservation des données',
     's7':'Sécurité des données','s8':'Vos droits au titre du RGPD','s9':'Cookies et technologies de suivi',
@@ -605,13 +394,13 @@ const _PT = {
   },
   de: {
     'logo.sub':'Echtzeit-Marktintelligenz','nav.back':'← Zurück zur Startseite',
-    'sidebar.label':'Inhalt','sidebar.dates':'Gültig ab: 1. April 2026<br>Zuletzt aktualisiert: 6. April 2026',
+    'sidebar.label':'Inhalt','sidebar.dates':'Gültig ab: 30. Dezember 2026<br>Zuletzt aktualisiert: 30. Dezember 2026',
     'sidebar.terms':'→ Nutzungsbedingungen',
     'gdpr.title':'Deine DSGVO-Rechte','gdpr.access':'→ Auskunftsrecht','gdpr.erasure':'→ Recht auf Löschung',
     'gdpr.portability':'→ Datenportabilität','gdpr.submit':'→ Anfrage stellen',
     'legal.badge':'DSGVO-konform','legal.title':'Datenschutzrichtlinie',
     'legal.subtitle':'Wir sind dem Schutz deiner persönlichen Daten und der Achtung deiner Privatsphäre verpflichtet. Diese Richtlinie erklärt, wie Trading News Terminal deine Informationen gemäß der Datenschutz-Grundverordnung (DSGVO) und dem geltenden portugiesischen Datenschutzrecht erhebt, verwendet, speichert und schützt.',
-    'legal.updated':'Zuletzt aktualisiert: 6. April 2026 · Version 1.0',
+    'legal.updated':'Zuletzt aktualisiert: 30. Dezember 2026 · Version 2.0',
     's1':'Verantwortlicher','s2':'Erhobene Daten','s3':'Rechtsgrundlage der Verarbeitung',
     's4':'Verwendung deiner Daten','s5':'Datenweitergabe und Dritte','s6':'Datenspeicherung',
     's7':'Datensicherheit','s8':'Deine Rechte nach der DSGVO','s9':'Cookies und Tracking-Technologien',
@@ -623,13 +412,13 @@ const _PT = {
   },
   it: {
     'logo.sub':'Intelligence di Mercato in Tempo Reale','nav.back':'← Torna alla home',
-    'sidebar.label':'Contenuto','sidebar.dates':'In vigore: 1 aprile 2026<br>Ultimo aggiornamento: 6 aprile 2026',
+    'sidebar.label':'Contenuto','sidebar.dates':'In vigore: 30 dicembre 2026<br>Ultimo aggiornamento: 30 dicembre 2026',
     'sidebar.terms':'→ Termini di Utilizzo',
     'gdpr.title':'I tuoi diritti GDPR','gdpr.access':'→ Diritto di accesso','gdpr.erasure':'→ Diritto alla cancellazione',
     'gdpr.portability':'→ Portabilità dei dati','gdpr.submit':'→ Invia una richiesta',
     'legal.badge':'Conforme al GDPR','legal.title':'Politica sulla Privacy',
     'legal.subtitle':'Ci impegniamo a proteggere i tuoi dati personali e a rispettare la tua privacy. Questa politica spiega come Trading News Terminal raccoglie, utilizza, archivia e protegge le tue informazioni in conformità con il Regolamento Generale sulla Protezione dei Dati (GDPR) e la legge portoghese applicabile.',
-    'legal.updated':'Ultimo aggiornamento: 6 aprile 2026 · Versione 1.0',
+    'legal.updated':'Ultimo aggiornamento: 30 dicembre 2026 · Versione 2.0',
     's1':'Titolare del trattamento','s2':'Dati raccolti','s3':'Base giuridica del trattamento',
     's4':'Come utilizziamo i tuoi dati','s5':'Condivisione dei dati e terze parti','s6':'Conservazione dei dati',
     's7':'Sicurezza dei dati','s8':'I tuoi diritti ai sensi del GDPR','s9':'Cookie e tecnologie di tracciamento',
@@ -711,6 +500,10 @@ function _applyPrivacyTranslations() {
   if(notice) { if(lang!=='en'&&noticeText){ notice.textContent=noticeText; notice.style.display='block'; } else { notice.style.display='none'; } }
 }
 _applyPrivacyTranslations();
+
+// Rodape igual ao da pagina inicial, na mesma lingua
+const _FT={en:{'footer.brand_tagline':'Professional real-time financial news terminal for forex, crypto and macro traders. Live economic calendar, squawk box, TradingView charts and live TV in one place.','footer.col_markets':'Markets','footer.col_product':'Product','footer.col_resources':'Resources','footer.commodities':'Commodities News','footer.contact':'Contact','footer.crypto_news':'Crypto News','footer.econ_cal':'Economic Calendar','footer.forex_news':'Forex News','footer.live_squawk':'Live Squawk','footer.live_tv':'Live Financial TV','footer.macro_bonds':'Macro & Bonds','footer.open_terminal':'Open Terminal','footer.privacy':'Privacy Policy','footer.terms':'Terms of Use','nav.affiliates':'Affiliates','nav.blog':'Blog','nav.charts':'Charts','nav.compare':'Compare','nav.faq':'FAQ','nav.features':'Features','nav.pricing':'Pricing'},pt:{'footer.brand_tagline':'Terminal profissional de notícias financeiras em tempo real para traders de forex, cripto e macro. Calendário económico ao vivo, squawk box, gráficos TradingView e TV num só lugar.','footer.col_markets':'Mercados','footer.col_product':'Produto','footer.col_resources':'Recursos','footer.commodities':'Notícias de Commodities','footer.contact':'Contacto','footer.crypto_news':'Notícias Cripto','footer.econ_cal':'Calendário Económico','footer.forex_news':'Notícias Forex','footer.live_squawk':'Squawk Ao Vivo','footer.live_tv':'TV Financeira Ao Vivo','footer.macro_bonds':'Macro & Obrigações','footer.open_terminal':'Abrir Terminal','footer.privacy':'Política de Privacidade','footer.terms':'Termos de Uso','nav.affiliates':'Afiliados','nav.blog':'Blog','nav.charts':'Gráficos','nav.compare':'Comparar','nav.faq':'FAQ','nav.features':'Funcionalidades','nav.pricing':'Preços'},es:{'footer.brand_tagline':'Terminal profesional de noticias financieras en tiempo real para traders de forex, cripto y macro.','footer.col_markets':'Mercados','footer.col_product':'Producto','footer.col_resources':'Recursos','footer.commodities':'Noticias de Materias Primas','footer.contact':'Contacto','footer.crypto_news':'Noticias Cripto','footer.econ_cal':'Calendario Económico','footer.forex_news':'Noticias Forex','footer.live_squawk':'Squawk en Vivo','footer.live_tv':'TV Financiera en Vivo','footer.macro_bonds':'Macro & Bonos','footer.open_terminal':'Abrir Terminal','footer.privacy':'Política de Privacidad','footer.terms':'Términos de Uso','nav.affiliates':'Afiliados','nav.blog':'Blog','nav.charts':'Gráficos','nav.compare':'Comparar','nav.faq':'FAQ','nav.features':'Características','nav.pricing':'Precios'},fr:{'footer.brand_tagline':'Terminal professionnel d\'actualités financières en temps réel pour les traders forex, crypto et macro.','footer.col_markets':'Marchés','footer.col_product':'Produit','footer.col_resources':'Ressources','footer.commodities':'Actualités Matières Premières','footer.contact':'Contact','footer.crypto_news':'Actualités Crypto','footer.econ_cal':'Calendrier Économique','footer.forex_news':'Actualités Forex','footer.live_squawk':'Squawk en Direct','footer.live_tv':'TV Financière en Direct','footer.macro_bonds':'Macro & Obligations','footer.open_terminal':'Ouvrir Terminal','footer.privacy':'Politique de Confidentialité','footer.terms':'Conditions d\'Utilisation','nav.affiliates':'Affiliés','nav.blog':'Blog','nav.charts':'Graphiques','nav.compare':'Comparer','nav.faq':'FAQ','nav.features':'Fonctionnalités','nav.pricing':'Tarifs'},de:{'footer.brand_tagline':'Professionelles Echtzeit-Finanznachrichten-Terminal für Forex-, Krypto- und Makro-Trader.','footer.col_markets':'Märkte','footer.col_product':'Produkt','footer.col_resources':'Ressourcen','footer.commodities':'Rohstoffnachrichten','footer.contact':'Kontakt','footer.crypto_news':'Krypto-Nachrichten','footer.econ_cal':'Wirtschaftskalender','footer.forex_news':'Forex-Nachrichten','footer.live_squawk':'Live-Squawk','footer.live_tv':'Live-Finanz-TV','footer.macro_bonds':'Makro & Anleihen','footer.open_terminal':'Terminal öffnen','footer.privacy':'Datenschutzrichtlinie','footer.terms':'Nutzungsbedingungen','nav.affiliates':'Affiliates','nav.blog':'Blog','nav.charts':'Charts','nav.compare':'Vergleich','nav.faq':'FAQ','nav.features':'Funktionen','nav.pricing':'Preise'},it:{'footer.brand_tagline':'Terminale professionale di notizie finanziarie in tempo reale per trader forex, cripto e macro.','footer.col_markets':'Mercati','footer.col_product':'Prodotto','footer.col_resources':'Risorse','footer.commodities':'Notizie Materie Prime','footer.contact':'Contatto','footer.crypto_news':'Notizie Cripto','footer.econ_cal':'Calendario Economico','footer.forex_news':'Notizie Forex','footer.live_squawk':'Squawk in Diretta','footer.live_tv':'TV Finanziaria in Diretta','footer.macro_bonds':'Macro & Obbligazioni','footer.open_terminal':'Apri Terminale','footer.privacy':'Informativa sulla Privacy','footer.terms':'Termini di Utilizzo','nav.affiliates':'Affiliati','nav.blog':'Blog','nav.charts':'Grafici','nav.compare':'Confronta','nav.faq':'FAQ','nav.features':'Funzionalità','nav.pricing':'Prezzi'}};
+(function(){const d=_FT[(localStorage.getItem('tnt_lang')||'en').toLowerCase().slice(0,2)]||_FT.en;document.querySelectorAll('footer [data-i18n]').forEach(e=>{const v=d[e.dataset.i18n];if(v)e.textContent=v;});})();
 
 // ── ACTIVE SIDEBAR LINK (intersection observer) ───────────────────────────────
 const sections = document.querySelectorAll('.legal-section');

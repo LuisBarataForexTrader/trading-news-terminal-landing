@@ -1,18 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- TNT_PIXEL: Meta Pixel + GA4 (aquisicao). TODO: banner de consentimento de cookies (GDPR UE). -->
-<script>
-(function(){try{
-  var META='2279520536314117', GA4='G-QWF0PYDMXD';
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init',META); fbq('track','PageView');
-  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
-  var g=document.createElement('script'); g.async=1; g.src='https://www.googletagmanager.com/gtag/js?id='+GA4; document.head.appendChild(g);
-  gtag('js',new Date()); gtag('config',GA4);
-}catch(e){}})();
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Affiliate Program: Trading News Terminal</title>
@@ -424,7 +412,7 @@ footer{padding:40px 32px;border-top:1px solid var(--border);display:flex;align-i
         <li class="tier-perk"><span class="perk-icon g">✓</span><span>Unique referral link with 30-day tracking</span></li>
         <li class="tier-perk"><span class="perk-icon g">✓</span><span>Real-time dashboard, clicks, leads, conversions</span></li>
         <li class="tier-perk"><span class="perk-icon g">✓</span><span>Payout on demand (7-day intervals)</span></li>
-        <li class="tier-perk"><span class="perk-icon g">✓</span><span>Bank transfer or Stripe payout</span></li>
+        <li class="tier-perk"><span class="perk-icon g">✓</span><span>Bank transfer or online payout</span></li>
       </ul>
     </div>
     <!-- T2 -->
@@ -579,7 +567,7 @@ footer{padding:40px 32px;border-top:1px solid var(--border);display:flex;align-i
     <div class="step">
       <div class="step-num">04</div>
       <h3>Request Payout</h3>
-      <p>Withdraw your balance at any time via bank transfer (IBAN) or Stripe. New requests every 7 days.</p>
+      <p>Withdraw your balance at any time via bank transfer (IBAN) or online payout. New requests every 7 days.</p>
     </div>
   </div>
 </section>
@@ -607,11 +595,11 @@ footer{padding:40px 32px;border-top:1px solid var(--border);display:flex;align-i
     </div>
     <div class="faq-item">
       <div class="faq-q">When are payouts processed?<span class="arr">▼</span></div>
-      <div class="faq-a">You can request a payout from your dashboard at any time with a 7-day minimum interval between requests. We process within a few business days via bank transfer (IBAN/BIC) or Stripe.</div>
+      <div class="faq-a">You can request a payout from your dashboard at any time with a 7-day minimum interval between requests. We process within a few business days via bank transfer (IBAN/BIC) or online payout.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">What is the Tier 2 discount coupon?<span class="arr">▼</span></div>
-      <div class="faq-a">At Tier 2 you receive a personal Stripe coupon giving your audience 20% off their first subscription. Share it publicly, it helps you convert leads into clients faster.</div>
+      <div class="faq-a">At Tier 2 you receive a personal coupon giving your audience 20% off their first subscription. Share it publicly, it helps you convert leads into clients faster.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">What is the Tier 3 dedicated landing page?<span class="arr">▼</span></div>
@@ -886,7 +874,7 @@ const TR_PT = {
   "Unique referral link with 30-day tracking": "Link de referência único com rastreio de 30 dias",
   "Real-time dashboard, clicks, leads, conversions": "Dashboard em tempo real, cliques, leads, conversões",
   "Payout on demand (7-day intervals)": "Payout a pedido (intervalos de 7 dias)",
-  "Bank transfer or Stripe payout": "Transferência bancária ou payout Stripe",
+  "Bank transfer or online payout": "Transferência bancária ou pagamento online",
   "30-day cookie attribution": "Atribuição por cookie de 30 dias",
   "Everything in Tier 1": "Tudo do Tier 1",
   "Exclusive 20% discount coupon for your community": "Cupom de desconto 20% exclusivo para a tua comunidade",
@@ -941,7 +929,7 @@ const TR_PT = {
   ". Share it with your community.": ". Partilha-o com a tua comunidade.",
   "Every click is tracked for 30 days. When someone subscribes through your link, monthly or annual, you're credited automatically.": "Cada clique é rastreado por 30 dias. Quando alguém subscreve através do teu link, mensal ou anual, ficas automaticamente creditado.",
   "Request Payout": "Pedir Payout",
-  "Withdraw your balance at any time via bank transfer (IBAN) or Stripe. New requests every 7 days.": "Levanta o teu saldo a qualquer momento via transferência bancária (IBAN) ou Stripe. Novos pedidos a cada 7 dias.",
+  "Withdraw your balance at any time via bank transfer (IBAN) or online payout. New requests every 7 days.": "Levanta o teu saldo a qualquer momento via transferência bancária (IBAN) ou pagamento online. Novos pedidos a cada 7 dias.",
   // Apply form
   "Join the Program": "Junta-te ao Programa",
   "Apply as an affiliate": "Candidata-te como afiliado",
@@ -977,9 +965,9 @@ const TR_PT = {
   "When and how do tier upgrades happen?": "Quando e como acontecem as subidas de tier?",
   "The system automatically detects when you reach a tier threshold. Our team reviews and activates the upgrade, you'll receive an email with your new benefits (coupon, free Pro, etc.).": "O sistema deteta automaticamente quando atinges um limiar de tier. A nossa equipa revê e ativa a subida, receberás um email com os teus novos benefícios (cupom, Pro gratuito, etc.).",
   "When are payouts processed?": "Quando são processados os payouts?",
-  "You can request a payout from your dashboard at any time with a 7-day minimum interval between requests. We process within a few business days via bank transfer (IBAN/BIC) or Stripe.": "Podes pedir payout no dashboard a qualquer momento com um intervalo mínimo de 7 dias entre pedidos. Processamos em poucos dias úteis via transferência bancária (IBAN/BIC) ou Stripe.",
+  "You can request a payout from your dashboard at any time with a 7-day minimum interval between requests. We process within a few business days via bank transfer (IBAN/BIC) or online payout.": "Podes pedir payout no dashboard a qualquer momento com um intervalo mínimo de 7 dias entre pedidos. Processamos em poucos dias úteis via transferência bancária (IBAN/BIC) ou pagamento online.",
   "What is the Tier 2 discount coupon?": "O que é o cupom de desconto do Tier 2?",
-  "At Tier 2 you receive a personal Stripe coupon giving your audience 20% off their first subscription. Share it publicly, it helps you convert leads into clients faster.": "No Tier 2 recebes um cupom Stripe pessoal que dá 20% de desconto à tua audiência na primeira subscrição. Partilha-o, ajuda a converter leads em clientes mais rápido.",
+  "At Tier 2 you receive a personal coupon giving your audience 20% off their first subscription. Share it publicly, it helps you convert leads into clients faster.": "No Tier 2 recebes um cupom pessoal que dá 20% de desconto à tua audiência na primeira subscrição. Partilha-o, ajuda a converter leads em clientes mais rápido.",
   "What is the Tier 3 dedicated landing page?": "O que é a landing page dedicada do Tier 3?",
   "We create a custom page at tradingnewsterminal.com/your-name designed for your community. It includes your referral link and a branded introduction to TNT Pro.": "Criamos uma página personalizada em tradingnewsterminal.com/o-teu-nome para a tua comunidade. Inclui o teu link de referência e uma introdução ao TNT Pro.",
   "Is there a minimum number of referrals to apply?": "Há um número mínimo de referências para se candidatar?",
@@ -987,9 +975,9 @@ const TR_PT = {
   "How is attribution tracked?": "Como é feito o tracking da atribuição?",
   "Every click is tracked for 30 days. When someone subscribes through your link, you're credited automatically.": "Cada clique é rastreado por 30 dias. Quando alguém subscreve através do teu link, ficas automaticamente creditado.",
   "When do I get paid?": "Quando recebo o pagamento?",
-  "Commissions become payable once your pending balance reaches €100. Request a payout from the dashboard, we process within 5 business days via bank transfer or Stripe.": "Comissões ficam disponíveis quando o saldo pendente atinge €100. Pede payout no dashboard, processamos em 5 dias úteis via transferência bancária ou Stripe.",
+  "Commissions become payable once your pending balance reaches €100. Request a payout from the dashboard, we process within 5 business days via bank transfer or online payout.": "Comissões ficam disponíveis quando o saldo pendente atinge €100. Pede payout no dashboard, processamos em 5 dias úteis via transferência bancária ou pagamento online.",
   "What's the Tier 2 coupon?": "O que é o cupom do Tier 2?",
-  "At Tier 2 you receive a personal Stripe coupon giving your audience 20% off their first annual subscription. Share it publicly \u2014 it helps you convert leads into clients faster.": "No Tier 2 recebes um cupom Stripe pessoal que dá 20% de desconto à tua audiência na primeira subscrição. Partilha-o, ajuda a converter leads em clientes mais rápido.",
+  "At Tier 2 you receive a personal coupon giving your audience 20% off their first annual subscription. Share it publicly \u2014 it helps you convert leads into clients faster.": "No Tier 2 recebes um cupom pessoal que dá 20% de desconto à tua audiência na primeira subscrição. Partilha-o, ajuda a converter leads em clientes mais rápido.",
   "Join dozens of traders already sharing TNT with their communities. Apply now, 2 minutes, no fees.": "Junta-te a dezenas de traders que já partilham TNT com as suas comunidades. Candidata-te agora, 2 minutos, sem taxas.",
   // Footer
   "Terms": "Termos",
@@ -1019,7 +1007,7 @@ const TR_ES = {
   "Commission on first annual": "Comisión en primera anualidad", "Commission on renewals": "Comisión en renovaciones",
   "€72 per client": "€72 por cliente", "€108 per client": "€108 por cliente", "€36 per client /yr": "€36 por cliente/año",
   "Real-time dashboard, clicks, leads, conversions": "Panel en tiempo real, clics, leads, conversiones",
-  "Bank transfer or Stripe payout": "Transferencia bancaria o Stripe", "30-day cookie attribution": "Atribución por cookie de 30 días",
+  "Bank transfer or online payout": "Transferencia bancaria o pago online", "30-day cookie attribution": "Atribución por cookie de 30 días",
   "Everything in Tier 1": "Todo del Nivel 1", "Exclusive 20% discount coupon for your community": "Cupón de 20% exclusivo para tu comunidad",
   "Priority email support": "Soporte prioritario por email", "Everything in Tier 1 & 2": "Todo de los Niveles 1 y 2",
   "10% recurring on renewals for life": "10% recurrente de por vida", "Dedicated landing page": "Landing page dedicada",
@@ -1045,7 +1033,7 @@ const TR_ES = {
   "You receive a unique URL like": "Recibes una URL única como",
   ". Share it with your community.": ". Compártela con tu comunidad.",
   "Request Payout": "Solicitar pago",
-  "Withdraw your balance at any time via bank transfer (IBAN) or Stripe. New requests every 7 days.": "Retira tu saldo en cualquier momento por transferencia bancaria (IBAN) o Stripe. Nuevas solicitudes cada 7 días.",
+  "Withdraw your balance at any time via bank transfer (IBAN) or online payout. New requests every 7 days.": "Retira tu saldo en cualquier momento por transferencia bancaria (IBAN) o pago online. Nuevas solicitudes cada 7 días.",
   "How will you promote TNT?": "¿Cómo promocionarás el TNT?",
   "(optional)": "(opcional)",
   "Your name": "Tu nombre",
@@ -1092,9 +1080,9 @@ const TR_ES = {
   "10% on renewals, earn every year forever": "10% en renovaciones, gana cada año para siempre",
   "1 year TNT Pro, complimentary access": "1 año TNT Pro, acceso gratuito",
   "When do I get paid?": "¿Cuándo cobro?",
-  "Commissions become payable once your pending balance reaches €100. Request a payout from the dashboard, we process within 5 business days via bank transfer or Stripe.": "Las comisiones se pueden cobrar cuando tu saldo pendiente alcanza €100. Solicita un pago desde el panel, procesamos en 5 días hábiles vía transferencia bancaria o Stripe.",
+  "Commissions become payable once your pending balance reaches €100. Request a payout from the dashboard, we process within 5 business days via bank transfer or online payout.": "Las comisiones se pueden cobrar cuando tu saldo pendiente alcanza €100. Solicita un pago desde el panel, procesamos en 5 días hábiles vía transferencia bancaria o pago online.",
   "What's the Tier 2 coupon?": "¿Qué es el cupón del Nivel 2?",
-  "At Tier 2 you receive a personal Stripe coupon giving your audience 20% off their first annual subscription. Share it publicly, it helps you convert leads into clients faster.": "En Nivel 2 recibes un cupón Stripe personal que da 20% de descuento a tu audiencia en la primera suscripción anual. Compártelo, te ayuda a convertir leads en clientes más rápido.",
+  "At Tier 2 you receive a personal coupon giving your audience 20% off their first annual subscription. Share it publicly, it helps you convert leads into clients faster.": "En Nivel 2 recibes un cupón personal que da 20% de descuento a tu audiencia en la primera suscripción anual. Compártelo, te ayuda a convertir leads en clientes más rápido.",
   "Ready to start earning?": "¿Listo para empezar a ganar?",
   "Join dozens of traders already sharing TNT with their communities. Apply now, 2 minutes, no fees.": "Únete a docenas de traders que ya comparten TNT con sus comunidades. Postula ahora, 2 minutos, sin tarifas.",
   "Terms": "Términos", "Privacy": "Privacidad", "Contact": "Contacto",
@@ -1119,7 +1107,7 @@ const TR_FR = {
   "Commission on first annual": "Commission première année", "Commission on renewals": "Commission renouvellements",
   "€72 per client": "€72 par client", "€108 per client": "€108 par client", "€36 per client /yr": "€36 par client/an",
   "Real-time dashboard, clicks, leads, conversions": "Tableau de bord temps réel, clics, leads, conversions",
-  "Bank transfer or Stripe payout": "Virement bancaire ou Stripe", "30-day cookie attribution": "Attribution cookie 30 jours",
+  "Bank transfer or online payout": "Virement bancaire ou paiement en ligne", "30-day cookie attribution": "Attribution cookie 30 jours",
   "Everything in Tier 1": "Tout du Niveau 1", "Exclusive 20% discount coupon for your community": "Coupon -20% exclusif pour votre communauté",
   "Priority email support": "Support email prioritaire", "Everything in Tier 1 & 2": "Tout des Niveaux 1 et 2",
   "10% recurring on renewals for life": "10% récurrent sur renouvellements à vie", "Dedicated landing page": "Page de destination dédiée",
@@ -1145,7 +1133,7 @@ const TR_FR = {
   "You receive a unique URL like": "Vous recevez une URL unique comme",
   ". Share it with your community.": ". Partagez-la avec votre communauté.",
   "Request Payout": "Demander un paiement",
-  "Withdraw your balance at any time via bank transfer (IBAN) or Stripe. New requests every 7 days.": "Retirez votre solde à tout moment par virement bancaire (IBAN) ou Stripe. Nouvelles demandes toutes les 7 jours.",
+  "Withdraw your balance at any time via bank transfer (IBAN) or online payout. New requests every 7 days.": "Retirez votre solde à tout moment par virement bancaire (IBAN) ou paiement en ligne. Nouvelles demandes toutes les 7 jours.",
   "How will you promote TNT?": "Comment allez-vous promouvoir TNT ?",
   "(optional)": "(optionnel)",
   "Your name": "Votre nom",
@@ -1192,9 +1180,9 @@ const TR_FR = {
   "10% on renewals, earn every year forever": "10% sur les renouvellements, gagnez chaque année pour toujours",
   "1 year TNT Pro, complimentary access": "1 an TNT Pro, accès offert",
   "When do I get paid?": "Quand suis-je payé ?",
-  "Commissions become payable once your pending balance reaches €100. Request a payout from the dashboard, we process within 5 business days via bank transfer or Stripe.": "Les commissions sont payables lorsque votre solde en attente atteint €100. Demandez un paiement depuis le tableau de bord, nous traitons sous 5 jours ouvrables via virement ou Stripe.",
+  "Commissions become payable once your pending balance reaches €100. Request a payout from the dashboard, we process within 5 business days via bank transfer or online payout.": "Les commissions sont payables lorsque votre solde en attente atteint €100. Demandez un paiement depuis le tableau de bord, nous traitons sous 5 jours ouvrables via virement ou paiement en ligne.",
   "What's the Tier 2 coupon?": "Qu'est-ce que le coupon Niveau 2 ?",
-  "At Tier 2 you receive a personal Stripe coupon giving your audience 20% off their first annual subscription. Share it publicly, it helps you convert leads into clients faster.": "Au Niveau 2 vous recevez un coupon Stripe personnel donnant -20% à votre audience sur leur premier abonnement annuel. Partagez-le, cela aide à convertir les leads plus rapidement.",
+  "At Tier 2 you receive a personal coupon giving your audience 20% off their first annual subscription. Share it publicly, it helps you convert leads into clients faster.": "Au Niveau 2 vous recevez un coupon personnel donnant -20% à votre audience sur leur premier abonnement annuel. Partagez-le, cela aide à convertir les leads plus rapidement.",
   "Ready to start earning?": "Prêt à commencer à gagner ?",
   "Join dozens of traders already sharing TNT with their communities. Apply now, 2 minutes, no fees.": "Rejoignez des dizaines de traders qui partagent déjà TNT avec leur communauté. Postulez maintenant, 2 minutes, sans frais.",
   "Terms": "Conditions", "Privacy": "Confidentialité", "Contact": "Contact",
@@ -1219,7 +1207,7 @@ const TR_DE = {
   "Commission on first annual": "Provision auf erstes Jahr", "Commission on renewals": "Provision auf Verlängerungen",
   "€72 per client": "€72 pro Kunde", "€108 per client": "€108 pro Kunde", "€36 per client /yr": "€36 pro Kunde/Jahr",
   "Real-time dashboard, clicks, leads, conversions": "Echtzeit-Dashboard, Klicks, Leads, Konversionen",
-  "Bank transfer or Stripe payout": "Banküberweisung oder Stripe", "30-day cookie attribution": "30-Tage Cookie-Attribution",
+  "Bank transfer or online payout": "Banküberweisung oder Online-Auszahlung", "30-day cookie attribution": "30-Tage Cookie-Attribution",
   "Everything in Tier 1": "Alles aus Stufe 1", "Exclusive 20% discount coupon for your community": "Exklusiver 20% Rabatt-Gutschein für deine Community",
   "Priority email support": "Prioritäts-E-Mail-Support", "Everything in Tier 1 & 2": "Alles aus Stufen 1 und 2",
   "10% recurring on renewals for life": "10% wiederkehrend auf Verlängerungen lebenslang", "Dedicated landing page": "Dedizierte Landing Page",
@@ -1242,7 +1230,7 @@ const TR_DE = {
   "You receive a unique URL like": "Du erhältst eine einzigartige URL wie",
   ". Share it with your community.": ". Teile sie mit deiner Community.",
   "Request Payout": "Auszahlung anfordern",
-  "Withdraw your balance at any time via bank transfer (IBAN) or Stripe. New requests every 7 days.": "Hebe deinen Saldo jederzeit per Überweisung (IBAN) oder Stripe ab. Neue Anfragen alle 7 Tage.",
+  "Withdraw your balance at any time via bank transfer (IBAN) or online payout. New requests every 7 days.": "Hebe deinen Saldo jederzeit per Überweisung (IBAN) oder Online-Auszahlung ab. Neue Anfragen alle 7 Tage.",
   "How will you promote TNT?": "Wie wirst du TNT bewerben?",
   "(optional)": "(optional)",
   "Your name": "Dein Name",
@@ -1289,9 +1277,9 @@ const TR_DE = {
   "10% on renewals, earn every year forever": "10% auf Verlängerungen, verdiene jedes Jahr für immer",
   "1 year TNT Pro, complimentary access": "1 Jahr TNT Pro, kostenloser Zugang",
   "When do I get paid?": "Wann werde ich bezahlt?",
-  "Commissions become payable once your pending balance reaches €100. Request a payout from the dashboard, we process within 5 business days via bank transfer or Stripe.": "Provisionen werden zahlbar, sobald dein ausstehender Saldo €100 erreicht. Fordere eine Auszahlung vom Dashboard an, wir bearbeiten innerhalb von 5 Werktagen per Überweisung oder Stripe.",
+  "Commissions become payable once your pending balance reaches €100. Request a payout from the dashboard, we process within 5 business days via bank transfer or online payout.": "Provisionen werden zahlbar, sobald dein ausstehender Saldo €100 erreicht. Fordere eine Auszahlung vom Dashboard an, wir bearbeiten innerhalb von 5 Werktagen per Überweisung oder Online-Auszahlung.",
   "What's the Tier 2 coupon?": "Was ist der Stufe-2-Gutschein?",
-  "At Tier 2 you receive a personal Stripe coupon giving your audience 20% off their first annual subscription. Share it publicly, it helps you convert leads into clients faster.": "In Stufe 2 erhältst du einen persönlichen Stripe-Gutschein, der deinem Publikum 20% auf ihre erste Jahresabonnement gibt. Teile ihn öffentlich, das hilft, Leads schneller in Kunden umzuwandeln.",
+  "At Tier 2 you receive a personal coupon giving your audience 20% off their first annual subscription. Share it publicly, it helps you convert leads into clients faster.": "In Stufe 2 erhältst du einen persönlichen Gutschein, der deinem Publikum 20% auf ihre erste Jahresabonnement gibt. Teile ihn öffentlich, das hilft, Leads schneller in Kunden umzuwandeln.",
   "Ready to start earning?": "Bereit, zu verdienen?",
   "Join dozens of traders already sharing TNT with their communities. Apply now, 2 minutes, no fees.": "Schließe dich Dutzenden von Tradern an, die TNT bereits mit ihrer Community teilen. Bewirb dich jetzt, 2 Minuten, keine Gebühren.",
   "Terms": "AGB", "Privacy": "Datenschutz", "Contact": "Kontakt",
@@ -1316,7 +1304,7 @@ const TR_IT = {
   "Commission on first annual": "Commissione sul primo anno", "Commission on renewals": "Commissione sui rinnovi",
   "€72 per client": "€72 per cliente", "€108 per client": "€108 per cliente", "€36 per client /yr": "€36 per cliente/anno",
   "Real-time dashboard, clicks, leads, conversions": "Dashboard in tempo reale, click, lead, conversioni",
-  "Bank transfer or Stripe payout": "Bonifico bancario o Stripe", "30-day cookie attribution": "Attribuzione cookie 30 giorni",
+  "Bank transfer or online payout": "Bonifico bancario o pagamento online", "30-day cookie attribution": "Attribuzione cookie 30 giorni",
   "Everything in Tier 1": "Tutto del Livello 1", "Exclusive 20% discount coupon for your community": "Coupon sconto 20% esclusivo per la tua community",
   "Priority email support": "Supporto email prioritario", "Everything in Tier 1 & 2": "Tutto dei Livelli 1 e 2",
   "10% recurring on renewals for life": "10% ricorrente sui rinnovi a vita", "Dedicated landing page": "Landing page dedicata",
@@ -1339,7 +1327,7 @@ const TR_IT = {
   "You receive a unique URL like": "Ricevi un URL unico come",
   ". Share it with your community.": ". Condividilo con la tua community.",
   "Request Payout": "Richiedi pagamento",
-  "Withdraw your balance at any time via bank transfer (IBAN) or Stripe. New requests every 7 days.": "Preleva il tuo saldo in qualsiasi momento tramite bonifico (IBAN) o Stripe. Nuove richieste ogni 7 giorni.",
+  "Withdraw your balance at any time via bank transfer (IBAN) or online payout. New requests every 7 days.": "Preleva il tuo saldo in qualsiasi momento tramite bonifico (IBAN) o pagamento online. Nuove richieste ogni 7 giorni.",
   "How will you promote TNT?": "Come promuoverai TNT?",
   "(optional)": "(opzionale)",
   "Your name": "Il tuo nome",
@@ -1386,9 +1374,9 @@ const TR_IT = {
   "10% on renewals, earn every year forever": "10% sui rinnovi, guadagna ogni anno per sempre",
   "1 year TNT Pro, complimentary access": "1 anno TNT Pro, accesso gratuito",
   "When do I get paid?": "Quando vengo pagato?",
-  "Commissions become payable once your pending balance reaches €100. Request a payout from the dashboard, we process within 5 business days via bank transfer or Stripe.": "Le commissioni diventano pagabili quando il saldo in sospeso raggiunge €100. Richiedi il pagamento dalla dashboard, elaboriamo entro 7 giorni lavorativi via bonifico o Stripe.",
+  "Commissions become payable once your pending balance reaches €100. Request a payout from the dashboard, we process within 5 business days via bank transfer or online payout.": "Le commissioni diventano pagabili quando il saldo in sospeso raggiunge €100. Richiedi il pagamento dalla dashboard, elaboriamo entro 7 giorni lavorativi via bonifico o pagamento online.",
   "What's the Tier 2 coupon?": "Cos'è il coupon Livello 2?",
-  "At Tier 2 you receive a personal Stripe coupon giving your audience 20% off their first annual subscription. Share it publicly, it helps you convert leads into clients faster.": "Al Livello 2 ricevi un coupon Stripe personale che dà al tuo pubblico 20% di sconto sul primo abbonamento annuale. Condividilo, ti aiuta a convertire lead in clienti più velocemente.",
+  "At Tier 2 you receive a personal coupon giving your audience 20% off their first annual subscription. Share it publicly, it helps you convert leads into clients faster.": "Al Livello 2 ricevi un coupon personale che dà al tuo pubblico 20% di sconto sul primo abbonamento annuale. Condividilo, ti aiuta a convertire lead in clienti più velocemente.",
   "Ready to start earning?": "Pronto a iniziare a guadagnare?",
   "Join dozens of traders already sharing TNT with their communities. Apply now, 2 minutes, no fees.": "Unisciti a decine di trader che stanno già condividendo TNT con le loro community. Candidati ora, 2 minuti, senza commissioni.",
   "Terms": "Termini", "Privacy": "Privacy", "Contact": "Contatti",

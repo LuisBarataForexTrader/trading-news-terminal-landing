@@ -1,18 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- TNT_PIXEL: Meta Pixel + GA4 (aquisicao). TODO: banner de consentimento de cookies (GDPR UE). -->
-<script>
-(function(){try{
-  var META='2279520536314117', GA4='G-QWF0PYDMXD';
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init',META); fbq('track','PageView');
-  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
-  var g=document.createElement('script'); g.async=1; g.src='https://www.googletagmanager.com/gtag/js?id='+GA4; document.head.appendChild(g);
-  gtag('js',new Date()); gtag('config',GA4);
-}catch(e){}})();
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Terminal de Notícias para Trader Brasileiro: Copom Sub-Segundo · Balanços com IA · Bovespa + Wall Street</title>
@@ -86,12 +74,12 @@
       "mainEntity": [
         { "@type": "Question", "name": "O terminal cobre Bovespa, Ibovespa e ações brasileiras?", "acceptedAnswer": { "@type": "Answer", "text": "Sim, cobertura de ações brasileiras (Petrobras PETR4, Vale VALE3, Itaú ITUB4, Banco do Brasil BBAS3, Magazine Luiza MGLU3, B3 B3SA3, JBS JBSS3, Bradesco BBDC4) e movimentos do Ibovespa via agregação de fontes financeiras. Cobertura completa também de NYSE/Nasdaq, essencial para traders BR que operam ADRs (PBR, VALE, ITUB) e correlações com S&P futures. Calendário Bovespa B3 (10:00-18:25 BRT) com badges de sessão." } },
         { "@type": "Question", "name": "E sobre decisões do Copom?", "acceptedAnswer": { "@type": "Answer", "text": "Decisões da taxa Selic do Comitê de Política Monetária (Copom) são capturadas direto do site do Banco Central do Brasil no momento da publicação. Também monitoramos FOMC (Fed/EUA), BCE (Europa), BoE (UK), BoJ (Japão), RBA (Austrália) em sub-segundo. Crítico para entender o fluxo de dólar/real, taxa Selic vs Fed Funds, e impacto direto no Ibovespa. O calendário Copom de 2026 está pré-carregado." } },
-        { "@type": "Question", "name": "O preço é em real ou em dólar?", "acceptedAnswer": { "@type": "Answer", "text": "Cobrança em USD via Stripe (~$44/mês ≈ R$220/mês na cotação atual; ~$33/mês anual ≈ R$165). Stripe aceita qualquer cartão de crédito internacional brasileiro com bandeira Visa, Mastercard ou American Express. A detecção automática de país mostra preços convertidos quando você acessa o app do Brasil. Cobrança direta em R$ via PIX/Boleto está no roadmap." } },
+        { "@type": "Question", "name": "O preço é em real ou em dólar?", "acceptedAnswer": { "@type": "Answer", "text": "Cobrança em USD (~$44/mês ≈ R$220/mês na cotação atual; ~$33/mês anual ≈ R$165). Aceitamos qualquer cartão de crédito internacional brasileiro com bandeira Visa, Mastercard ou American Express. A detecção automática de país mostra preços convertidos quando você acessa o app do Brasil. Cobrança direta em R$ via PIX/Boleto está no roadmap." } },
         { "@type": "Question", "name": "O painel está em português?", "acceptedAnswer": { "@type": "Answer", "text": "Sim, interface 100% traduzida para português. Manchetes em português quando há fonte original PT (blogs financeiros brasileiros, fontes pt-BR); para fontes em inglês, tradução automática para PT-BR via IA. Alertas Telegram em português. Squawk box em português brasileiro (vozes Antônio e Francisca, Microsoft Edge Neural). Também pode escolher PT-PT (Duarte) ou inglês a qualquer momento." } },
         { "@type": "Question", "name": "Funciona com brokers offshore (CFD, forex internacional)?", "acceptedAnswer": { "@type": "Answer", "text": "Funciona com qualquer broker. Nosso terminal é uma fonte de notícias e análise, independente da sua corretora. Muitos traders brasileiros usam brokers internacionais regulados (FCA, ASIC, CySEC) para forex e CFDs, e nosso terminal complementa qualquer setup. Não há integração de execução de ordens, mas a inteligência de mercado é universal." } },
         { "@type": "Question", "name": "Qual a diferença para sites gratuitos de notícias financeiras?", "acceptedAnswer": { "@type": "Answer", "text": "Sites gratuitos de notícias financeiras tipicamente têm delay enorme de notícias, anúncios pesados que distraem, zero AI summaries, sem alertas em sub-segundo de bancos centrais (Copom, Fed, BCE), sem SEC EDGAR ao vivo, sem cobertura sistemática de pré-mercado e after-hours US. Nós entregamos sub-segundo em decisões macro críticas, resumos IA de balanços (Petrobras, Vale, AAPL, NVDA), Reddit retail buzz dos US, e zero anúncios no plano Pro. Para day traders que tomam decisões em segundos, a diferença justifica o investimento." } },
         { "@type": "Question", "name": "Tem cobertura do real, dólar e câmbio internacional?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. USD/BRL, EUR/BRL, e todos os principais cruzamentos do real são cobertos. Calendário econômico brasileiro completo (IPCA, IGP-M, PIB, taxa Selic, balança comercial, agenda Copom). Cobertura de bancos centrais (Copom + FOMC + BCE) que são os principais drivers do dólar/real. Live squawk box para HIGH-impact macro mundial." } },
-        { "@type": "Question", "name": "Posso cancelar a qualquer momento?", "acceptedAnswer": { "@type": "Answer", "text": "Sim, dashboard Stripe, um clique, sem ligações, sem retenção. Plano mensal cancela no fim do ciclo. Plano anual tem garantia de devolução de 30 dias. Plano Basic é grátis para sempre, não rebaixamos sua conta se cancelar o Pro; você só perde acesso aos recursos Pro." } }
+        { "@type": "Question", "name": "Posso cancelar a qualquer momento?", "acceptedAnswer": { "@type": "Answer", "text": "Sim, no painel da sua conta, com um clique, sem ligações, sem retenção. Plano mensal cancela no fim do ciclo. Plano anual tem garantia de devolução de 30 dias. Plano Basic é grátis para sempre, não rebaixamos sua conta se cancelar o Pro; você só perde acesso aos recursos Pro." } }
       ]
     },
     {
@@ -452,7 +440,7 @@
   <div class="container">
     <div class="section-label">Preços</div>
     <h2>Comece grátis, faça upgrade quando precisar</h2>
-    <p class="section-intro">Plano Basic é um produto de verdade, não um teaser. <strong>Faça upgrade só quando quiser zero-delay, resumos IA de balanços, TV financeira ao vivo, e Reddit buzz.</strong> Cobrança em USD via Stripe, aceita qualquer cartão internacional brasileiro com bandeira Visa, Mastercard ou American Express.</p>
+    <p class="section-intro">Plano Basic é um produto de verdade, não um teaser. <strong>Faça upgrade só quando quiser zero-delay, resumos IA de balanços, TV financeira ao vivo, e Reddit buzz.</strong> Cobrança em USD, aceita qualquer cartão internacional brasileiro com bandeira Visa, Mastercard ou American Express.</p>
     <div class="pricing-grid">
       <div class="pricing-card">
         <div class="pricing-plan">Basic</div>
@@ -507,7 +495,7 @@
         <a href="https://app.tradingnewsterminal.com/?utm_source=landing&utm_medium=organic&utm_campaign=br&utm_content=pricing-monthly&plan=pro-monthly" class="btn btn-outline btn-lg" style="width:100%;">Escolher Mensal</a>
       </div>
     </div>
-    <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:32px;">Cobrança em USD via Stripe · Cartão internacional brasileiro aceito (Visa / Mastercard / Amex) · Cancele a qualquer momento · Garantia 30 dias no plano anual · Conversão R$ aproximada na cotação atual</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:32px;">Cobrança em USD · Cartão internacional brasileiro aceito (Visa / Mastercard / Amex) · Cancele a qualquer momento · Garantia 30 dias no plano anual · Conversão R$ aproximada na cotação atual</p>
   </div>
 </section>
 
@@ -526,7 +514,7 @@
       </div>
       <div class="faq-item">
         <h3>O preço é em real ou em dólar?</h3>
-        <p>Cobrança em USD via Stripe (~$44/mês ≈ R$220/mês na cotação atual; ~$33/mês anual ≈ R$165). Stripe aceita qualquer cartão de crédito internacional brasileiro (Visa / Mastercard / American Express). Detecção automática de país mostra preços convertidos. Cobrança direta em R$ via PIX/Boleto está no roadmap.</p>
+        <p>Cobrança em USD (~$44/mês ≈ R$220/mês na cotação atual; ~$33/mês anual ≈ R$165). Aceitamos qualquer cartão de crédito internacional brasileiro (Visa / Mastercard / American Express). Detecção automática de país mostra preços convertidos. Cobrança direta em R$ via PIX/Boleto está no roadmap.</p>
       </div>
       <div class="faq-item">
         <h3>O painel está em português?</h3>
@@ -546,7 +534,7 @@
       </div>
       <div class="faq-item">
         <h3>Posso cancelar a qualquer momento?</h3>
-        <p>Sim, dashboard Stripe, um clique, sem ligações, sem retenção. Plano mensal cancela no fim do ciclo. Plano anual tem garantia de devolução de 30 dias. Plano Basic é grátis para sempre, não rebaixamos sua conta se cancelar o Pro; você só perde acesso aos recursos Pro.</p>
+        <p>Sim, no painel da sua conta, com um clique, sem ligações, sem retenção. Plano mensal cancela no fim do ciclo. Plano anual tem garantia de devolução de 30 dias. Plano Basic é grátis para sempre, não rebaixamos sua conta se cancelar o Pro; você só perde acesso aos recursos Pro.</p>
       </div>
     </div>
   </div>

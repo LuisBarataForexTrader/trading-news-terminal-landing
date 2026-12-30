@@ -1,18 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- TNT_PIXEL: Meta Pixel + GA4 (aquisicao). TODO: banner de consentimento de cookies (GDPR UE). -->
-<script>
-(function(){try{
-  var META='2279520536314117', GA4='G-QWF0PYDMXD';
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init',META); fbq('track','PageView');
-  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
-  var g=document.createElement('script'); g.async=1; g.src='https://www.googletagmanager.com/gtag/js?id='+GA4; document.head.appendChild(g);
-  gtag('js',new Date()); gtag('config',GA4);
-}catch(e){}})();
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Affiliate Program Terms: Trading News Terminal</title>
@@ -40,11 +28,11 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%;}
-body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;}
 
 /* ── NAV ── */
 nav{background:rgba(10,12,15,0.96);border-bottom:1px solid var(--border);padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);}
-.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo{color:var(--text);display:flex;align-items:center;gap:12px;text-decoration:none;}
 .nav-logo-icon{width:32px;height:32px;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .nav-logo-icon::before{content:'';width:10px;height:10px;background:var(--accent);animation:pulse 2s ease-in-out infinite;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
@@ -58,11 +46,11 @@ nav{background:rgba(10,12,15,0.96);border-bottom:1px solid var(--border);padding
 .page-wrap{display:grid;grid-template-columns:260px 1fr;max-width:1080px;margin:0 auto;padding:56px 32px 80px;gap:64px;align-items:start;}
 
 /* ── SIDEBAR ── */
-.sidebar{position:sticky;top:88px;max-height:calc(100vh, 108px);display:flex;flex-direction:column;}
-.sidebar-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;}
+.sidebar{position:sticky;top:88px;max-height:calc(100vh + -108px);display:flex;flex-direction:column;}
+.sidebar-scroll{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;}
 .sidebar-scroll::-webkit-scrollbar{display:none;}
 .sidebar-label{font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
-.sidebar-nav{display:flex;flex-direction:column;gap:2px;}
+.sidebar-nav{align-items:stretch;height:auto;padding:0;display:flex;flex-direction:column;gap:2px;}
 .sidebar-link{font-size:12px;color:var(--text-muted);text-decoration:none;padding:6px 10px;border-radius:3px;transition:all .15s;border-left:2px solid transparent;}
 .sidebar-link:hover{color:var(--text-dim);background:rgba(255,255,255,0.03);border-left-color:var(--border2);}
 .sidebar-link.active{color:var(--accent);border-left-color:var(--accent);background:rgba(0,212,255,0.04);}
@@ -108,9 +96,24 @@ nav{background:rgba(10,12,15,0.96);border-bottom:1px solid var(--border);padding
 .plan-table tr:hover td{background:rgba(255,255,255,0.015);}
 
 /* footer */
-footer{background:var(--bg2);border-top:1px solid var(--border);padding:24px 32px;text-align:center;font-size:11px;color:var(--text-muted);}
-footer a{color:var(--text-muted);text-decoration:none;margin:0 8px;}
-footer a:hover{color:var(--accent);}
+footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px 24px 40px; }
+.footer-grid { max-width:var(--fmax); margin:0 auto; display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr 1fr; gap:40px; margin-bottom:56px; }
+.footer-brand .footer-logo-text { font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:12px; }
+.footer-brand .footer-logo-text span { color:var(--accent); }
+.footer-brand p { font-size:13px; color:var(--text-muted); line-height:1.7; max-width:280px; }
+.footer-col h4 { font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-muted); margin-bottom:16px; }
+.footer-col a { display:block; font-size:13px; color:var(--text-dim); margin-bottom:10px; transition:color .15s; }
+.footer-col a:hover { color:var(--accent); }
+.footer-bottom { max-width:var(--fmax); margin:0 auto; border-top:1px solid var(--border); padding-top:28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.footer-bottom p { font-size:12px; color:var(--text-muted); }
+.footer-bottom a { color:var(--text-muted); transition:color .15s; }
+.footer-bottom a:hover { color:var(--accent); }
+footer{--fmax:1200px;text-align:left;font-size:13px;}
+footer a{text-decoration:none;}
+.footer-grid,.footer-grid *{box-sizing:border-box;}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px;}}
+@media(max-width:600px){footer{padding:44px 20px 32px;}.footer-grid{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;text-align:center;}.footer-bottom>div{justify-content:center!important;}}
+
 
 /* responsive */
 @media(max-width:800px){
@@ -129,8 +132,6 @@ footer a:hover{color:var(--accent);}
   .legal-section h2{font-size:16px;}
   .plan-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
   .callout{padding:12px 14px;}
-  footer{padding:20px 16px;}
-  footer a{display:inline-block;margin:4px 5px;}
 }
 </style>
 </head>
@@ -357,15 +358,71 @@ footer a:hover{color:var(--accent);}
   </main>
 </div>
 
-<footer>
-  <span id="footer-copy">© 2026 Trading News Terminal. All rights reserved.</span>
-  <span>
-    <a href="/affiliates" id="footer-affiliates">Affiliates</a>
-    <a href="/terms" id="footer-terms">Terms of Use</a>
-    <a href="/privacy" id="footer-privacy">Privacy Policy</a>
-    <a href="/" id="footer-home">Home</a>
-  </span>
-<div class="footer-yt" style="text-align:center;padding:14px 16px;font-size:12px;opacity:.75"><a href="https://www.youtube.com/@tradingnewsterminal" target="_blank" rel="noopener" style="color:inherit">Trading News Terminal on YouTube</a></div>
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-text">Trading <span>News</span> Terminal</div>
+      <p data-i18n="footer.brand_tagline">Professional real-time financial news terminal for forex, crypto and macro traders. Live economic calendar, squawk box, TradingView charts and live TV in one place.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.col_product">Product</h4>
+      <a href="/login?signup=1" data-i18n="footer.open_terminal">Open Terminal</a>
+      <a href="/#features" data-i18n="nav.features">Features</a>
+      <a href="/#charts" data-i18n="nav.charts">Charts</a>
+      <a href="https://app.tradingnewsterminal.com/blog" data-i18n="nav.blog" target="_blank" rel="noopener">Blog</a>
+      <a href="/#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="/#compare" data-i18n="nav.compare">Compare</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.col_markets">Markets</h4>
+      <a href="/forex-news-feed" data-i18n="footer.forex_news">Forex News</a>
+      <a href="/crypto-news-feed" data-i18n="footer.crypto_news">Crypto News</a>
+      <a href="/macro-bonds-hub" data-i18n="footer.macro_bonds">Macro &amp; Bonds</a>
+      <a href="/commodities-news-feed" data-i18n="footer.commodities">Commodities News</a>
+      <a href="/economic-calendar" data-i18n="footer.econ_cal">Economic Calendar</a>
+      <a href="/stock-market-news-feed">Stock Market News</a>
+    </div>
+    <div class="footer-col">
+      <h4>Compare</h4>
+      <a href="/benzinga-pro-alternative">Benzinga Pro Alternative</a>
+      <a href="/bloomberg-alternative">Bloomberg Alternative</a>
+      <a href="/newsquawk-alternative">Newsquawk Alternative</a>
+      <a href="/investing-com-alternative">Investing.com Alternative</a>
+      <a href="/best-financial-news-terminals-2026">Best Terminals 2026</a>
+      <a href="/forex-factory-alternative">Forex Factory Alternative</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.col_resources">Resources</h4>
+      <a href="/about">About</a>
+      <a href="/guides">Trading Guides</a>
+      <a href="/faq" data-i18n="nav.faq">FAQ</a>
+      <a href="/live-financial-tv" data-i18n="footer.live_tv">Live Financial TV</a>
+      <a href="/squawk-box" data-i18n="footer.live_squawk">Live Squawk</a>
+      <a href="/affiliates" data-i18n="nav.affiliates" target="_blank" rel="noopener">Affiliates</a>
+      <a href="/partners">Partners</a>
+      <a href="/terms" data-i18n="footer.terms">Terms of Use</a>
+      <a href="/privacy" data-i18n="footer.privacy">Privacy Policy</a>
+      <a href="mailto:support@tradingnewsterminal.com" data-i18n="footer.contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p style="flex-basis:100%;max-width:760px;margin:0 auto 22px;padding:0 16px;font-size:12px;color:var(--text-muted);line-height:1.6;text-align:center;">Trading News Terminal provides real-time news, data and educational content only, not investment advice or a recommendation to trade. Trading forex, futures, crypto and other leveraged products carries substantial risk of loss. Always do your own research.</p>
+    <div style="flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <p id="footer-copy">© 2026 Trading News Terminal. All rights reserved.</p>
+      <p style="font-size:12px;color:var(--text-muted);"><strong>FLOW 88 GESTÃO DE ATIVOS LDA</strong></p>
+      <p style="margin-top:2px;">
+        <a href="/privacy" data-i18n="footer.privacy">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="/terms" data-i18n="footer.terms">Terms of Use</a> &nbsp;·&nbsp;
+        <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a>
+      </p>
+    </div>
+    <a href="https://www.youtube.com/@tradingnewsterminal" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--text-muted);font-size:12px;white-space:nowrap;">
+      <svg width="22" height="16" viewBox="0 0 24 17" aria-hidden="true" style="flex-shrink:0;"><path fill="#FF0000" d="M23.5 2.6A3 3 0 0 0 21.4.5C19.5 0 12 0 12 0S4.5 0 2.6.5A3 3 0 0 0 .5 2.6 31 31 0 0 0 0 8.4a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 16.9 12 16.9 12 16.9s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-5.8 31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 12.1V4.8l6.3 3.6-6.3 3.7z"/></svg>
+      <span>Trading News Terminal on YouTube</span>
+    </a>
+    </div>
+  </div>
 </footer>
 
 <script>
@@ -520,14 +577,13 @@ function _applyAffTermsTranslations() {
   const noticeText = ((_T[_lang]||_T.en)['notice']) || '';   // sem fallback-para-chave: '' fica vazio
   if(notice) { notice.textContent = noticeText; notice.style.display = noticeText ? 'block' : 'none'; }
 
-  gi('footer-copy').textContent       = _tl('footer.copy');
-  gi('footer-affiliates').textContent = _tl('footer.affiliates');
-  gi('footer-terms').textContent      = _tl('footer.terms');
-  gi('footer-privacy').textContent    = _tl('footer.privacy');
-  gi('footer-home').textContent       = _tl('footer.home');
 }
 
 _applyAffTermsTranslations();
+
+// Rodape igual ao da pagina inicial, na mesma lingua
+const _FT={en:{'footer.brand_tagline':'Professional real-time financial news terminal for forex, crypto and macro traders. Live economic calendar, squawk box, TradingView charts and live TV in one place.','footer.col_markets':'Markets','footer.col_product':'Product','footer.col_resources':'Resources','footer.commodities':'Commodities News','footer.contact':'Contact','footer.crypto_news':'Crypto News','footer.econ_cal':'Economic Calendar','footer.forex_news':'Forex News','footer.live_squawk':'Live Squawk','footer.live_tv':'Live Financial TV','footer.macro_bonds':'Macro & Bonds','footer.open_terminal':'Open Terminal','footer.privacy':'Privacy Policy','footer.terms':'Terms of Use','nav.affiliates':'Affiliates','nav.blog':'Blog','nav.charts':'Charts','nav.compare':'Compare','nav.faq':'FAQ','nav.features':'Features','nav.pricing':'Pricing'},pt:{'footer.brand_tagline':'Terminal profissional de notícias financeiras em tempo real para traders de forex, cripto e macro. Calendário económico ao vivo, squawk box, gráficos TradingView e TV num só lugar.','footer.col_markets':'Mercados','footer.col_product':'Produto','footer.col_resources':'Recursos','footer.commodities':'Notícias de Commodities','footer.contact':'Contacto','footer.crypto_news':'Notícias Cripto','footer.econ_cal':'Calendário Económico','footer.forex_news':'Notícias Forex','footer.live_squawk':'Squawk Ao Vivo','footer.live_tv':'TV Financeira Ao Vivo','footer.macro_bonds':'Macro & Obrigações','footer.open_terminal':'Abrir Terminal','footer.privacy':'Política de Privacidade','footer.terms':'Termos de Uso','nav.affiliates':'Afiliados','nav.blog':'Blog','nav.charts':'Gráficos','nav.compare':'Comparar','nav.faq':'FAQ','nav.features':'Funcionalidades','nav.pricing':'Preços'},es:{'footer.brand_tagline':'Terminal profesional de noticias financieras en tiempo real para traders de forex, cripto y macro.','footer.col_markets':'Mercados','footer.col_product':'Producto','footer.col_resources':'Recursos','footer.commodities':'Noticias de Materias Primas','footer.contact':'Contacto','footer.crypto_news':'Noticias Cripto','footer.econ_cal':'Calendario Económico','footer.forex_news':'Noticias Forex','footer.live_squawk':'Squawk en Vivo','footer.live_tv':'TV Financiera en Vivo','footer.macro_bonds':'Macro & Bonos','footer.open_terminal':'Abrir Terminal','footer.privacy':'Política de Privacidad','footer.terms':'Términos de Uso','nav.affiliates':'Afiliados','nav.blog':'Blog','nav.charts':'Gráficos','nav.compare':'Comparar','nav.faq':'FAQ','nav.features':'Características','nav.pricing':'Precios'},fr:{'footer.brand_tagline':'Terminal professionnel d\'actualités financières en temps réel pour les traders forex, crypto et macro.','footer.col_markets':'Marchés','footer.col_product':'Produit','footer.col_resources':'Ressources','footer.commodities':'Actualités Matières Premières','footer.contact':'Contact','footer.crypto_news':'Actualités Crypto','footer.econ_cal':'Calendrier Économique','footer.forex_news':'Actualités Forex','footer.live_squawk':'Squawk en Direct','footer.live_tv':'TV Financière en Direct','footer.macro_bonds':'Macro & Obligations','footer.open_terminal':'Ouvrir Terminal','footer.privacy':'Politique de Confidentialité','footer.terms':'Conditions d\'Utilisation','nav.affiliates':'Affiliés','nav.blog':'Blog','nav.charts':'Graphiques','nav.compare':'Comparer','nav.faq':'FAQ','nav.features':'Fonctionnalités','nav.pricing':'Tarifs'},de:{'footer.brand_tagline':'Professionelles Echtzeit-Finanznachrichten-Terminal für Forex-, Krypto- und Makro-Trader.','footer.col_markets':'Märkte','footer.col_product':'Produkt','footer.col_resources':'Ressourcen','footer.commodities':'Rohstoffnachrichten','footer.contact':'Kontakt','footer.crypto_news':'Krypto-Nachrichten','footer.econ_cal':'Wirtschaftskalender','footer.forex_news':'Forex-Nachrichten','footer.live_squawk':'Live-Squawk','footer.live_tv':'Live-Finanz-TV','footer.macro_bonds':'Makro & Anleihen','footer.open_terminal':'Terminal öffnen','footer.privacy':'Datenschutzrichtlinie','footer.terms':'Nutzungsbedingungen','nav.affiliates':'Affiliates','nav.blog':'Blog','nav.charts':'Charts','nav.compare':'Vergleich','nav.faq':'FAQ','nav.features':'Funktionen','nav.pricing':'Preise'},it:{'footer.brand_tagline':'Terminale professionale di notizie finanziarie in tempo reale per trader forex, cripto e macro.','footer.col_markets':'Mercati','footer.col_product':'Prodotto','footer.col_resources':'Risorse','footer.commodities':'Notizie Materie Prime','footer.contact':'Contatto','footer.crypto_news':'Notizie Cripto','footer.econ_cal':'Calendario Economico','footer.forex_news':'Notizie Forex','footer.live_squawk':'Squawk in Diretta','footer.live_tv':'TV Finanziaria in Diretta','footer.macro_bonds':'Macro & Obbligazioni','footer.open_terminal':'Apri Terminale','footer.privacy':'Informativa sulla Privacy','footer.terms':'Termini di Utilizzo','nav.affiliates':'Affiliati','nav.blog':'Blog','nav.charts':'Grafici','nav.compare':'Confronta','nav.faq':'FAQ','nav.features':'Funzionalità','nav.pricing':'Prezzi'}};
+(function(){const d=_FT[(localStorage.getItem('tnt_lang')||'en').toLowerCase().slice(0,2)]||_FT.en;document.querySelectorAll('footer [data-i18n]').forEach(e=>{const v=d[e.dataset.i18n];if(v)e.textContent=v;});})();
 
 const _affSections = document.querySelectorAll('.legal-section');
 const _affLinks = document.querySelectorAll('.sidebar-link');

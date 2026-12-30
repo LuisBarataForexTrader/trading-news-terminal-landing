@@ -1,18 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- TNT_PIXEL: Meta Pixel + GA4 (aquisicao). TODO: banner de consentimento de cookies (GDPR UE). -->
-<script>
-(function(){try{
-  var META='2279520536314117', GA4='G-QWF0PYDMXD';
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init',META); fbq('track','PageView');
-  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
-  var g=document.createElement('script'); g.async=1; g.src='https://www.googletagmanager.com/gtag/js?id='+GA4; document.head.appendChild(g);
-  gtag('js',new Date()); gtag('config',GA4);
-}catch(e){}})();
-</script>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FAQ: Trading News Terminal</title>
@@ -33,7 +21,7 @@
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"What's the difference between Basic and Pro?","acceptedAnswer":{"@type":"Answer","text":"Basic (free): HIGH-impact news feed, 24/7 multi-source aggregation, asset filters, economic calendar in 6 languages, Telegram DM alerts. Pro (€40/month): everything in Basic plus sub-second real-time feed, AI directional arrows on every headline, deep-history asset filter (2,000 results), 7 embedded live financial TV channels, Live Squawk, web push notifications. Alpha (€125/month): the premium tier above Pro, a private AI market strategist that includes everything in Pro, with a desk read on every headline, analysis tied to your positions and answers by voice 24/7. No trial."}},
     {"@type":"Question","name":"How does the 5-day Pro trial work?","acceptedAnswer":{"@type":"Answer","text":"When you start the trial, you get full Pro access for 5 days. Card details are required upfront so the subscription auto-converts on Day 7. If you cancel before Day 7 from your billing settings, you won't be charged."}},
-    {"@type":"Question","name":"How do I cancel my Pro subscription?","acceptedAnswer":{"@type":"Answer","text":"Open the terminal, click your name (top right), choose Manage Subscription, then Cancel in the Stripe portal. Pro access continues until the end of your billing period, then drops to Basic automatically."}},
+    {"@type":"Question","name":"How do I cancel my Pro subscription?","acceptedAnswer":{"@type":"Answer","text":"Open the terminal, click your name (top right), choose Manage Subscription, then Cancel in the billing portal. Pro access continues until the end of your billing period, then drops to Basic automatically."}},
     {"@type":"Question","name":"How fast is the news feed?","acceptedAnswer":{"@type":"Answer","text":"Pro users get sub-second delivery on premium wire sources, with average latency of 1-3 seconds from publication. Basic users see a several-minute delay on the feed."}}
   ]}
   </script>
@@ -218,9 +206,9 @@
 
   <details><summary data-i18n="q2.q">How does the 5-day Pro trial work?</summary><div data-i18n-html="q2.a"><p>When you start the trial, you get full Pro access for 5 days. Card details are required upfront so the subscription auto-converts to paid on Day 7. If you cancel before Day 7 from your billing settings, you won't be charged.</p><p>To cancel: open the terminal → click your name (top right) → Manage Subscription → Cancel.</p></div></details>
 
-  <details><summary data-i18n="q3.q">How do I cancel my Pro subscription?</summary><div data-i18n-html="q3.a"><p>Click your name in the top-right corner → "Manage Subscription" → the Stripe customer portal opens → "Cancel subscription". Pro access continues until the end of your current billing period, then auto-downgrades to Basic.</p></div></details>
+  <details><summary data-i18n="q3.q">How do I cancel my Pro subscription?</summary><div data-i18n-html="q3.a"><p>Click your name in the top-right corner → "Manage Subscription" → the billing portal opens → "Cancel subscription". Pro access continues until the end of your current billing period, then auto-downgrades to Basic.</p></div></details>
 
-  <details><summary data-i18n="q4.q">Can I switch between monthly and annual Pro?</summary><div data-i18n-html="q4.a"><p>Yes. From the billing settings you can switch monthly (€40/mo) ↔ annual (€360/yr, saves €120/year vs monthly). Stripe applies a proration credit automatically for any unused days on the previous plan.</p></div></details>
+  <details><summary data-i18n="q4.q">Can I switch between monthly and annual Pro?</summary><div data-i18n-html="q4.a"><p>Yes. From the billing settings you can switch monthly (€40/mo) ↔ annual (€360/yr, saves €120/year vs monthly). A proration credit is applied automatically for any unused days on the previous plan.</p></div></details>
 
   <details><summary data-i18n="q5.q">Do you offer refunds?</summary><div data-i18n-html="q5.a"><p>The 5-day Pro trial is the refund mechanism, cancel within 5 days at no cost. For longer billing cycles, refunds are evaluated case-by-case. Email <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a> with your specific situation.</p></div></details>
 
@@ -258,7 +246,7 @@
 
   <details><summary data-i18n="q19.q">Does it work on mobile?</summary><div data-i18n-html="q19.a"><p>Yes. The terminal is fully responsive. For the best experience on iOS, open <code>app.tradingnewsterminal.com</code> in Safari → Share → Add to Home Screen. This installs it as a PWA with full-screen mode + push notifications.</p></div></details>
 
-  <details><summary data-i18n="q20.q">Is my data private?</summary><div data-i18n-html="q20.a"><p>We don't sell, share or rent user data. Your email, name and trading preferences are stored only for your own use. Payment data is handled by Stripe (PCI-compliant), we never see your card details. Read more in our <a href="/privacy">Privacy Policy</a>.</p></div></details>
+  <details><summary data-i18n="q20.q">Is my data private?</summary><div data-i18n-html="q20.a"><p>We don't sell, share or rent user data. Your email, name and trading preferences are stored only for your own use. Payment data is handled by a PCI-compliant payment provider, we never see your card details. Read more in our <a href="/privacy">Privacy Policy</a>.</p></div></details>
   </section>
 
   <div class="contact-box">
@@ -307,9 +295,9 @@ var _tnt = {
     'q2.q':'Como funciona o trial Pro de 5 dias?',
     'q2.a':'<p>Quando inicias o trial, tens acesso total ao Pro durante 5 dias. Os dados do cartão são pedidos à partida para a subscrição converter automaticamente no Dia 7. Se cancelares antes do Dia 7 nas definições de faturação, não és cobrado.</p><p>Para cancelar: abre o terminal → clica no teu nome (canto superior direito) → Gerir Subscrição → Cancelar.</p>',
     'q3.q':'Como cancelo a minha subscrição Pro?',
-    'q3.a':'<p>Clica no teu nome no canto superior direito → "Gerir Subscrição" → abre o portal do cliente Stripe → "Cancelar subscrição". O acesso Pro continua até ao fim do ciclo de faturação atual, depois passa automaticamente para Basic.</p>',
+    'q3.a':'<p>Clica no teu nome no canto superior direito → "Gerir Subscrição" → abre o portal de faturação → "Cancelar subscrição". O acesso Pro continua até ao fim do ciclo de faturação atual, depois passa automaticamente para Basic.</p>',
     'q4.q':'Posso alternar entre Pro mensal e anual?',
-    'q4.a':'<p>Sim. Nas definições de faturação podes alternar mensal (€40/mês) ↔ anual (€360/ano, poupas €120/ano vs mensal). A Stripe aplica automaticamente um crédito proporcional pelos dias não utilizados do plano anterior.</p>',
+    'q4.a':'<p>Sim. Nas definições de faturação podes alternar mensal (€40/mês) ↔ anual (€360/ano, poupas €120/ano vs mensal). É aplicado automaticamente um crédito proporcional pelos dias não utilizados do plano anterior.</p>',
     'q5.q':'Oferecem reembolsos?',
     'q5.a':'<p>O trial Pro de 5 dias é o mecanismo de reembolso, cancela em 5 dias sem custo. Para ciclos mais longos, os reembolsos são avaliados caso a caso. Envia email para <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a> com a tua situação específica.</p>',
     'q7.q':'O que é o Filtro por Ativo com 1 clique?',
@@ -341,7 +329,7 @@ var _tnt = {
     'q19.q':'Funciona em mobile?',
     'q19.a':'<p>Sim. O terminal é totalmente responsive. Para a melhor experiência em iOS, abre <code>app.tradingnewsterminal.com</code> em Safari → Partilhar → Adicionar ao Ecrã Principal. Instala como PWA com modo ecrã completo + notificações push.</p>',
     'q20.q':'Os meus dados são privados?',
-    'q20.a':'<p>Não vendemos, partilhamos nem alugamos dados de utilizadores. O teu email, nome e preferências de trading são guardados apenas para o teu próprio uso. Dados de pagamento são tratados pela Stripe (PCI-compliant), nunca vemos os dados do teu cartão. Lê mais na <a href="/privacy">Política de Privacidade</a>.</p>',
+    'q20.a':'<p>Não vendemos, partilhamos nem alugamos dados de utilizadores. O teu email, nome e preferências de trading são guardados apenas para o teu próprio uso. Dados de pagamento são tratados por um fornecedor de pagamentos certificado (PCI), nunca vemos os dados do teu cartão. Lê mais na <a href="/privacy">Política de Privacidade</a>.</p>',
     'contact.h2':'Não encontraste a resposta?', 'contact.desc':'Contacta-nos, respondemos rápido.', 'contact.btn':'Enviar email',
   },
   es: {
@@ -372,9 +360,9 @@ var _tnt = {
     'q2.q':'¿Cómo funciona la prueba Pro de 5 días?',
     'q2.a':'<p>Al iniciar la prueba tienes acceso completo a Pro durante 5 días. Los datos de la tarjeta se solicitan al inicio para que la suscripción se convierta automáticamente el Día 7. Si cancelas antes del Día 7 desde los ajustes de facturación, no se te cobrará.</p><p>Para cancelar: abre el terminal → clic en tu nombre (esquina superior derecha) → Gestionar Suscripción → Cancelar.</p>',
     'q3.q':'¿Cómo cancelo mi suscripción Pro?',
-    'q3.a':'<p>Clic en tu nombre en la esquina superior derecha → "Gestionar Suscripción" → se abre el portal de cliente de Stripe → "Cancelar suscripción". El acceso Pro continúa hasta el final del período de facturación actual, luego pasa automáticamente a Basic.</p>',
+    'q3.a':'<p>Clic en tu nombre en la esquina superior derecha → "Gestionar Suscripción" → se abre el portal de facturación → "Cancelar suscripción". El acceso Pro continúa hasta el final del período de facturación actual, luego pasa automáticamente a Basic.</p>',
     'q4.q':'¿Puedo cambiar entre Pro mensual y anual?',
-    'q4.a':'<p>Sí. Desde los ajustes de facturación puedes cambiar mensual (€40/mes) ↔ anual (€360/año, ahorras €120/año vs mensual). Stripe aplica automáticamente un crédito proporcional por los días no utilizados del plan anterior.</p>',
+    'q4.a':'<p>Sí. Desde los ajustes de facturación puedes cambiar mensual (€40/mes) ↔ anual (€360/año, ahorras €120/año vs mensual). Se aplica automáticamente un crédito proporcional por los días no utilizados del plan anterior.</p>',
     'q5.q':'¿Ofrecen reembolsos?',
     'q5.a':'<p>La prueba Pro de 5 días es el mecanismo de reembolso, cancela en 5 días sin coste. Para ciclos más largos, los reembolsos se evalúan caso por caso. Envía email a <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a> con tu situación específica.</p>',
     'q7.q':'¿Qué es el Filtro por Activo con 1 clic?',
@@ -406,7 +394,7 @@ var _tnt = {
     'q19.q':'¿Funciona en móvil?',
     'q19.a':'<p>Sí. El terminal es totalmente responsive. Para la mejor experiencia en iOS, abre <code>app.tradingnewsterminal.com</code> en Safari → Compartir → Añadir a Pantalla de Inicio. Se instala como PWA con modo pantalla completa + notificaciones push.</p>',
     'q20.q':'¿Mis datos son privados?',
-    'q20.a':'<p>No vendemos, compartimos ni alquilamos datos de usuarios. Tu email, nombre y preferencias de trading se guardan solo para tu propio uso. Datos de pago los gestiona Stripe (PCI-compliant), nunca vemos los datos de tu tarjeta. Lee más en nuestra <a href="/privacy">Política de Privacidad</a>.</p>',
+    'q20.a':'<p>No vendemos, compartimos ni alquilamos datos de usuarios. Tu email, nombre y preferencias de trading se guardan solo para tu propio uso. Datos de pago los gestiona un proveedor de pagos certificado (PCI), nunca vemos los datos de tu tarjeta. Lee más en nuestra <a href="/privacy">Política de Privacidad</a>.</p>',
     'contact.h2':'¿No encontraste tu respuesta?', 'contact.desc':'Contáctanos, respondemos rápido.', 'contact.btn':'Enviar email',
   },
   fr: {
@@ -437,9 +425,9 @@ var _tnt = {
     'q2.q':"Comment fonctionne l'essai Pro de 5 jours ?",
     'q2.a':"<p>Au démarrage de l'essai, vous avez l'accès complet à Pro pendant 5 jours. Les coordonnées de carte sont demandées au début pour que l'abonnement se convertisse automatiquement au Jour 7. Si vous annulez avant le Jour 7 depuis les paramètres de facturation, vous ne serez pas facturé.</p><p>Pour annuler : ouvrez le terminal → cliquez sur votre nom (coin supérieur droit) → Gérer l'Abonnement → Annuler.</p>",
     'q3.q':'Comment annuler mon abonnement Pro ?',
-    'q3.a':"<p>Cliquez sur votre nom en haut à droite → « Gérer l'Abonnement » → le portail client Stripe s'ouvre → « Annuler l'abonnement ». L'accès Pro continue jusqu'à la fin de la période de facturation actuelle, puis passe automatiquement à Basic.</p>",
+    'q3.a':"<p>Cliquez sur votre nom en haut à droite → « Gérer l'Abonnement » → le portail de facturation s'ouvre → « Annuler l'abonnement ». L'accès Pro continue jusqu'à la fin de la période de facturation actuelle, puis passe automatiquement à Basic.</p>",
     'q4.q':'Puis-je passer entre Pro mensuel et annuel ?',
-    'q4.a':"<p>Oui. Depuis les paramètres de facturation vous pouvez passer mensuel (€40/mois) ↔ annuel (€360/an, économisez €120/an vs mensuel). Stripe applique automatiquement un crédit au prorata pour les jours non utilisés du plan précédent.</p>",
+    'q4.a':"<p>Oui. Depuis les paramètres de facturation vous pouvez passer mensuel (€40/mois) ↔ annuel (€360/an, économisez €120/an vs mensuel). Un crédit au prorata est appliqué automatiquement pour les jours non utilisés du plan précédent.</p>",
     'q5.q':'Offrez-vous des remboursements ?',
     'q5.a':"<p>L'essai Pro de 5 jours est le mécanisme de remboursement, annulez en 7 jours sans frais. Pour les cycles plus longs, les remboursements sont évalués au cas par cas. Email à <a href=\"mailto:support@tradingnewsterminal.com\">support@tradingnewsterminal.com</a> avec votre situation.</p>",
     'q7.q':"Qu'est-ce que le Filtre par Actif en 1 clic ?",
@@ -471,7 +459,7 @@ var _tnt = {
     'q19.q':'Fonctionne sur mobile ?',
     'q19.a':"<p>Oui. Le terminal est entièrement responsive. Pour la meilleure expérience iOS, ouvrez <code>app.tradingnewsterminal.com</code> dans Safari → Partager → Ajouter à l'écran d'accueil. S'installe comme PWA avec mode plein écran + notifications push.</p>",
     'q20.q':'Mes données sont-elles privées ?',
-    'q20.a':"<p>Nous ne vendons, ne partageons ni ne louons les données utilisateur. Votre email, nom et préférences de trading sont stockés uniquement pour votre propre usage. Les données de paiement sont gérées par Stripe (PCI-compliant), nous ne voyons jamais les détails de votre carte. Plus dans notre <a href=\"/privacy\">Politique de confidentialité</a>.</p>",
+    'q20.a':"<p>Nous ne vendons, ne partageons ni ne louons les données utilisateur. Votre email, nom et préférences de trading sont stockés uniquement pour votre propre usage. Les données de paiement sont gérées par un prestataire de paiement certifié (PCI), nous ne voyons jamais les détails de votre carte. Plus dans notre <a href=\"/privacy\">Politique de confidentialité</a>.</p>",
     'contact.h2':"Pas trouvé votre réponse ?", 'contact.desc':'Contactez-nous, nous répondons rapidement.', 'contact.btn':'Envoyer un email',
   },
   de: {
@@ -502,9 +490,9 @@ var _tnt = {
     'q2.q':'Wie funktioniert der 5-Tage Pro-Trial?',
     'q2.a':'<p>Beim Trial-Start erhältst du 5 Tage vollen Pro-Zugang. Kartendaten werden vorab benötigt, damit das Abonnement am Tag 7 automatisch umgestellt wird. Wenn du vor Tag 7 in den Billing-Einstellungen kündigst, wird dir nichts berechnet.</p><p>Kündigen: Terminal öffnen → Klick auf deinen Namen (oben rechts) → Abonnement verwalten → Kündigen.</p>',
     'q3.q':'Wie kündige ich mein Pro-Abonnement?',
-    'q3.a':'<p>Klicke oben rechts auf deinen Namen → "Abonnement verwalten" → Stripe Customer Portal öffnet sich → "Abonnement kündigen". Pro-Zugang läuft bis zum Ende des aktuellen Abrechnungszeitraums, dann automatisches Downgrade auf Basic.</p>',
+    'q3.a':'<p>Klicke oben rechts auf deinen Namen → "Abonnement verwalten" → das Abrechnungsportal öffnet sich → "Abonnement kündigen". Pro-Zugang läuft bis zum Ende des aktuellen Abrechnungszeitraums, dann automatisches Downgrade auf Basic.</p>',
     'q4.q':'Kann ich zwischen Pro monatlich und jährlich wechseln?',
-    'q4.a':'<p>Ja. In den Billing-Einstellungen kannst du monatlich (€40/Monat) ↔ jährlich (€360/Jahr, spart €120/Jahr vs monatlich) wechseln. Stripe wendet automatisch eine anteilige Gutschrift für ungenutzte Tage des vorherigen Plans an.</p>',
+    'q4.a':'<p>Ja. In den Billing-Einstellungen kannst du monatlich (€40/Monat) ↔ jährlich (€360/Jahr, spart €120/Jahr vs monatlich) wechseln. Eine anteilige Gutschrift für ungenutzte Tage des vorherigen Plans wird automatisch angewendet.</p>',
     'q5.q':'Bietet ihr Rückerstattungen?',
     'q5.a':'<p>Der 5-Tage Pro-Trial ist der Rückerstattungsmechanismus, innerhalb von 5 Tagen kostenlos kündigen. Bei längeren Abrechnungszeiträumen werden Rückerstattungen fallweise beurteilt. Email an <a href="mailto:support@tradingnewsterminal.com">support@tradingnewsterminal.com</a> mit deiner Situation.</p>',
     'q7.q':'Was ist der 1-Klick Asset-Filter?',
@@ -536,7 +524,7 @@ var _tnt = {
     'q19.q':'Funktioniert es mobil?',
     'q19.a':'<p>Ja. Das Terminal ist vollständig responsive. Für die beste iOS-Erfahrung <code>app.tradingnewsterminal.com</code> in Safari öffnen → Teilen → Zum Home-Bildschirm hinzufügen. Installiert als PWA mit Vollbildmodus + Push-Benachrichtigungen.</p>',
     'q20.q':'Sind meine Daten privat?',
-    'q20.a':'<p>Wir verkaufen, teilen oder vermieten keine Nutzerdaten. Deine Email, Name und Trading-Präferenzen werden nur für deinen eigenen Gebrauch gespeichert. Zahlungsdaten werden von Stripe (PCI-konform) verarbeitet, wir sehen nie deine Kartendaten. Mehr in unserer <a href="/privacy">Datenschutzerklärung</a>.</p>',
+    'q20.a':'<p>Wir verkaufen, teilen oder vermieten keine Nutzerdaten. Deine Email, Name und Trading-Präferenzen werden nur für deinen eigenen Gebrauch gespeichert. Zahlungsdaten werden von einem PCI-konformen Zahlungsanbieter verarbeitet, wir sehen nie deine Kartendaten. Mehr in unserer <a href="/privacy">Datenschutzerklärung</a>.</p>',
     'contact.h2':'Antwort nicht gefunden?', 'contact.desc':'Kontaktiere uns, wir antworten schnell.', 'contact.btn':'Email senden',
   },
   it: {
@@ -567,9 +555,9 @@ var _tnt = {
     'q2.q':'Come funziona la prova Pro di 5 giorni?',
     'q2.a':"<p>All'inizio della prova hai accesso completo a Pro per 5 giorni. I dati della carta sono richiesti in anticipo perché l'abbonamento si converta automaticamente il Giorno 7. Se cancelli prima del Giorno 7 dalle impostazioni di fatturazione, non ti viene addebitato.</p><p>Per cancellare: apri il terminal → clic sul tuo nome (angolo in alto a destra) → Gestisci Abbonamento → Cancella.</p>",
     'q3.q':'Come cancello il mio abbonamento Pro?',
-    'q3.a':"<p>Clic sul tuo nome in alto a destra → \"Gestisci Abbonamento\" → si apre il portale cliente Stripe → \"Cancella abbonamento\". L'accesso Pro continua fino alla fine del periodo di fatturazione corrente, poi passa automaticamente a Basic.</p>",
+    'q3.a':"<p>Clic sul tuo nome in alto a destra → \"Gestisci Abbonamento\" → si apre il portale di fatturazione → \"Cancella abbonamento\". L'accesso Pro continua fino alla fine del periodo di fatturazione corrente, poi passa automaticamente a Basic.</p>",
     'q4.q':'Posso passare tra Pro mensile e annuale?',
-    'q4.a':"<p>Sì. Dalle impostazioni di fatturazione puoi passare mensile (€40/mese) ↔ annuale (€360/anno, risparmi €120/anno vs mensile). Stripe applica automaticamente un credito proporzionale per i giorni non utilizzati del piano precedente.</p>",
+    'q4.a':"<p>Sì. Dalle impostazioni di fatturazione puoi passare mensile (€40/mese) ↔ annuale (€360/anno, risparmi €120/anno vs mensile). Viene applicato automaticamente un credito proporzionale per i giorni non utilizzati del piano precedente.</p>",
     'q5.q':'Offrite rimborsi?',
     'q5.a':"<p>La prova Pro di 5 giorni è il meccanismo di rimborso, cancella in 5 giorni senza costi. Per cicli più lunghi, i rimborsi sono valutati caso per caso. Email a <a href=\"mailto:support@tradingnewsterminal.com\">support@tradingnewsterminal.com</a> con la tua situazione.</p>",
     'q7.q':"Cos'è il Filtro per Asset con 1 clic?",
@@ -601,7 +589,7 @@ var _tnt = {
     'q19.q':'Funziona su mobile?',
     'q19.a':"<p>Sì. Il terminal è completamente responsive. Per la migliore esperienza iOS, apri <code>app.tradingnewsterminal.com</code> in Safari → Condividi → Aggiungi alla schermata Home. Si installa come PWA con modalità schermo intero + notifiche push.</p>",
     'q20.q':'I miei dati sono privati?',
-    'q20.a':"<p>Non vendiamo, condividiamo o affittiamo dati utente. La tua email, nome e preferenze di trading sono memorizzate solo per il tuo uso. I dati di pagamento sono gestiti da Stripe (PCI-compliant), non vediamo mai i dettagli della tua carta. Leggi di più nella nostra <a href=\"/privacy\">Informativa sulla Privacy</a>.</p>",
+    'q20.a':"<p>Non vendiamo, condividiamo o affittiamo dati utente. La tua email, nome e preferenze di trading sono memorizzate solo per il tuo uso. I dati di pagamento sono gestiti da un fornitore di pagamenti certificato (PCI), non vediamo mai i dettagli della tua carta. Leggi di più nella nostra <a href=\"/privacy\">Informativa sulla Privacy</a>.</p>",
     'contact.h2':'Non hai trovato la risposta?', 'contact.desc':'Contattaci, rispondiamo veloci.', 'contact.btn':'Invia email',
   },
 };

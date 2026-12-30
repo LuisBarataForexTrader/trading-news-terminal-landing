@@ -1,21 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- TNT_PIXEL: Meta Pixel + GA4 (aquisicao). TODO: banner de consentimento de cookies (GDPR UE). -->
-<script>
-(function(){try{
-  var META='2279520536314117', GA4='G-QWF0PYDMXD';
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init',META); fbq('track','PageView');
-  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
-  var g=document.createElement('script'); g.async=1; g.src='https://www.googletagmanager.com/gtag/js?id='+GA4; document.head.appendChild(g);
-  gtag('js',new Date()); var u=new URL(location.href),q=u.searchParams;
-  // as etiquetas utm das nossas paginas servem so o nosso registo: no GA4 trocavam a origem verdadeira (Google, ChatGPT) por "seo"
-  if(q.get('signup')==='1'&&q.get('utm_source')==='seo') ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){q.delete(k)});
-  gtag('config',GA4,{page_location:u.href});
-}catch(e){}})();
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sign In: Trading News Terminal</title>
@@ -908,10 +893,6 @@ let _lastUnverifiedEmail = '';
     }
   } catch(_) {}
 })();
-// GA4 client id from the _ga cookie (format GA1.1.<id1>.<id2> -> "<id1>.<id2>")
-function _gaClientId() {
-  try { var m = document.cookie.match(/_ga=GA\d\.\d\.(\d+\.\d+)/); return m ? m[1] : ''; } catch(_) { return ''; }
-}
 // Google click id: our captured param first, else Google's _gcl_aw linker cookie
 function _gclid() {
   try {
@@ -1040,7 +1021,7 @@ function _initProFlow() {
     statsEl.parentNode.insertBefore(noteEl, statsEl.nextSibling);
   } else if (ALPHA_FROM_URL) {
     // Painel Alpha (€125/mes +IVA, sem trial). Reusa features Pro (Alpha inclui tudo o que o Pro tem)
-    // e acrescenta a identidade Alpha + o preco. Copy EN (alinha com a descricao do produto no Stripe).
+    // e acrescenta a identidade Alpha + o preco. Copy EN (alinha com a descricao do produto).
     document.getElementById('panel-badge').textContent = 'TNT Alpha';
     document.getElementById('panel-title').innerHTML = 'The strategist your desk is missing.';
     document.getElementById('panel-desc').textContent = 'An institutional read on every headline, tied to your positions, 24/7 by voice.';
@@ -1155,7 +1136,7 @@ async function _pickPlan(type, el) {
   document.getElementById('pp-loading').style.display = 'block';
   document.querySelectorAll('.pp-card').forEach(c => c.style.pointerEvents = 'none');
   const res = await _redirectToCheckout(_ppToken, _ppTrial, type === 'annual' ? ANNUAL_PRICE_ID : MONTHLY_PRICE_ID);
-  if (res === 'ok') return;   // a caminho do Stripe: fica o aviso no ecra
+  if (res === 'ok') return;   // a caminho do pagamento: fica o aviso no ecra
   if (res === 'trial_refused') { _ppTrial = false; _renderPicker(); _ppNote(_tl('pp.refused')); _panelWithoutTrial(); }
   document.getElementById('pp-loading').style.display = 'none';
   document.querySelectorAll('.pp-card').forEach(c => { c.classList.remove('selected'); c.style.pointerEvents = ''; });
@@ -1362,12 +1343,10 @@ async function handleSignup(e) {
   try {
     const r = await fetch(BACKEND+'/auth/signup', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify(Object.assign({email, password, name, country, ga_client_id: _gaClientId(), gclid: _gclid()}, _originFields()))
+      body: JSON.stringify(Object.assign({email, password, name, country, gclid: _gclid()}, _originFields()))
     });
     const data = await r.json();
     if (!r.ok) { showMsg(data.detail || 'Signup failed. Please try again.', 'error'); return; }
-    // Google Ads / GA4 signup conversion (GA4 attributes it to the ad click in this session)
-    try { if (window.gtag) gtag('event', 'sign_up', { method: 'email' }); } catch(_) {}
     _lastUnverifiedEmail = email;
     _rememberPlan(email);
     showMsg(PRO_FLOW ? _tl('msg.signup.pro') : _tl('msg.signup.basic'), 'success');
