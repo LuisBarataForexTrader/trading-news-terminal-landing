@@ -9,6 +9,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Ano do rodape: republica sozinho logo a seguir a passagem de ano (dia 2 = rede de seguranca).
+  schedule:
+    - cron: "5 0 1,2 1 *"
 
 permissions:
   contents: read
@@ -31,6 +34,12 @@ jobs:
             exit 1
           fi
           echo "OK: 0 travessoes nas paginas."
+
+      # O ano do rodape ("(c) AAAA Trading News Terminal") e posto aqui, em cada publicacao, com o
+      # ano em curso em Lisboa. So mexe nessa frase: as datas do texto das paginas ficam como estao.
+      - name: Ano do rodape
+        run: |
+          ANO=$(TZ=Europe/Lisbon date +%Y) bash tools/ano-rodape.sh
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
